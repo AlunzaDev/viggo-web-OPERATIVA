@@ -1,4 +1,4 @@
-import { ModuleDatasource, type ModuleRemoteSupportSessionUrl, type PaginatedModuleResult, type PaginationParams } from "../../domain/datasources/module.datasource";
+import { ModuleDatasource, type ModuleRemoteSupportSessionUrl } from "../../domain/datasources/module.datasource";
 import { ModuleEntity } from "../../domain/entities/module.entity";
 import { ModuleRepository } from "../../domain/repositories/module.repository";
 import { CreateModuleDto } from "../../application/dtos/module/create-module.dto";
@@ -13,10 +13,6 @@ export class ModuleRepositoryImpl implements ModuleRepository {
 
     getAll(projectId?: string): Promise<ModuleEntity[]> {
         return this.datasource.getAll(projectId);
-    }
-
-    getPage(params: PaginationParams & { projectId?: string }): Promise<PaginatedModuleResult> {
-        return this.datasource.getPage(params);
     }
 
     create(createModuleDto: CreateModuleDto): Promise<ModuleEntity> {

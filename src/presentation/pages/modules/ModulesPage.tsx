@@ -25,6 +25,7 @@ import {
   getBindingStatusClassName,
   getBindingStatusLabel,
 } from "../../utils/modules/moduleDetailUtils";
+import { clampPage } from "../../utils/pagination";
 import {
   isEmbeddedRemoteSupportViewMode,
   MESH_CENTRAL_DESKTOP_VIEW_MODE,
@@ -143,11 +144,8 @@ export function ModulesPage() {
   }, [modules, projectById, search]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
-
-  useEffect(() => {
-    if (page > totalPages) goToPage(totalPages);
-  }, [goToPage, page, totalPages]);
+  const currentPage = clampPage(page, totalPages);
+  const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -343,7 +341,7 @@ export function ModulesPage() {
             description="No se encontraron módulos para este proyecto."
           />
         }
-        page={page}
+        page={currentPage}
         pageSize={pageSize}
         totalItems={filtered.length}
         totalPages={totalPages}

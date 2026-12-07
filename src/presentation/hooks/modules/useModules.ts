@@ -4,7 +4,7 @@ import {
     createModuleRemoteSupportSessionUrlUseCase,
     createModuleUseCase,
     deleteModuleUseCase,
-    getModulesPageUseCase,
+    getModulesUseCase,
     rejectModuleDeviceBindingUseCase,
     reopenModuleDeviceBindingUseCase,
     resetModuleDeviceBindingUseCase,
@@ -33,8 +33,6 @@ export function useModules(projectId?: string) {
     const [error, setError] = useState<string | null>(null);
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
-    const [totalItems, setTotalItems] = useState(0);
-    const [totalPages, setTotalPages] = useState(1);
 
     const getErrorMessage = (errorValue: unknown, fallback: string) =>
         errorValue instanceof Error ? errorValue.message : fallback;
@@ -43,23 +41,20 @@ export function useModules(projectId?: string) {
         setIsLoading(true);
         setError(null);
         try {
-            const result = await getModulesPageUseCase.execute({ projectId, page, limit: pageSize });
-            setModules(result.items);
-            setTotalItems(result.total);
-            setTotalPages(Math.max(1, result.totalPages));
+            setModules(await getModulesUseCase.execute(projectId));
         } catch (err: unknown) {
             setError(getErrorMessage(err, "No se pudieron cargar los modulos"));
         } finally {
             setIsLoading(false);
         }
-    }, [page, pageSize, projectId]);
+    }, [projectId]);
 
     useEffect(() => {
         void fetchModules();
     }, [fetchModules]);
 
     const goToPage = (newPage: number) => {
-        if (newPage >= 1 && newPage <= totalPages) {
+        if (newPage >= 1) {
             setPage(newPage);
         }
     };
@@ -234,8 +229,6 @@ export function useModules(projectId?: string) {
         error,
         page,
         pageSize,
-        totalItems,
-        totalPages,
         goToPage,
         changePageSize,
         fetchModules,

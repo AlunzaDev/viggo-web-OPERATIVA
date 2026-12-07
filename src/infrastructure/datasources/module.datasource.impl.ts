@@ -1,7 +1,6 @@
 import { ModuleDatasource } from "../../domain/datasources/module.datasource";
 import type {
     ModuleRemoteSupportSessionUrl,
-    PaginatedModuleResult,
 } from "../../domain/datasources/module.datasource";
 import { ModuleEntity } from "../../domain/entities/module.entity";
 import { api } from "../http/axios.instance";
@@ -12,7 +11,6 @@ import { CreateModuleDto } from "../../application/dtos/module/create-module.dto
 import { UpdateModuleDto } from "../../application/dtos/module/update-module.dto";
 import {
     normalizeModuleCollection,
-    normalizeModulePage,
     normalizeModuleRecord,
 } from "./module.mapper";
 
@@ -23,49 +21,6 @@ export class ModuleDatasourceImpl implements ModuleDatasource {
             const { data } = await api.get<{ modulos?: unknown[] } | unknown[]>("/api/modulos", query);
             const modulesList = normalizeModuleCollection(data);
             return modulesList.map((item) => ModuleEntity.fromObject(item));
-        } catch (error: unknown) {
-            const errorMessage = getApiErrorMessage(error);
-            if (errorMessage) {
-                throw new Error(errorMessage);
-            }
-            throw new Error("Ocurrio un error inesperado al listar modulos");
-        }
-    }
-
-    async getPage(params: {
-        page?: number;
-        limit?: number;
-        projectId?: string;
-    }): Promise<PaginatedModuleResult> {
-        try {
-            const { data } = await api.get<{
-                modulos?: unknown[];
-                total?: unknown;
-                page?: unknown;
-                limit?: unknown;
-                totalPages?: unknown;
-            }>("/api/modulos", {
-                params: {
-                    proyecto: params.projectId,
-                    page: params.page,
-                    limit: params.limit,
-                },
-            });
-
-            const pageResult = normalizeModulePage(
-                data,
-                params.page ?? 1,
-                params.limit ?? 20,
-            );
-            const items = pageResult.items.map((item) => ModuleEntity.fromObject(item));
-
-            return {
-                items,
-                total: pageResult.total,
-                page: pageResult.page,
-                limit: pageResult.limit,
-                totalPages: pageResult.totalPages,
-            };
         } catch (error: unknown) {
             const errorMessage = getApiErrorMessage(error);
             if (errorMessage) {

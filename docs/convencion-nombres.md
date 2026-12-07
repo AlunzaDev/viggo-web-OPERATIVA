@@ -25,7 +25,7 @@ Es la misma que la de la web ADMIN (`viggo_web-ADMINISTRATIVO/docs/convencion-no
 | Capa | Forma | Ejemplos |
 |---|---|---|
 | `domain/`, `application/` e `infrastructure/datasources/` | `kebab-case.<tipo>.ts` | `module.entity.ts`, `role.rules.ts`, `create-module.dto.ts`, `get-modules.usecase.ts`, `pensions.datasource.ts`, `pensions.mapper.ts`, `monthly-flush.datasource.ts`, `module.repository.impl.ts` |
-| Componentes y páginas | `PascalCase.tsx` | `CashHistoryPage.tsx`, `CreateProjectModal.tsx` |
+| Componentes y páginas | `PascalCase.tsx` | `CashHistoryPage.tsx`, `ModulesPage.tsx` |
 | Hooks | `useAlgo.ts` | `useModules.ts`, `useCashPaymentsFlow.ts` |
 | Utilidades, flujos y presenters de `presentation/` | `camelCase.ts` | `cashPaymentsFormatters.ts`, `configFlow.ts`, `operationalStatePresenter.ts` |
 | Pruebas | junto al archivo, `.test.ts` | `occupancyFormat.test.ts`, `pensions.mapper.test.ts` |
