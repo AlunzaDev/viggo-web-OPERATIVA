@@ -73,8 +73,8 @@ export function ModulesPage() {
 
   const [form, setForm] = useState<ModuloForm>(INITIAL_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [selectedItem, setSelectedItem] = useState<ModuleEntity | null>(null);
-  const [selectedRequest, setSelectedRequest] = useState<ModuleDeviceBindingRequest | null>(null);
+  const [pickedItem, setSelectedItem] = useState<ModuleEntity | null>(null);
+  const [pickedRequest, setSelectedRequest] = useState<ModuleDeviceBindingRequest | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [resolvingRemoteSupportId, setResolvingRemoteSupportId] = useState<string | null>(null);
@@ -107,6 +107,16 @@ export function ModulesPage() {
     resetDeviceBinding,
     resolveRemoteSupportDevice,
   } = useModules(effectiveProjectId);
+
+  // The open detail always shows the module as the latest list has it; gone from the list, it closes.
+  const selectedItem = pickedItem ? modules.find((module) => module.id === pickedItem.id) ?? null : null;
+  const selectedRequest = selectedItem && pickedRequest
+    ? selectedItem.deviceBindingRequests.find(
+        (request) =>
+          request.fingerprint === pickedRequest.fingerprint &&
+          request.requestedAt.toISOString() === pickedRequest.requestedAt.toISOString(),
+      ) ?? null
+    : null;
 
   const projectById = useMemo(
     () => new Map(projects.map((project) => [project.id, project.nombre])),
@@ -146,26 +156,6 @@ export function ModulesPage() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = clampPage(page, totalPages);
   const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-
-  useEffect(() => {
-    if (!selectedItem) return;
-
-    const nextSelected = modules.find((module) => module.id === selectedItem.id) ?? null;
-    setSelectedItem(nextSelected);
-  }, [modules, selectedItem]);
-
-  useEffect(() => {
-    if (!selectedItem || !selectedRequest) return;
-
-    const nextRequest =
-      selectedItem.deviceBindingRequests.find(
-        (request) =>
-          request.fingerprint === selectedRequest.fingerprint &&
-          request.requestedAt.toISOString() === selectedRequest.requestedAt.toISOString(),
-      ) ?? null;
-
-    setSelectedRequest(nextRequest);
-  }, [selectedItem, selectedRequest]);
 
   const openCreate = () => {
     setSelectedItem(null);

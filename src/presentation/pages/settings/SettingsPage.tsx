@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   FaBuilding,
@@ -23,6 +23,7 @@ import {
 } from "../../../config/theme-mode";
 import { useAuth } from "../../context/auth/useAuth";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
 import { buildInitials } from "../../utils/identity";
 import {
   type LocalConfigStatus,
@@ -68,11 +69,9 @@ export function SettingsPage() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [theme, setTheme] = useState<ThemeMode>(() => resolveInitialTheme());
-  const [configStatus, setConfigStatus] = useState<LocalConfigStatus | null>(null);
   const [syncResult, setSyncResult] = useState<LocalConfigSyncResult | null>(null);
-  const [configLoading, setConfigLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
-  const [configError, setConfigError] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
   const [isMonthlyFlushOpen, setIsMonthlyFlushOpen] = useState(false);
   const [monthlyFlushStatus, setMonthlyFlushStatus] = useState<MonthlyFlushStatus | null>(null);
   const [monthlyFlushLoading, setMonthlyFlushLoading] = useState(false);
@@ -105,20 +104,14 @@ export function SettingsPage() {
   // Unlinking leaves the parking without the cloud; cashiers are admins too.
   const canResetInstallation = user?.role === "superRole";
 
-  const loadConfigStatus = useCallback(async () => {
-    setConfigLoading(true);
-    try {
-      const state = await loadLocalConfigFlowState(canManageLocalConfig);
-      setConfigStatus(state.status);
-      setConfigError(state.error);
-    } finally {
-      setConfigLoading(false);
-    }
-  }, [canManageLocalConfig]);
-
-  useEffect(() => {
-    void loadConfigStatus();
-  }, [loadConfigStatus]);
+  const config = useAsyncResource(
+    `config:${canManageLocalConfig}`,
+    () => loadLocalConfigFlowState(canManageLocalConfig),
+    { status: null as LocalConfigStatus | null, error: null as string | null },
+  );
+  const configStatus = config.data.status;
+  const configLoading = config.loading;
+  const configError = syncError ?? config.data.error;
 
   const loadMonthlyFlushStatus = async () => {
     if (!canManageLocalConfig) return;
@@ -169,14 +162,14 @@ export function SettingsPage() {
 
   const handleSyncNow = async () => {
     setSyncing(true);
-    setConfigError(null);
+    setSyncError(null);
     setSyncResult(null);
     try {
       const flow = await runLocalConfigSyncFlow();
-      setConfigStatus(flow.status);
+      config.setData({ status: flow.status, error: null });
       setSyncResult(flow.result);
     } catch (error) {
-      setConfigError(
+      setSyncError(
         error instanceof Error
           ? normalizeConfigSyncError(error.message, "sync")
           : "No pudimos sincronizar en este momento. Intenta nuevamente mas tarde.",

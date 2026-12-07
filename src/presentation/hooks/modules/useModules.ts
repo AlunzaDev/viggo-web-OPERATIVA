@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { useAsyncResource } from "../shared/useAsyncResource";
 import {
     approveModuleDeviceBindingUseCase,
     createModuleRemoteSupportSessionUrlUseCase,
@@ -24,34 +25,31 @@ export type ModuleFormPayload = {
 };
 
 export function useModules(projectId?: string) {
-    const [modules, setModules] = useState<ModuleEntity[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
     const [isUpdating, setIsUpdating] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
     const [isBindingActionRunning, setIsBindingActionRunning] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const [actionError, setError] = useState<string | null>(null);
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
     const getErrorMessage = (errorValue: unknown, fallback: string) =>
         errorValue instanceof Error ? errorValue.message : fallback;
 
-    const fetchModules = useCallback(async () => {
-        setIsLoading(true);
-        setError(null);
-        try {
-            setModules(await getModulesUseCase.execute(projectId));
-        } catch (err: unknown) {
-            setError(getErrorMessage(err, "No se pudieron cargar los modulos"));
-        } finally {
-            setIsLoading(false);
-        }
-    }, [projectId]);
+    const resource = useAsyncResource<ModuleEntity[]>(
+        `project:${projectId ?? ""}`,
+        () => getModulesUseCase.execute(projectId),
+        [],
+    );
+    const modules = resource.data;
+    const isLoading = resource.loading;
+    const error = actionError
+        ?? (resource.error === undefined ? null : getErrorMessage(resource.error, "No se pudieron cargar los modulos"));
 
-    useEffect(() => {
-        void fetchModules();
-    }, [fetchModules]);
+    const fetchModules = () => {
+        setError(null);
+        return resource.reload();
+    };
 
     const goToPage = (newPage: number) => {
         if (newPage >= 1) {
@@ -120,8 +118,8 @@ export function useModules(projectId?: string) {
     };
 
     const replaceModule = (updatedModule: ModuleEntity) => {
-        setModules((prev) =>
-            prev.map((module) => (module.id === updatedModule.id ? updatedModule : module)),
+        resource.setData((current) =>
+            current.map((module) => (module.id === updatedModule.id ? updatedModule : module)),
         );
     };
 

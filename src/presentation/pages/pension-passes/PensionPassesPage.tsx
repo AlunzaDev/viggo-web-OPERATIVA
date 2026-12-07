@@ -1,5 +1,7 @@
 import { CopyableId, CreateModalBase, CrudActionsIsland, CrudRowActions, CrudStatusBadge, TableBase, UniqueModalBase } from "@alunzadev/viggo-ui";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
+import { clampPage } from "../../utils/pagination";
 import { FaCalendarAlt, FaCheckCircle, FaIdCard, FaParking, FaPlus, FaPowerOff, FaTicketAlt, FaUser } from "react-icons/fa";
 import { getApiErrorMessage } from "../../di/http";
 import { loadPensionOptions, loadUserOptions } from "../../di/catalogs";
@@ -169,16 +171,21 @@ function PensionPassDetailModal({
 
 export function PensionPassesPage() {
   usePageTitle("Pension Pass");
-  const [items, setItems] = useState<PensionPass[]>([]);
-  const [pensions, setPensions] = useState<Option[]>([]);
-  const [users, setUsers] = useState<Option[]>([]);
+  const resource = useAsyncResource("pension-passes", async () => {
+    const [items, pensions, users] = await Promise.all([loadPensionPasses(), loadPensionOptions(), loadUserOptions()]);
+    return { items, pensions, users };
+  });
+  const items = useMemo<PensionPass[]>(() => resource.data?.items ?? [], [resource.data]);
+  const pensions = useMemo<Option[]>(() => resource.data?.pensions ?? [], [resource.data]);
+  const users = useMemo<Option[]>(() => resource.data?.users ?? [], [resource.data]);
+  const loading = resource.loading;
   const [form, setForm] = useState<PensionPassForm>(INITIAL_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [selectedItem, setSelectedItem] = useState<PensionPass | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [actionError, setError] = useState<string | null>(null);
+  const error = actionError ?? (resource.error === undefined ? null : getErrorMessage(resource.error, "No se pudieron cargar los pension-pass"));
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -186,20 +193,10 @@ export function PensionPassesPage() {
   const userById = useMemo(() => new Map(users.map((user) => [user.id, user.nombre])), [users]);
   const filtered = useMemo(() => { const q = search.trim().toLowerCase(); return items.filter((item) => !q || [item.name, item.idPass, pensionById.get(item.pension) ?? item.pension, item.usuario ? userById.get(item.usuario) ?? item.usuario : ""].some((value) => value.toLowerCase().includes(q))); }, [items, pensionById, search, userById]);
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
+  const currentPage = clampPage(page, totalPages);
+  const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-  const loadData = useCallback(async () => {
-    setLoading(true); setError(null);
-    try {
-      const [passesResponse, pensionsData, usersData] = await Promise.all([loadPensionPasses(), loadPensionOptions(), loadUserOptions()]);
-      setItems(passesResponse);
-      setPensions(pensionsData);
-      setUsers(usersData);
-    } catch (loadError) { setError(getErrorMessage(loadError, "No se pudieron cargar los pension-pass")); }
-    finally { setLoading(false); }
-  }, []);
-  useEffect(() => { void loadData(); }, [loadData]);
-  useEffect(() => { if (page > totalPages) setPage(totalPages); }, [page, totalPages]);
+  const loadData = () => { setError(null); return resource.reload(); };
 
   const openCreate = () => { setEditingId(null); setForm({ ...createInitialPensionPassForm(), created: String(Date.now()), pension: pensions[0]?.id ?? "" }); setIsModalOpen(true); };
   const openEdit = (item: PensionPass) => { setSelectedItem(null); setEditingId(item.id); setForm(buildPensionPassForm(item)); setIsModalOpen(true); };
@@ -228,7 +225,7 @@ export function PensionPassesPage() {
     <main className="admin-crud-page">
       <CrudActionsIsland searchValue={search} onSearchChange={(event) => { setSearch(event.target.value); setPage(1); }} onSearchClear={() => { setSearch(""); setPage(1); }} searchPlaceholder="Buscar pension-pass" showCreate createLabel="Crear pension-pass" createIcon={<FaPlus />} onCreate={openCreate} isBusy={loading || saving} />
       {error ? <p className="admin-crud-error">{error}</p> : null}
-      <TableBase withCard={false} isLoading={loading} isEmpty={visible.length === 0} emptyMessage="No se encontraron pension-pass." page={page} pageSize={pageSize} totalItems={filtered.length} totalPages={totalPages} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} pageSizeOptions={PAGE_SIZE_OPTIONS} columns={<tr><th>name</th><th>pension</th><th>usuario</th><th>idPass</th><th className="col-status">estado</th><th>acciones</th></tr>}>
+      <TableBase withCard={false} isLoading={loading} isEmpty={visible.length === 0} emptyMessage="No se encontraron pension-pass." page={currentPage} pageSize={pageSize} totalItems={filtered.length} totalPages={totalPages} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} pageSizeOptions={PAGE_SIZE_OPTIONS} columns={<tr><th>name</th><th>pension</th><th>usuario</th><th>idPass</th><th className="col-status">estado</th><th>acciones</th></tr>}>
         {visible.map((item) => <tr key={item.id} className="base-table__row"><td>{item.name}</td><td>{pensionById.get(item.pension) ?? item.pension}</td><td>{item.usuario ? userById.get(item.usuario) ?? item.usuario : "Sin usuario"}</td><td>{item.idPass}</td><td className="col-status"><CrudStatusBadge label={item.estado ? "Activo" : "Inactivo"} variant={item.estado ? "active" : "inactive"} /></td><td><CrudRowActions entityName={`pension-pass ${item.name}`} isActive={item.estado} onView={() => setSelectedItem(item)} onEdit={() => openEdit(item)} onToggleStatus={() => toggleItemState(item)} toggleStyle="power" /></td></tr>)}
       </TableBase>
       <PensionPassDetailModal

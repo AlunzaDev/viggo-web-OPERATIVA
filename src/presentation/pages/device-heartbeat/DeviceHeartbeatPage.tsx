@@ -1,5 +1,5 @@
 import { CopyableId, HeartbeatStatusFilter, HeartbeatStatusPill, HeartbeatSummary, ModuleHeartbeatCard, ScreenLoader, SubmoduleList, UniqueModalBase } from "@alunzadev/viggo-ui";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import L, { type Map as LeafletMap, type Marker, type Polygon, type TileLayer } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
@@ -169,7 +169,7 @@ export function DeviceHeartbeatPage() {
     useState<DeviceHeartbeatFilter>("all");
   const [linkedProject, setLinkedProject] = useState<ParkingEntity | null>(null);
   const [modules, setModules] = useState<ModuleEntity[]>([]);
-  const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
+  const [pickedModuleId, setSelectedModuleId] = useState<string | null>(null);
   const [detailModuleId, setDetailModuleId] = useState<string | null>(null);
   const [isProjectExpanded, setIsProjectExpanded] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
@@ -185,7 +185,9 @@ export function DeviceHeartbeatPage() {
     open: false,
     viewMode: MESH_CENTRAL_DESKTOP_VIEW_MODE,
   });
-  const [pendingFocusModuleId, setPendingFocusModuleId] = useState<string | null>(null);
+  // Each focus request has its own number, so the map effect handles it once without clearing state.
+  const [pendingFocus, setPendingFocus] = useState<{ moduleId: string; seq: number } | null>(null);
+  const handledFocusRef = useRef(0);
   const [tileLayerKey, setTileLayerKey] = useState<TileLayerKey>("street");
   const mapElementRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<LeafletMap | null>(null);
@@ -194,54 +196,61 @@ export function DeviceHeartbeatPage() {
   const markerRefs = useRef<Marker[]>([]);
   const markerCloseTimeoutsRef = useRef<Map<string, number>>(new Map());
   const shouldAutoFitRef = useRef(true);
-  const loadHeartbeatRef = useRef<
-    (mode?: "initial" | "refresh") => Promise<void>
-  >(async () => undefined);
 
-  const loadHeartbeat = async (mode: "initial" | "refresh" = "initial") => {
-    if (mode === "initial") setIsLoading(true);
-    else setIsRefreshing(true);
+  const filteredModules = useMemo(
+    () => getFilteredHeartbeatModules(modules, statusFilter),
+    [modules, statusFilter],
+  );
 
-    try {
-      const result = await loadHeartbeatPageData({
-        selectedModuleId,
-        detailModuleId,
-      });
-      shouldAutoFitRef.current = true;
+  // The picked module stays selected while the filter shows it; otherwise the first visible one is.
+  const selectedModuleId =
+    pickedModuleId && filteredModules.some((module) => module.id === pickedModuleId)
+      ? pickedModuleId
+      : filteredModules[0]?.id ?? null;
 
-      setLinkedProject(result.linkedProject);
-      setModules(result.modules);
-      setConfigStatus(result.configStatus);
-      setLastUpdatedAt(Date.now());
-      setSelectedModuleId(result.selectedModuleId);
-      setDetailModuleId(result.detailModuleId);
-      setError(null);
-    } catch (loadError) {
-      const rawMessage =
-        loadError instanceof Error
-          ? loadError.message
-          : "No se pudo cargar el heartbeat del proyecto local.";
-      setError(normalizeOperationalUserMessage(rawMessage, "heartbeat").message);
-    } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
-    }
+  const applyHeartbeat = (result: Awaited<ReturnType<typeof loadHeartbeatPageData>>) => {
+    shouldAutoFitRef.current = true;
+    setLinkedProject(result.linkedProject);
+    setModules(result.modules);
+    setConfigStatus(result.configStatus);
+    setLastUpdatedAt(Date.now());
+    setSelectedModuleId(result.selectedModuleId);
+    setDetailModuleId(result.detailModuleId);
+    setError(null);
+    setIsLoading(false);
+    setIsRefreshing(false);
   };
 
-  loadHeartbeatRef.current = loadHeartbeat;
+  const failHeartbeat = (loadError: unknown) => {
+    const rawMessage =
+      loadError instanceof Error
+        ? loadError.message
+        : "No se pudo cargar el heartbeat del proyecto local.";
+    setError(normalizeOperationalUserMessage(rawMessage, "heartbeat").message);
+    setIsLoading(false);
+    setIsRefreshing(false);
+  };
 
+  const refreshHeartbeat = () => {
+    setIsRefreshing(true);
+    return loadHeartbeatPageData({ selectedModuleId, detailModuleId }).then(applyHeartbeat, failHeartbeat);
+  };
+
+  const onInitialHeartbeat = useEffectEvent(applyHeartbeat);
+  const onInitialHeartbeatError = useEffectEvent(failHeartbeat);
+
+  // The first load runs at mount, when the page already starts as loading and nothing is selected.
   useEffect(() => {
-    void loadHeartbeatRef.current("initial");
+    void loadHeartbeatPageData({ selectedModuleId: null, detailModuleId: null }).then(
+      (result) => onInitialHeartbeat(result),
+      (loadError: unknown) => onInitialHeartbeatError(loadError),
+    );
   }, []);
 
   useEffect(() => {
     shouldAutoFitRef.current = false;
   }, [statusFilter]);
 
-  const filteredModules = useMemo(
-    () => getFilteredHeartbeatModules(modules, statusFilter),
-    [modules, statusFilter],
-  );
 
   const stats = useMemo(() => getHeartbeatStatsSummary(modules), [modules]);
 
@@ -338,20 +347,6 @@ export function DeviceHeartbeatPage() {
   }, [tileLayerKey, mapThemeName]);
 
   useEffect(() => {
-    if (filteredModules.length === 0) {
-      setSelectedModuleId(null);
-      return;
-    }
-
-    if (
-      !selectedModuleId ||
-      !filteredModules.some((module) => module.id === selectedModuleId)
-    ) {
-      setSelectedModuleId(filteredModules[0]?.id ?? null);
-    }
-  }, [filteredModules, selectedModuleId]);
-
-  useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
@@ -441,7 +436,7 @@ export function DeviceHeartbeatPage() {
           marker.openPopup();
           setSelectedModuleId(item.moduleId);
           setDetailModuleId(item.moduleId);
-          setPendingFocusModuleId(item.moduleId);
+          setPendingFocus((previous) => ({ moduleId: item.moduleId, seq: (previous?.seq ?? 0) + 1 }));
         })
         .on("popupopen", () => {
           const popupElement = marker.getPopup()?.getElement();
@@ -522,20 +517,15 @@ export function DeviceHeartbeatPage() {
   }, [linkedProject, mapMarkers]);
 
   useEffect(() => {
-    if (!pendingFocusModuleId || !mapRef.current) return;
+    if (!pendingFocus || pendingFocus.seq === handledFocusRef.current || !mapRef.current) return;
+    handledFocusRef.current = pendingFocus.seq;
 
     const focusTarget =
-      modules.find((module) => module.id === pendingFocusModuleId) ?? null;
-    if (!focusTarget?.coordinates) {
-      setPendingFocusModuleId(null);
-      return;
-    }
+      modules.find((module) => module.id === pendingFocus.moduleId) ?? null;
+    if (!focusTarget?.coordinates) return;
 
     const focusPoint = toHeartbeatMapLatLng(focusTarget.coordinates);
-    if (!focusPoint) {
-      setPendingFocusModuleId(null);
-      return;
-    }
+    if (!focusPoint) return;
 
     const map = mapRef.current;
     const targetZoom = Number.isFinite(map.getZoom()) ? Math.max(map.getZoom(), 18) : 18;
@@ -551,20 +541,21 @@ export function DeviceHeartbeatPage() {
       safelyRefreshHeartbeatMap(map, tileLayerRef.current, [0, 120]);
     } catch {
       // Ignore invalid transient map states while filters are changing.
-    } finally {
-      setPendingFocusModuleId(null);
     }
-  }, [modules, pendingFocusModuleId]);
+  }, [modules, pendingFocus]);
+
+  const requestFocus = (moduleId: string) =>
+    setPendingFocus((previous) => ({ moduleId, seq: (previous?.seq ?? 0) + 1 }));
 
   const handleModulePreview = (moduleId: string) => {
     setSelectedModuleId(moduleId);
-    setPendingFocusModuleId(moduleId);
+    requestFocus(moduleId);
   };
 
   const handleModuleDetail = (moduleId: string) => {
     setSelectedModuleId(moduleId);
     setDetailModuleId(moduleId);
-    setPendingFocusModuleId(moduleId);
+    requestFocus(moduleId);
     setRemoteSupportActionMessage(null);
   };
 
@@ -701,7 +692,7 @@ export function DeviceHeartbeatPage() {
             </button>
             <button
               type="button"
-              onClick={() => void loadHeartbeat("refresh")}
+              onClick={() => void refreshHeartbeat()}
               disabled={isRefreshing}
               aria-label={isRefreshing ? "Actualizando mapa" : "Actualizar mapa"}
             >

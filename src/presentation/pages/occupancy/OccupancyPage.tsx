@@ -1,7 +1,8 @@
 import { InfoChip, PageHeader } from "@alunzadev/viggo-ui";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { FaCar, FaChartBar, FaIdCard, FaParking, FaSyncAlt, FaTicketAlt } from "react-icons/fa";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
 import { getOccupancy, type Occupancy } from "../../di/occupancy";
 import { formatStay, occupancyTone } from "@alunzadev/viggo-contracts";
 import { OccupancyChart } from "@alunzadev/viggo-ui/charts";
@@ -17,29 +18,11 @@ const money = (value: number) => value.toLocaleString("es-MX", { style: "currenc
 /** How full this parking is: now, by hour today, and who is inside. */
 export function OccupancyPage() {
   usePageTitle("Ocupación");
-  const [data, setData] = useState<Occupancy | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const active = useRef(true);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const next = await getOccupancy();
-      if (!active.current) return;
-      setData(next);
-      setError(null);
-    } catch (reason) {
-      // The last figures stay on screen; the error says they may be old.
-      if (active.current) setError(errorMessage(reason));
-    } finally {
-      if (active.current) setLoading(false);
-    }
-  }, []);
+  const { data, error: loadError, loading, reload: load } = useAsyncResource<Occupancy | null>("occupancy", getOccupancy, null);
+  // The last figures stay on screen after a failed refresh; the error says they may be old.
+  const error = loadError === undefined ? null : errorMessage(loadError);
 
   useEffect(() => {
-    active.current = true;
-    void load();
     const timer = setInterval(() => {
       // A hidden tab does not need fresh figures; it refreshes when shown again.
       if (document.visibilityState === "visible") void load();
@@ -47,7 +30,6 @@ export function OccupancyPage() {
     const onVisible = () => { if (document.visibilityState === "visible") void load(); };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
-      active.current = false;
       clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };

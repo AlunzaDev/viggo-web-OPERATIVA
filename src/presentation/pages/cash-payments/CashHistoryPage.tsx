@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { FaCashRegister, FaEye, FaSyncAlt } from "react-icons/fa";
 import {
   CrudActionsIsland,
@@ -7,6 +7,7 @@ import {
   SidebarFilterForm,
 } from "@alunzadev/viggo-ui";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
 import {
   formatCutStatus,
   formatDateTime,
@@ -26,10 +27,7 @@ import {
   resolveSelectedCashHistoryDetail,
   type ShiftStatusFilter,
 } from "../../services/cash-payments/cashHistoryFlow";
-import type {
-  CashRegisterShiftAggregate,
-  CashRegisterShiftDetail,
-} from "../../../domain/entities/cash-payments.entity";
+import type { CashRegisterShiftDetail } from "../../../domain/entities/cash-payments.entity";
 import "../../styles/cash-payments/CashHistoryPage.css";
 
 export function CashHistoryPage() {
@@ -42,15 +40,9 @@ export function CashHistoryPage() {
   const [draftDateFrom, setDraftDateFrom] = useState("");
   const [draftDateTo, setDraftDateTo] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [items, setItems] = useState<CashRegisterShiftDetail[]>([]);
-  const [aggregate, setAggregate] =
-    useState<CashRegisterShiftAggregate>(defaultCashShiftAggregate);
-  const [selectedDetail, setSelectedDetail] =
-    useState<CashRegisterShiftDetail | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [picked, setPicked] = useState<{ detail: CashRegisterShiftDetail; source: unknown } | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [total, setTotal] = useState(0);
+  const [detailError, setDetailError] = useState<string | null>(null);
 
   const activeFiltersCount = useMemo(
     () => getCashHistoryActiveFiltersCount({ status, dateFrom, dateTo }),
@@ -62,44 +54,36 @@ export function CashHistoryPage() {
     [dateFrom, dateTo, status],
   );
 
-  const loadHistory = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const history = useAsyncResource(`history:${JSON.stringify(queryParams)}`, () => loadCashHistoryFlow(queryParams));
+  const items = history.data?.items ?? [];
+  const total = history.data?.total ?? 0;
+  const aggregate = history.data?.aggregate ?? defaultCashShiftAggregate;
+  const loading = history.loading;
+  const error = detailError
+    ?? (history.error === undefined ? null : getErrorMessage(history.error, "No se pudo cargar el historial."));
+  // A detail opened from this list stays as loaded; after a reload it is matched against the new list.
+  const selectedDetail = picked && picked.source === history.data
+    ? picked.detail
+    : resolveSelectedCashHistoryDetail({ current: picked?.detail ?? null, items });
 
-    try {
-      const history = await loadCashHistoryFlow(queryParams);
-      setItems(history.items);
-      setTotal(history.total);
-      setAggregate(history.aggregate);
-      setSelectedDetail((current) =>
-        resolveSelectedCashHistoryDetail({
-          current,
-          items: history.items,
-        }),
-      );
-    } catch (requestError) {
-      setError(getErrorMessage(requestError, "No se pudo cargar el historial."));
-    } finally {
-      setLoading(false);
-    }
-  }, [queryParams]);
+  const loadHistory = () => {
+    setDetailError(null);
+    return history.reload();
+  };
 
   const loadDetail = async (shiftId: string) => {
     setDetailLoading(true);
-    setError(null);
+    setDetailError(null);
+    const source = history.data;
 
     try {
-      setSelectedDetail(await loadCashHistoryDetailFlow(shiftId));
+      setPicked({ detail: await loadCashHistoryDetailFlow(shiftId), source });
     } catch (requestError) {
-      setError(getErrorMessage(requestError, "No se pudo cargar el detalle."));
+      setDetailError(getErrorMessage(requestError, "No se pudo cargar el detalle."));
     } finally {
       setDetailLoading(false);
     }
   };
-
-  useEffect(() => {
-    void loadHistory();
-  }, [loadHistory]);
 
   return (
     <main className="cash-history-page">
@@ -127,6 +111,7 @@ export function CashHistoryPage() {
         }}
         activeFiltersCount={activeFiltersCount}
         onClearFilters={() => {
+          setDetailError(null);
           setStatus("all");
           setDateFrom("");
           setDateTo("");
@@ -314,6 +299,7 @@ export function CashHistoryPage() {
         title="Filtros de historial de caja"
         onClose={() => setIsFilterOpen(false)}
         onApply={() => {
+          setDetailError(null);
           setStatus(draftStatus);
           setDateFrom(draftDateFrom);
           setDateTo(draftDateTo);

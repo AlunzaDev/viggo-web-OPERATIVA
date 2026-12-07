@@ -1,5 +1,5 @@
 import { BaseCombobox, type ComboOption } from "@alunzadev/viggo-ui";
-import { useEffect, useState, type KeyboardEvent, type RefObject } from "react";
+import { useState, type KeyboardEvent, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import {
   FaArrowRight,
@@ -89,11 +89,10 @@ export function CashPaymentsWorkbench({
   const isShiftRequired =
     currentStepIndex === 0 && Boolean(selectedCashierId) && !loadingShift && !activeShiftDetail;
 
-  useEffect(() => {
-    if (isShiftRequired) {
-      setIsCashierComboboxOpen(false);
-    }
-  }, [isShiftRequired]);
+  // Without an open shift the cashier list closes (adjusted while rendering, not after).
+  if (isShiftRequired && isCashierComboboxOpen) {
+    setIsCashierComboboxOpen(false);
+  }
 
   return (
     <div className="cash-payments-panel">

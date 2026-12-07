@@ -16,9 +16,6 @@ export default defineConfig([
     extends: [js.configs.recommended, tseslint.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: { ecmaVersion: 2020, globals: globals.browser },
     rules: {
-      // Reglas del React Compiler: los casos existentes se corrigen en un issue aparte.
-      "react-hooks/set-state-in-effect": "off",
-      "react-hooks/refs": "off",
       "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true, argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },
   },

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import type {
   CashRegisterCutPreview,
   CashRegisterDenominationLine,
@@ -53,23 +53,23 @@ export const useCashPaymentsFlow = () => {
   const amountInputRef = useRef<HTMLInputElement | null>(null);
   const scannerResolveTimeoutRef = useRef<number | null>(null);
   const lastAutoResolvedQrRef = useRef("");
-  const resolveQrRef = useRef<
-    (source?: "scanner" | "manual") => Promise<void>
-  >(async () => undefined);
   const pendingInsertRef = useRef<{ fingerprint: string; key: string } | null>(null);
   const pendingMovementRef = useRef<{ fingerprint: string; key: string } | null>(null);
 
-  const [qrValue, setQrValue] = useState("");
+  // A flow left half way (same browser, within its time limit) is picked up where it was.
+  const [persistedState] = useState(() => readPersistedCashPaymentState(cashPaymentFlowStorageKey));
+  const [qrValue, setQrValue] = useState(persistedState?.qrValue ?? "");
   const [cashiers, setCashiers] = useState<CashierOption[]>([]);
   const [projects, setProjects] = useState<NamedOption[]>([]);
-  const [selectedCashierId, setSelectedCashierIdState] = useState("");
-  const [insertAmount, setInsertAmount] = useState("");
-  const [openingAmount, setOpeningAmount] = useState("");
-  const [openingNotes, setOpeningNotes] = useState("");
-  const [resolvedTicket, setResolvedTicket] = useState<TicketView | null>(null);
-  const [session, setSession] = useState<CashSession | null>(null);
-  const [activeShiftDetail, setActiveShiftDetail] =
+  const [selectedCashierId, setSelectedCashierIdState] = useState(persistedState?.selectedCashierId ?? "");
+  const [insertAmount, setInsertAmount] = useState(persistedState?.insertAmount ?? "");
+  const [openingAmount, setOpeningAmount] = useState(persistedState?.openingAmount ?? "");
+  const [openingNotes, setOpeningNotes] = useState(persistedState?.openingNotes ?? "");
+  const [resolvedTicket, setResolvedTicket] = useState<TicketView | null>(persistedState?.resolvedTicket ?? null);
+  const [session, setSession] = useState<CashSession | null>(persistedState?.session ?? null);
+  const [shiftDetailState, setActiveShiftDetail] =
     useState<CashRegisterShiftDetail | null>(null);
+  const activeShiftDetail = selectedCashierId.trim() ? shiftDetailState : null;
   const [cutPreview, setCutPreview] = useState<CashRegisterCutPreview | null>(null);
   const [movementAmount, setMovementAmount] = useState("");
   const [movementConcept, setMovementConcept] = useState("");
@@ -82,7 +82,11 @@ export const useCashPaymentsFlow = () => {
   );
   const [loading, setLoading] = useState(false);
   const [loadingCashiers, setLoadingCashiers] = useState(true);
-  const [loadingShift, setLoadingShift] = useState(false);
+  const [refreshingShift, setLoadingShift] = useState(false);
+  // The cashier whose shift was last looked up; until it matches the selected one, the shift is loading.
+  const [shiftLoadedFor, setShiftLoadedFor] = useState<string | null>(null);
+  const loadingShift =
+    refreshingShift || (Boolean(selectedCashierId.trim()) && shiftLoadedFor !== selectedCashierId);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [scannerMeta, setScannerMeta] = useState(createEmptyScannerMeta);
@@ -182,19 +186,6 @@ export const useCashPaymentsFlow = () => {
   };
 
   useEffect(() => {
-    const persistedState = readPersistedCashPaymentState(cashPaymentFlowStorageKey);
-    if (!persistedState) return;
-
-    setQrValue(persistedState.qrValue);
-    setSelectedCashierIdState(persistedState.selectedCashierId);
-    setInsertAmount(persistedState.insertAmount);
-    setOpeningAmount(persistedState.openingAmount);
-    setOpeningNotes(persistedState.openingNotes);
-    setResolvedTicket(persistedState.resolvedTicket);
-    setSession(persistedState.session);
-  }, [cashPaymentFlowStorageKey]);
-
-  useEffect(() => {
     if (!successMessage) return;
 
     const timeoutId = window.setTimeout(() => {
@@ -291,7 +282,26 @@ export const useCashPaymentsFlow = () => {
   }, [currentStepIndex, isSessionClosed, isShiftRequiredForCheckout, session]);
 
   useEffect(() => {
-    void refreshActiveShift(selectedCashierId);
+    const cashierId = selectedCashierId;
+    if (!cashierId.trim()) return;
+    let active = true;
+    getActiveCashRegisterShift(cashierId).then(
+      (detail) => {
+        if (!active) return;
+        setActiveShiftDetail(detail);
+        setCutPreview(null);
+        setShiftLoadedFor(cashierId);
+      },
+      () => {
+        if (!active) return;
+        setActiveShiftDetail(null);
+        setCutPreview(null);
+        setShiftLoadedFor(cashierId);
+      },
+    );
+    return () => {
+      active = false;
+    };
   }, [selectedCashierId]);
 
   useEffect(() => {
@@ -304,27 +314,6 @@ export const useCashPaymentsFlow = () => {
       activeElement.blur();
     }
   }, [isShiftRequiredForCheckout]);
-
-  useEffect(() => {
-    if (
-      !isTicketIdReady(qrValue) ||
-      loading ||
-      currentStepIndex !== 0 ||
-      !qrValue.trim() ||
-      lastAutoResolvedQrRef.current === qrValue.trim()
-    ) {
-      clearScannerTimeout();
-      return;
-    }
-
-    clearScannerTimeout();
-    scannerResolveTimeoutRef.current = window.setTimeout(() => {
-      lastAutoResolvedQrRef.current = qrValue.trim();
-      void resolveQrRef.current("manual");
-    }, SCANNER_IDLE_RESOLVE_MS);
-
-    return clearScannerTimeout;
-  }, [currentStepIndex, loading, qrValue]);
 
   const resolveQr = async (source: "scanner" | "manual" = "manual") => {
     if (!qrValue.trim()) {
@@ -366,7 +355,29 @@ export const useCashPaymentsFlow = () => {
     }
   };
 
-  resolveQrRef.current = resolveQr;
+
+  const resolveQrFromScanner = useEffectEvent(() => resolveQr("manual"));
+
+  useEffect(() => {
+    if (
+      !isTicketIdReady(qrValue) ||
+      loading ||
+      currentStepIndex !== 0 ||
+      !qrValue.trim() ||
+      lastAutoResolvedQrRef.current === qrValue.trim()
+    ) {
+      clearScannerTimeout();
+      return;
+    }
+
+    clearScannerTimeout();
+    scannerResolveTimeoutRef.current = window.setTimeout(() => {
+      lastAutoResolvedQrRef.current = qrValue.trim();
+      void resolveQrFromScanner();
+    }, SCANNER_IDLE_RESOLVE_MS);
+
+    return clearScannerTimeout;
+  }, [currentStepIndex, loading, qrValue]);
 
   const startSession = async () => {
     setLoading(true);

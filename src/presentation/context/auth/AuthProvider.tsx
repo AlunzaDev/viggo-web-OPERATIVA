@@ -71,33 +71,30 @@ const readLocalBarrierBlasterHighScore = (): number => {
   return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
 };
 
+const readInitialSession = (): { token: string | null; user: AuthUserEntity | null } => {
+  const storedToken = window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+  const storedUser = readStoredUser();
+
+  if (storedToken && storedUser) {
+    markSessionToken(storedToken);
+    return { token: storedToken, user: storedUser };
+  }
+
+  clearStoredSession();
+  markSessionToken(null);
+  return { token: null, user: null };
+};
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(null);
+  const [initialSession] = useState(readInitialSession);
 
-  const [user, setUser] = useState<AuthUserEntity | null>(null);
+  const [token, setToken] = useState<string | null>(initialSession.token);
 
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<AuthUserEntity | null>(initialSession.user);
+
+  const loading = false;
 
   const [sessionExpired, setSessionExpired] = useState(false);
-
-  useEffect(() => {
-    const storedToken = window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
-
-    const storedUser = readStoredUser();
-
-    if (storedToken && storedUser) {
-      markSessionToken(storedToken);
-      setToken(storedToken);
-      setUser(storedUser);
-    } else {
-      clearStoredSession();
-      markSessionToken(null);
-      setToken(null);
-      setUser(null);
-    }
-
-    setLoading(false);
-  }, []);
 
   useEffect(() => {
     const handleSessionExpired = () => {

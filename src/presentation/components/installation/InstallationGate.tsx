@@ -1,5 +1,5 @@
 import { ScreenLoader } from "@alunzadev/viggo-ui";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { FaCheckCircle, FaExclamationTriangle, FaKey, FaLink, FaLock, FaParking, FaSyncAlt } from "react-icons/fa";
 import { type LocalInstallation } from "../../di/installation";
 import { type InstallationLinkProject } from "../../di/installation";
@@ -79,38 +79,45 @@ export function InstallationGate({ children }: InstallationGateProps) {
     );
   };
 
-  const loadData = async () => {
-    setLoading(true);
-    try {
-      const nextState = await loadInstallationGateState();
-      setInstallation(nextState.installation);
-      setBackendUnavailable(nextState.backendUnavailable);
-    } catch (loadError) {
-      setInstallation(null);
-      const message =
-        loadError instanceof Error
-          ? loadError.message
-          : typeof loadError === "object" && loadError !== null && "message" in loadError
-            ? String((loadError as { message: unknown }).message)
-            : "No se pudo cargar la configuracion de instalacion.";
-      const unavailable =
-        typeof loadError === "object" &&
-        loadError !== null &&
-        "backendUnavailable" in loadError
-          ? Boolean((loadError as { backendUnavailable?: unknown }).backendUnavailable)
-          : isBackendUnavailableMessage(message);
-      setBackendUnavailable(unavailable);
-      showInstallationAlert(
-        message,
-      );
-    } finally {
-      setLoading(false);
-    }
+  const applyLoadedState = (nextState: Awaited<ReturnType<typeof loadInstallationGateState>>) => {
+    setInstallation(nextState.installation);
+    setBackendUnavailable(nextState.backendUnavailable);
+    setLoading(false);
   };
 
+  const failLoad = (loadError: unknown) => {
+    setInstallation(null);
+    const message =
+      loadError instanceof Error
+        ? loadError.message
+        : typeof loadError === "object" && loadError !== null && "message" in loadError
+          ? String((loadError as { message: unknown }).message)
+          : "No se pudo cargar la configuracion de instalacion.";
+    const unavailable =
+      typeof loadError === "object" &&
+      loadError !== null &&
+      "backendUnavailable" in loadError
+        ? Boolean((loadError as { backendUnavailable?: unknown }).backendUnavailable)
+        : isBackendUnavailableMessage(message);
+    setBackendUnavailable(unavailable);
+    showInstallationAlert(message);
+    setLoading(false);
+  };
+
+  const loadData = () => {
+    setLoading(true);
+    return loadInstallationGateState().then(applyLoadedState, failLoad);
+  };
+
+  const onInitialState = useEffectEvent(applyLoadedState);
+  const onInitialError = useEffectEvent(failLoad);
+
+  // The first load runs at mount, when the gate already starts as loading.
   useEffect(() => {
-    void loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- carga única al montar; se corrige con las reglas del React Compiler.
+    void loadInstallationGateState().then(
+      (nextState) => onInitialState(nextState),
+      (loadError: unknown) => onInitialError(loadError),
+    );
   }, []);
 
   const polling = shouldPollInstallation(installation, backendUnavailable);

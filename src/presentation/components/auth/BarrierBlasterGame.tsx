@@ -596,14 +596,14 @@ export function BarrierBlasterGame({
     highScoreRef.current = highScore;
   }, [highScore]);
 
-  useEffect(() => {
-    if (typeof initialHighScore !== "number" || !Number.isFinite(initialHighScore)) {
-      return;
+  // A new record from the server replaces the one on screen (adjusted while rendering, not after).
+  const [syncedInitialHighScore, setSyncedInitialHighScore] = useState(initialHighScore);
+  if (syncedInitialHighScore !== initialHighScore) {
+    setSyncedInitialHighScore(initialHighScore);
+    if (typeof initialHighScore === "number" && Number.isFinite(initialHighScore)) {
+      setHighScore(Math.max(0, Math.floor(initialHighScore)));
     }
-    const normalizedHighScore = Math.max(0, Math.floor(initialHighScore));
-    highScoreRef.current = normalizedHighScore;
-    setHighScore(normalizedHighScore);
-  }, [initialHighScore]);
+  }
 
   useEffect(() => {
     modeRef.current = mode;

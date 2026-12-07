@@ -72,6 +72,11 @@ npm test            # vitest
 npm run build
 ```
 
-## Pendiente
+## Efectos y estado
 
-Las reglas del React Compiler `react-hooks/set-state-in-effect` y `react-hooks/refs` están apagadas en `eslint.config.js` hasta corregir los casos existentes.
+Las reglas del React Compiler están prendidas: un efecto no copia ni ajusta estado después de pintar.
+
+- Para cargar datos, `presentation/hooks/shared/useAsyncResource`: el efecto solo escribe cuando llega la respuesta y `loading` se deriva.
+- Lo que sale de otros datos (página visible con `clampPage`, elemento seleccionado, formulario a partir de lo guardado) se calcula en el render.
+- Si un valor debe cambiar cuando cambia una prop, se ajusta durante el render o se reinicia el componente con `key`.
+- Un efecto que necesita la última versión de una función usa `useEffectEvent`, no un `ref` escrito en el render.

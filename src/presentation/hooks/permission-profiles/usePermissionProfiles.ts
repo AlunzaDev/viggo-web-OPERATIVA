@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { PermissionProfileEntity } from "../../../domain/entities/permission-profile.entity";
 import { getApiErrorMessage } from "../../di/http";
 import {
@@ -7,6 +7,7 @@ import {
   fetchPermissionProfiles,
   updatePermissionProfile,
 } from "../../di/permission-profiles";
+import { useAsyncResource } from "../shared/useAsyncResource";
 
 type PermissionProfilePayload = {
   nombre: string;
@@ -16,33 +17,26 @@ type PermissionProfilePayload = {
 };
 
 export function usePermissionProfiles() {
-  const [profiles, setProfiles] = useState<PermissionProfileEntity[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [actionError, setError] = useState<string | null>(null);
 
   const getErrorMessage = (errorValue: unknown, fallback: string): string => {
     return getApiErrorMessage(errorValue) || (errorValue instanceof Error ? errorValue.message : fallback);
   };
 
-  const fetchProfiles = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const result = await fetchPermissionProfiles();
-      setProfiles(result);
-    } catch (err) {
-      setError(getErrorMessage(err, "No se pudieron cargar los perfiles"));
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+  const resource = useAsyncResource<PermissionProfileEntity[]>("all", fetchPermissionProfiles, []);
+  const { setData: setProfiles, reload } = resource;
+  const profiles = resource.data;
+  const isLoading = resource.loading;
+  const error = actionError
+    ?? (resource.error === undefined ? null : getErrorMessage(resource.error, "No se pudieron cargar los perfiles"));
 
-  useEffect(() => {
-    void fetchProfiles();
-  }, [fetchProfiles]);
+  const fetchProfiles = useCallback(() => {
+    setError(null);
+    return reload();
+  }, [reload]);
 
   const createProfile = useCallback(async (payload: PermissionProfilePayload) => {
     setIsSaving(true);
@@ -58,7 +52,7 @@ export function usePermissionProfiles() {
     } finally {
       setIsSaving(false);
     }
-  }, []);
+  }, [setProfiles]);
 
   const updateProfile = useCallback(async (id: string, payload: Partial<PermissionProfilePayload>) => {
     setIsUpdating(true);
@@ -78,7 +72,7 @@ export function usePermissionProfiles() {
     } finally {
       setIsUpdating(false);
     }
-  }, []);
+  }, [setProfiles]);
 
   const deleteProfile = useCallback(async (id: string) => {
     setIsDeleting(true);
@@ -93,7 +87,7 @@ export function usePermissionProfiles() {
     } finally {
       setIsDeleting(false);
     }
-  }, []);
+  }, [setProfiles]);
 
   return {
     profiles,

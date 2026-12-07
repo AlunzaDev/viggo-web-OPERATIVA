@@ -1,10 +1,11 @@
 import { InfoChip, PageHeader } from "@alunzadev/viggo-ui";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FaCalculator, FaHistory, FaSave, FaTags } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { hasModuleAccess } from "../../../domain/entities/module-access.entity";
 import { useAuth } from "../../context/auth/useAuth";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
 import {
   getParkingRate,
   getParkingRateHistory,
@@ -42,48 +43,51 @@ export function ParkingRatePage() {
   const { user } = useAuth();
   // Changing the rate belongs with tickets, as on the server.
   const canEdit = user?.role === "superRole" || hasModuleAccess(user?.modules, "tickets");
-  const [current, setCurrent] = useState<ParkingRateState | null>(null);
-  const [history, setHistory] = useState<Array<ParkingRate & { descripcion: string }>>([]);
-  const [form, setForm] = useState<ParkingRateForm>(DEFAULT_RATE_FORM);
-  const [loading, setLoading] = useState(true);
+  const resource = useAsyncResource(`rate:${canEdit}`, async () => {
+    const state = await getParkingRate();
+    const history: Array<ParkingRate & { descripcion: string }> = canEdit ? await getParkingRateHistory() : [];
+    return { state, history };
+  });
+  const current: ParkingRateState | null = resource.data?.state ?? null;
+  const history = resource.data?.history ?? [];
+  const loading = resource.loading;
+  // The form starts from the saved rate; once edited it keeps the draft until it is saved or discarded.
+  const [editedForm, setForm] = useState<ParkingRateForm | null>(null);
+  const form = useMemo(
+    () => editedForm ?? (current?.tarifa ? rulesToForm(current.tarifa) : DEFAULT_RATE_FORM),
+    [current, editedForm],
+  );
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [actionError, setError] = useState<string | null>(null);
+  const error = actionError ?? (resource.error === undefined ? null : errorMessage(resource.error, "No se pudo cargar la tarifa"));
   const [stay, setStay] = useState({ hours: "1", minutes: "20" });
-  const [simulation, setSimulation] = useState<ParkingFeeSimulation | null>(null);
-  const [simulationError, setSimulationError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true); setError(null);
-    try {
-      const state = await getParkingRate();
-      setCurrent(state);
-      if (state.tarifa) setForm(rulesToForm(state.tarifa));
-      if (canEdit) setHistory(await getParkingRateHistory());
-    } catch (loadError) {
-      setError(errorMessage(loadError, "No se pudo cargar la tarifa"));
-    } finally {
-      setLoading(false);
-    }
-  }, [canEdit]);
-  useEffect(() => { void load(); }, [load]);
+  const [simulationResult, setSimulationResult] = useState<{ simulation: ParkingFeeSimulation | null; error: string | null }>({ simulation: null, error: null });
 
   const draft = useMemo(() => formToRules(form), [form]);
   const savedForm = current?.tarifa ? rulesToForm(current.tarifa) : null;
   const dirty = canEdit && (!savedForm || (Object.keys(form) as Array<keyof ParkingRateForm>).some((key) => form[key].trim() !== savedForm[key]));
   const minutes = toMinutes(stay.hours, stay.minutes);
 
+  // An invalid stay or draft is reported right away; only a valid one goes to the server.
+  const simulationBlock = minutes === null
+    ? "Escribe horas y minutos enteros"
+    : canEdit && "error" in draft ? draft.error : null;
+  const simulation = simulationBlock ? null : simulationResult.simulation;
+  const simulationError = simulationBlock ?? simulationResult.error;
+
   // The calculator follows the draft while it is edited (or the current rate for read-only users).
   useEffect(() => {
-    if (minutes === null) { setSimulation(null); setSimulationError("Escribe horas y minutos enteros"); return; }
-    if (canEdit && "error" in draft) { setSimulation(null); setSimulationError(draft.error); return; }
+    if (minutes === null || simulationBlock) return;
     let active = true;
     const timer = setTimeout(() => {
       simulateParkingFee(minutes, canEdit && "rules" in draft ? draft.rules : undefined)
-        .then((result) => { if (active) { setSimulation(result); setSimulationError(null); } })
-        .catch((simulateError: unknown) => { if (active) setSimulationError(errorMessage(simulateError, "No se pudo calcular")); });
+        .then((result) => { if (active) setSimulationResult({ simulation: result, error: null }); })
+        .catch((simulateError: unknown) => {
+          if (active) setSimulationResult((previous) => ({ ...previous, error: errorMessage(simulateError, "No se pudo calcular") }));
+        });
     }, 300);
     return () => { active = false; clearTimeout(timer); };
-  }, [canEdit, draft, minutes]);
+  }, [canEdit, draft, minutes, simulationBlock]);
 
   const save = async () => {
     if (!("rules" in draft)) { setError(draft.error); return; }
@@ -97,9 +101,10 @@ export function ParkingRatePage() {
     setSaving(true); setError(null);
     try {
       const state = await saveParkingRate(draft.rules);
-      setCurrent(state);
-      setForm(rulesToForm(state.tarifa!));
-      setHistory(await getParkingRateHistory());
+      resource.setData((previous) => ({ state, history: previous?.history ?? [] }));
+      setForm(null);
+      const nextHistory = await getParkingRateHistory();
+      resource.setData((previous) => ({ state: previous?.state ?? state, history: nextHistory }));
     } catch (saveError) {
       setError(errorMessage(saveError, "No se pudo guardar la tarifa"));
     } finally {

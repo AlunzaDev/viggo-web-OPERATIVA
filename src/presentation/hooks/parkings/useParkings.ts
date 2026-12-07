@@ -1,27 +1,17 @@
-import { useCallback, useEffect, useState } from "react";
 import { ParkingEntity } from "../../../domain/entities/parking.entity";
 import { getParkingsUseCase } from "../../di/parkings";
+import { useAsyncResource } from "../shared/useAsyncResource";
 
 export function useParkings() {
-    const [parkings, setParkings] = useState<ParkingEntity[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const resource = useAsyncResource<ParkingEntity[]>("all", () => getParkingsUseCase.execute(), []);
+    const error = resource.error === undefined
+        ? null
+        : resource.error instanceof Error ? resource.error.message : "No se pudieron cargar los proyectos";
 
-    const fetchParkings = useCallback(async () => {
-        setIsLoading(true);
-        setError(null);
-        try {
-            setParkings(await getParkingsUseCase.execute());
-        } catch (err: unknown) {
-            setError(err instanceof Error ? err.message : "No se pudieron cargar los proyectos");
-        } finally {
-            setIsLoading(false);
-        }
-    }, []);
-
-    useEffect(() => {
-        void fetchParkings();
-    }, [fetchParkings]);
-
-    return { parkings, isLoading, error, fetchParkings };
+    return {
+        parkings: resource.data,
+        isLoading: resource.loading,
+        error,
+        fetchParkings: resource.reload,
+    };
 }

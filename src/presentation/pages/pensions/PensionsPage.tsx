@@ -1,5 +1,7 @@
 import { CopyableId, CreateModalBase, CrudActionsIsland, CrudRowActions, CrudStatusBadge, TableBase, UniqueModalBase } from "@alunzadev/viggo-ui";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
+import { clampPage } from "../../utils/pagination";
 import { FaAlignLeft, FaCalendarAlt, FaClock, FaDollarSign, FaPlus, FaPowerOff, FaProjectDiagram, FaTicketAlt } from "react-icons/fa";
 import { getApiErrorMessage } from "../../di/http";
 import { loadProjectOptions } from "../../di/catalogs";
@@ -239,43 +241,33 @@ function PensionDetailModal({
 
 export function PensionsPage() {
   usePageTitle("Pensiones");
-  const [items, setItems] = useState<Pension[]>([]);
-  const [projects, setProjects] = useState<ProyectoOption[]>([]);
   const [form, setForm] = useState<PensionForm>(INITIAL_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [selectedItem, setSelectedItem] = useState<Pension | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [actionError, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [totalItems, setTotalItems] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
+  const resource = useAsyncResource(JSON.stringify([page, pageSize, search]), async () => {
+    const [firstTry, projects] = await Promise.all([loadPensionsPage(page, pageSize, search), loadProjectOptions()]);
+    // Past the last page (e.g. the last row of it was deleted): show the last one instead.
+    const lastPage = Math.max(1, firstTry.totalPages);
+    const pensionsPage = page > lastPage ? await loadPensionsPage(lastPage, pageSize, search) : firstTry;
+    return { pensionsPage, projects };
+  });
+  const items = useMemo<Pension[]>(() => resource.data?.pensionsPage.items ?? [], [resource.data]);
+  const projects = useMemo<ProyectoOption[]>(() => resource.data?.projects ?? [], [resource.data]);
+  const totalItems = resource.data?.pensionsPage.total ?? 0;
+  const totalPages = Math.max(1, resource.data?.pensionsPage.totalPages ?? 1);
+  const loading = resource.loading;
+  const error = actionError ?? (resource.error === undefined ? null : getErrorMessage(resource.error, "No se pudieron cargar las pensiones"));
 
   const projectById = useMemo(() => new Map(projects.map((project) => [project.id, project.nombre])), [projects]);
 
-  const loadData = useCallback(async () => {
-    setLoading(true); setError(null);
-    try {
-      const [pensionesResponse, proyectosData] = await Promise.all([
-        loadPensionsPage(page, pageSize, search),
-        loadProjectOptions(),
-      ]);
-      const pensionesPage = pensionesResponse;
-      setItems(pensionesPage.items);
-      setProjects(proyectosData);
-      setTotalItems(pensionesPage.total);
-      setTotalPages(Math.max(1, pensionesPage.totalPages));
-    } catch (loadError) {
-      setError(getErrorMessage(loadError, "No se pudieron cargar las pensiones"));
-    } finally {
-      setLoading(false);
-    }
-  }, [page, pageSize, search]);
-  useEffect(() => { void loadData(); }, [loadData]);
-  useEffect(() => { if (page > totalPages) setPage(totalPages); }, [page, totalPages]);
+  const loadData = () => { setError(null); return resource.reload(); };
+  const currentPage = clampPage(page, totalPages);
 
   const openCreate = () => { setEditingId(null); setForm({ ...createInitialPensionForm(), proyecto: projects[0]?.id ?? "" }); setIsModalOpen(true); };
   const openEdit = (item: Pension) => { setSelectedItem(null); setEditingId(item.id); setForm(buildPensionForm(item)); setIsModalOpen(true); };
@@ -308,7 +300,7 @@ export function PensionsPage() {
     <main className="admin-crud-page">
       <CrudActionsIsland searchValue={search} onSearchChange={(event) => { setSearch(event.target.value); setPage(1); }} onSearchClear={() => { setSearch(""); setPage(1); }} searchPlaceholder="Buscar pensiones" showCreate createLabel="Crear pension" createIcon={<FaPlus />} onCreate={openCreate} isBusy={loading || saving} />
       {error ? <p className="admin-crud-error">{error}</p> : null}
-      <TableBase withCard={false} isLoading={loading} isEmpty={items.length === 0} emptyMessage="No se encontraron pensiones." page={page} pageSize={pageSize} totalItems={totalItems} totalPages={totalPages} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} pageSizeOptions={PAGE_SIZE_OPTIONS} columns={<tr><th>nombre</th><th>proyecto</th><th>precio</th><th className="col-status">estado</th><th>acciones</th></tr>}>
+      <TableBase withCard={false} isLoading={loading} isEmpty={items.length === 0} emptyMessage="No se encontraron pensiones." page={currentPage} pageSize={pageSize} totalItems={totalItems} totalPages={totalPages} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} pageSizeOptions={PAGE_SIZE_OPTIONS} columns={<tr><th>nombre</th><th>proyecto</th><th>precio</th><th className="col-status">estado</th><th>acciones</th></tr>}>
         {items.map((item) => <tr key={item.id} className="base-table__row"><td>{item.nombre}</td><td>{projectById.get(item.proyecto) ?? item.proyecto}</td><td>{item.precio}</td><td className="col-status"><CrudStatusBadge label={item.estado ? "Activo" : "Inactivo"} variant={item.estado ? "active" : "inactive"} /></td><td><CrudRowActions entityName={`pension ${item.nombre}`} isActive={item.estado} onView={() => setSelectedItem(item)} onEdit={() => openEdit(item)} onToggleStatus={() => toggleItemState(item)} toggleStyle="power" /></td></tr>)}
       </TableBase>
       <PensionDetailModal

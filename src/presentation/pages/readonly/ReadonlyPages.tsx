@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
 import { FaCalendarAlt, FaCreditCard, FaExchangeAlt, FaParking, FaReceipt, FaTicketAlt, FaUser } from "react-icons/fa";
 import {
   getApiErrorMessage,
@@ -41,21 +42,14 @@ const formatMoney = (value: unknown, currency = "MXN") => {
   if (!Number.isFinite(amount)) return "0";
   return new Intl.NumberFormat("es-MX", { style: "currency", currency }).format(amount);
 };
+const NO_OPTIONS: Option[] = [];
 const makeOptionMap = (values: Option[]) => new Map(values.map((item) => [item.id, item.nombre]));
 
 export function TicketsPage() {
-  const [rows, setRows] = useState<TicketRow[]>([]);
-  const [projects, setProjects] = useState<Option[]>([]);
-  const [modules, setModules] = useState<Option[]>([]);
-  const [users, setUsers] = useState<Option[]>([]);
   const [selected, setSelected] = useState<TicketRow | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [totalItems, setTotalItems] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState(ALL_FILTER_VALUE);
   const [statusFilter, setStatusFilter] = useState(ALL_FILTER_VALUE);
@@ -67,27 +61,21 @@ export function TicketsPage() {
   const [draftPaymentFilter, setDraftPaymentFilter] = useState(ALL_FILTER_VALUE);
   const [draftFromDate, setDraftFromDate] = useState("");
   const [draftToDate, setDraftToDate] = useState("");
+  const activeFiltersCount = [projectFilter, statusFilter, paymentFilter].filter((value) => value !== ALL_FILTER_VALUE).length + [fromDate, toDate].filter(Boolean).length;
+
+  const query = { page, limit: pageSize, search: search.trim() || undefined, proyecto: projectFilter !== ALL_FILTER_VALUE ? projectFilter : undefined, status: statusFilter !== ALL_FILTER_VALUE ? statusFilter : undefined, pagado: paymentFilter !== ALL_FILTER_VALUE ? paymentFilter : undefined, from: toDateStartTimestamp(fromDate), to: toDateEndTimestamp(toDate) };
+  const resource = useAsyncResource(`tickets:${JSON.stringify(query)}`, () => loadReadonlyTicketsData(query));
+  const rows = resource.data?.rows ?? [];
+  const projects = resource.data?.projects ?? NO_OPTIONS;
+  const modules = resource.data?.modules ?? NO_OPTIONS;
+  const users = resource.data?.users ?? NO_OPTIONS;
+  const loading = resource.loading;
+  const error = resource.error === undefined ? null : getErrorMessage(resource.error, "No se pudieron cargar los tickets");
+  const totalItems = resource.data?.total ?? 0;
+  const totalPages = Math.max(1, resource.data?.totalPages ?? 1);
   const projectById = useMemo(() => makeOptionMap(projects), [projects]);
   const moduleById = useMemo(() => makeOptionMap(modules), [modules]);
   const userById = useMemo(() => makeOptionMap(users), [users]);
-  const activeFiltersCount = [projectFilter, statusFilter, paymentFilter].filter((value) => value !== ALL_FILTER_VALUE).length + [fromDate, toDate].filter(Boolean).length;
-
-  const loadData = useCallback(async () => {
-    setLoading(true); setError(null);
-    try {
-      const result = await loadReadonlyTicketsData({ page, limit: pageSize, search: search.trim() || undefined, proyecto: projectFilter !== ALL_FILTER_VALUE ? projectFilter : undefined, status: statusFilter !== ALL_FILTER_VALUE ? statusFilter : undefined, pagado: paymentFilter !== ALL_FILTER_VALUE ? paymentFilter : undefined, from: toDateStartTimestamp(fromDate), to: toDateEndTimestamp(toDate) });
-      setRows(result.rows);
-      setProjects(result.projects);
-      setModules(result.modules);
-      setUsers(result.users);
-      setTotalItems(result.total);
-      setTotalPages(Math.max(1, result.totalPages));
-    } catch (loadError) {
-      setError(getErrorMessage(loadError, "No se pudieron cargar los tickets"));
-    } finally { setLoading(false); }
-  }, [fromDate, page, pageSize, paymentFilter, projectFilter, search, statusFilter, toDate]);
-
-  useEffect(() => { void loadData(); }, [loadData]);
 
   return <>
     <SharedReadonlyTablePage
@@ -206,18 +194,10 @@ export function TicketsPage() {
 }
 
 export function PensionMovesPage() {
-  const [rows, setRows] = useState<MoveRow[]>([]);
-  const [projects, setProjects] = useState<Option[]>([]);
-  const [modules, setModules] = useState<Option[]>([]);
-  const [passes, setPasses] = useState<Option[]>([]);
   const [selected, setSelected] = useState<MoveRow | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [totalItems, setTotalItems] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState(ALL_FILTER_VALUE);
   const [typeFilter, setTypeFilter] = useState(ALL_FILTER_VALUE);
@@ -227,25 +207,21 @@ export function PensionMovesPage() {
   const [draftTypeFilter, setDraftTypeFilter] = useState(ALL_FILTER_VALUE);
   const [draftFromDate, setDraftFromDate] = useState("");
   const [draftToDate, setDraftToDate] = useState("");
+  const activeFiltersCount = [projectFilter, typeFilter].filter((value) => value !== ALL_FILTER_VALUE).length + [fromDate, toDate].filter(Boolean).length;
+
+  const query = { page, limit: pageSize, search: search.trim() || undefined, proyecto: projectFilter !== ALL_FILTER_VALUE ? projectFilter : undefined, tipo: typeFilter !== ALL_FILTER_VALUE ? typeFilter : undefined, from: toDateStartTimestamp(fromDate), to: toDateEndTimestamp(toDate) };
+  const resource = useAsyncResource(`moves:${JSON.stringify(query)}`, () => loadReadonlyPensionMovesData(query));
+  const rows = resource.data?.rows ?? [];
+  const projects = resource.data?.projects ?? NO_OPTIONS;
+  const modules = resource.data?.modules ?? NO_OPTIONS;
+  const passes = resource.data?.passes ?? NO_OPTIONS;
+  const loading = resource.loading;
+  const error = resource.error === undefined ? null : getErrorMessage(resource.error, "No se pudieron cargar los movimientos");
+  const totalItems = resource.data?.total ?? 0;
+  const totalPages = Math.max(1, resource.data?.totalPages ?? 1);
   const projectById = useMemo(() => makeOptionMap(projects), [projects]);
   const moduleById = useMemo(() => makeOptionMap(modules), [modules]);
   const passById = useMemo(() => makeOptionMap(passes), [passes]);
-  const activeFiltersCount = [projectFilter, typeFilter].filter((value) => value !== ALL_FILTER_VALUE).length + [fromDate, toDate].filter(Boolean).length;
-
-  const loadData = useCallback(async () => {
-    setLoading(true); setError(null);
-    try {
-      const result = await loadReadonlyPensionMovesData({ page, limit: pageSize, search: search.trim() || undefined, proyecto: projectFilter !== ALL_FILTER_VALUE ? projectFilter : undefined, tipo: typeFilter !== ALL_FILTER_VALUE ? typeFilter : undefined, from: toDateStartTimestamp(fromDate), to: toDateEndTimestamp(toDate) });
-      setRows(result.rows);
-      setProjects(result.projects);
-      setModules(result.modules);
-      setPasses(result.passes);
-      setTotalItems(result.total);
-      setTotalPages(Math.max(1, result.totalPages));
-    } catch (loadError) { setError(getErrorMessage(loadError, "No se pudieron cargar los movimientos")); }
-    finally { setLoading(false); }
-  }, [fromDate, page, pageSize, projectFilter, search, toDate, typeFilter]);
-  useEffect(() => { void loadData(); }, [loadData]);
 
   return <>
     <SharedReadonlyTablePage
@@ -345,15 +321,10 @@ export function PensionMovesPage() {
 }
 
 export function PaymentsPage() {
-  const [rows, setRows] = useState<PaymentRow[]>([]);
   const [selected, setSelected] = useState<PaymentRow | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [totalItems, setTotalItems] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [typeFilter, setTypeFilter] = useState(ALL_FILTER_VALUE);
   const [statusFilter, setStatusFilter] = useState(ALL_FILTER_VALUE);
@@ -364,17 +335,13 @@ export function PaymentsPage() {
   const [draftFromDate, setDraftFromDate] = useState("");
   const [draftToDate, setDraftToDate] = useState("");
   const activeFiltersCount = [typeFilter, statusFilter].filter((value) => value !== ALL_FILTER_VALUE).length + [fromDate, toDate].filter(Boolean).length;
-  const loadData = useCallback(async () => {
-    setLoading(true); setError(null);
-    try {
-      const result = await loadReadonlyPaymentsData({ page, limit: pageSize, search: search.trim() || undefined, type: typeFilter !== ALL_FILTER_VALUE ? typeFilter : undefined, status: statusFilter !== ALL_FILTER_VALUE ? statusFilter : undefined, from: toDateStartTimestamp(fromDate), to: toDateEndTimestamp(toDate) });
-      setRows(result.rows);
-      setTotalItems(result.total);
-      setTotalPages(Math.max(1, result.totalPages));
-    } catch (loadError) { setError(getErrorMessage(loadError, "No se pudieron cargar los pagos")); }
-    finally { setLoading(false); }
-  }, [fromDate, page, pageSize, search, statusFilter, toDate, typeFilter]);
-  useEffect(() => { void loadData(); }, [loadData]);
+  const query = { page, limit: pageSize, search: search.trim() || undefined, type: typeFilter !== ALL_FILTER_VALUE ? typeFilter : undefined, status: statusFilter !== ALL_FILTER_VALUE ? statusFilter : undefined, from: toDateStartTimestamp(fromDate), to: toDateEndTimestamp(toDate) };
+  const resource = useAsyncResource(`payments:${JSON.stringify(query)}`, () => loadReadonlyPaymentsData(query));
+  const rows = resource.data?.rows ?? [];
+  const loading = resource.loading;
+  const error = resource.error === undefined ? null : getErrorMessage(resource.error, "No se pudieron cargar los pagos");
+  const totalItems = resource.data?.total ?? 0;
+  const totalPages = Math.max(1, resource.data?.totalPages ?? 1);
 
   return <>
     <SharedReadonlyTablePage

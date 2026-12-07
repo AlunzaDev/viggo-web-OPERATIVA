@@ -41,8 +41,11 @@ export function useRemoteSupportPrewarm(
   module: ModuleEntity | null,
   projectRemoteSupportBaseUrl = "",
 ) {
-  const [loginUrl, setLoginUrl] = useState("");
-  const [status, setStatus] = useState<PrewarmStatus>("idle");
+  const [result, setResult] = useState<{ key: string; loginUrl: string; status: PrewarmStatus }>({
+    key: "",
+    loginUrl: "",
+    status: "idle",
+  });
   const activeProjectRef = useRef("");
 
   const projectKey = useMemo(
@@ -67,6 +70,11 @@ export function useRemoteSupportPrewarm(
     };
   }, [module, projectRemoteSupportBaseUrl]);
 
+  // Until the session for the current project arrives, the hook reports it as warming up.
+  const current = projectKey && result.key === projectKey ? result : null;
+  const loginUrl = current?.loginUrl ?? "";
+  const status: PrewarmStatus = !projectKey ? "idle" : current?.status ?? "warming";
+
   const desktopUrl = remoteSupportUrls.desktopUrl;
   const terminalUrl = remoteSupportUrls.terminalUrl;
   const activeUrl = desktopUrl || loginUrl;
@@ -75,46 +83,38 @@ export function useRemoteSupportPrewarm(
     let isCancelled = false;
     activeProjectRef.current = projectKey;
 
-    if (!projectId || !projectKey) {
-      setLoginUrl("");
-      setStatus("idle");
-      return;
-    }
+    if (!projectId || !projectKey) return;
 
     const cached = projectPrewarmCache.get(projectKey);
-    const now = Date.now();
+    const fromCache = Boolean(cached && cached.expiresAt > Date.now());
+    let promise: Promise<string>;
 
-    if (cached && cached.expiresAt > now) {
-      setLoginUrl(cached.loginUrl);
-      setStatus("ready");
-      return;
+    if (cached && fromCache) {
+      promise = Promise.resolve(cached.loginUrl);
+    } else {
+      promise =
+        pendingProjectPrewarm.get(projectKey) ??
+        createProjectLoginUrl(projectId).finally(() => {
+          pendingProjectPrewarm.delete(projectKey);
+        });
+      pendingProjectPrewarm.set(projectKey, promise);
     }
-
-    setStatus("warming");
-
-    const promise =
-      pendingProjectPrewarm.get(projectKey) ??
-      createProjectLoginUrl(projectId).finally(() => {
-        pendingProjectPrewarm.delete(projectKey);
-      });
-
-    pendingProjectPrewarm.set(projectKey, promise);
 
     promise
       .then((nextLoginUrl) => {
         if (isCancelled || activeProjectRef.current !== projectKey) return;
 
-        projectPrewarmCache.set(projectKey, {
-          loginUrl: nextLoginUrl,
-          expiresAt: Date.now() + PREWARM_TTL_MS,
-        });
-        setLoginUrl(nextLoginUrl);
-        setStatus("ready");
+        if (!fromCache) {
+          projectPrewarmCache.set(projectKey, {
+            loginUrl: nextLoginUrl,
+            expiresAt: Date.now() + PREWARM_TTL_MS,
+          });
+        }
+        setResult({ key: projectKey, loginUrl: nextLoginUrl, status: "ready" });
       })
       .catch(() => {
         if (isCancelled || activeProjectRef.current !== projectKey) return;
-        setLoginUrl("");
-        setStatus("failed");
+        setResult({ key: projectKey, loginUrl: "", status: "failed" });
       });
 
     return () => {

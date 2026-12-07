@@ -62,8 +62,9 @@ export function ParkingMergeGame({ initialHighScore = 0, onReturnToLogin, onGame
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<Engine | null>(null);
   const aimXRef = useRef(BOARD_WIDTH / 2);
-  const currentLevelRef = useRef(randomStarterLevel());
-  const nextLevelRef = useRef(randomStarterLevel());
+  const [initialLevels] = useState(() => ({ current: randomStarterLevel(), next: randomStarterLevel() }));
+  const currentLevelRef = useRef(initialLevels.current);
+  const nextLevelRef = useRef(initialLevels.next);
   const canDropRef = useRef(true);
   const gameOverRef = useRef(false);
   const scoreRef = useRef(0);
@@ -71,7 +72,7 @@ export function ParkingMergeGame({ initialHighScore = 0, onReturnToLogin, onGame
   const onGameOverRef = useRef(onGameOver);
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(initialHighScore);
-  const [nextLevel, setNextLevel] = useState(nextLevelRef.current);
+  const [nextLevel, setNextLevel] = useState(initialLevels.next);
   const [isGameOver, setIsGameOver] = useState(false);
 
   useEffect(() => {

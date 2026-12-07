@@ -1,5 +1,6 @@
 import { CopyableId, CrudActionsIsland, TableBase, UniqueModalBase } from "@alunzadev/viggo-ui";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { clampPage } from "../../utils/pagination";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
 
 export type DetailField = { label: string; value: ReactNode; icon?: ReactNode };
@@ -125,7 +126,6 @@ export function ReadonlyTablePage<T extends { id: string }>({
   const [internalPage, setInternalPage] = useState(1);
   const [internalPageSize, setInternalPageSize] = useState(10);
   const effectiveSearch = searchValue ?? internalSearch;
-  const effectivePage = page ?? internalPage;
   const effectivePageSize = pageSize ?? internalPageSize;
   const isControlledPagination =
     page !== undefined &&
@@ -139,17 +139,12 @@ export function ReadonlyTablePage<T extends { id: string }>({
     return !q || getSearchText(item).toLowerCase().includes(q);
   });
   const derivedTotalPages = Math.max(1, Math.ceil(filtered.length / effectivePageSize));
+  const effectivePage = page ?? clampPage(internalPage, derivedTotalPages);
   const visible = isControlledPagination
     ? rows
     : filtered.slice((effectivePage - 1) * effectivePageSize, effectivePage * effectivePageSize);
   const effectiveTotalItems = isControlledPagination ? totalItems : filtered.length;
   const effectiveTotalPages = isControlledPagination ? totalPages : derivedTotalPages;
-
-  useEffect(() => {
-    if (!isControlledPagination && internalPage > derivedTotalPages) {
-      setInternalPage(derivedTotalPages);
-    }
-  }, [derivedTotalPages, internalPage, isControlledPagination]);
 
   return (
     <main className="admin-crud-page">

@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaExternalLinkAlt, FaSpinner, FaTimes } from "react-icons/fa";
 import { automateMeshCentralIframe } from "../../services/remote-support/meshcentralIframeAutomation";
@@ -29,10 +29,11 @@ export function RemoteSupportViewerModal({
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const automationStartedRef = useRef(false);
   const cleanupAutomationRef = useRef<(() => void) | null>(null);
-  const [isFrameReady, setIsFrameReady] = useState(false);
+  const [readyFrameKey, setReadyFrameKey] = useState<string | null>(null);
 
   const modeLabel = getRemoteSupportViewLabel(viewMode);
   const frameKey = `${moduleName}:${viewMode}:${embedUrl}`;
+  const isFrameReady = open && readyFrameKey === frameKey;
 
   const startAutomation = () => {
     if (!open || !embedUrl || automationStartedRef.current) return;
@@ -42,32 +43,30 @@ export function RemoteSupportViewerModal({
     cleanupAutomationRef.current = automateMeshCentralIframe({
       iframe: iframeRef.current,
       viewMode,
-      onReady: () => setIsFrameReady(true),
+      onReady: () => setReadyFrameKey(frameKey),
     });
   };
 
+  const startAutomationFromEffect = useEffectEvent(() => startAutomation());
+
+  // Each time the viewer opens or changes frame it starts unready, until MeshCentral answers or the fallback fires.
   useEffect(() => {
     cleanupAutomationRef.current?.();
     cleanupAutomationRef.current = null;
-
-    if (!open) {
-      setIsFrameReady(false);
-      automationStartedRef.current = false;
-      return;
-    }
-
-    setIsFrameReady(false);
     automationStartedRef.current = false;
-    const startTimeout = window.setTimeout(startAutomation, 100);
-    const fallback = window.setTimeout(() => setIsFrameReady(true), 5500);
+
+    if (!open) return;
+
+    const startTimeout = window.setTimeout(() => startAutomationFromEffect(), 100);
+    const fallback = window.setTimeout(() => setReadyFrameKey(frameKey), 5500);
 
     return () => {
       window.clearTimeout(startTimeout);
       window.clearTimeout(fallback);
       cleanupAutomationRef.current?.();
       cleanupAutomationRef.current = null;
+      setReadyFrameKey(null);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, frameKey]);
 
   const content = (
