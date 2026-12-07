@@ -7,7 +7,7 @@ import type {
   CashierOption,
   NamedOption,
   TicketView,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 import {
   CASHIER_STORAGE_KEY,
   CLOSED_SESSION_STATUSES,
@@ -17,11 +17,11 @@ import {
 } from "../../utils/cashPayments/cash-payments.formatters";
 import {
   getActiveCashRegisterShift,
-} from "../../services/cashPayments/cash-payments.api";
+} from "../../di/cash-payments";
 import {
   getInitialCashierId,
   loadCashPaymentsCatalog,
-} from "../../services/cashPayments/cash-payments.catalog";
+} from "../../di/cash-payments";
 import {
   cancelCashSessionFlow,
   closeCashShiftFlow,

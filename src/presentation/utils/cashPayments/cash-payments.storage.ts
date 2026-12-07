@@ -2,7 +2,7 @@ import type {
   CashSession,
   PersistedCashPaymentState,
   TicketView,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 import {
   asRecord,
   CASH_PAYMENT_FLOW_TTL_MS,

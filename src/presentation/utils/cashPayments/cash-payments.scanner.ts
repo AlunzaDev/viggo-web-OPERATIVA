@@ -1,4 +1,4 @@
-import type { ScannerInputMeta } from "../../types/cashPayments/cash-payments.types";
+import type { ScannerInputMeta } from "../../../domain/entities/cash-payments.types";
 
 export const SCANNER_MAX_KEY_INTERVAL_MS = 45;
 export const SCANNER_IDLE_RESOLVE_MS = 400;

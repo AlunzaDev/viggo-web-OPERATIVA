@@ -9,7 +9,7 @@ import type {
   CashSession,
   CashierOption,
   TicketView,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 import "../../styles/cashPayments/CashPaymentsHeader.css";
 
 type Props = {

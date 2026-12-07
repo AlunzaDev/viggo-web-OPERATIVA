@@ -6,7 +6,7 @@ import Swal from "sweetalert2";
 import { useAuth } from "../../context/auth/useAuth";
 import { getDefaultAuthorizedPath } from "../../router/module-routing";
 import { applyTheme, resolveInitialTheme, type ThemeMode } from "../../../config/theme-mode";
-import { requestPasswordReset, resendValidationEmail } from "../../services/auth/auth-actions.service";
+import { requestPasswordReset, resendValidationEmail } from "../../di/auth-actions";
 import { showAppToast } from "../../utils/feedback/swalToast";
 import "../../styles/auth/LoginPage.css";
 

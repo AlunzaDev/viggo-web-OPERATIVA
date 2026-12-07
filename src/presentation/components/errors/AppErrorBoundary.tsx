@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from "react";
 import { RefreshCw, ServerCrash, ShieldAlert } from "lucide-react";
 import backendDownBackground from "../../../assets/images/fondobackenddown.png";
-import { checkBackendAvailability } from "../../../infrastructure/http/backend-health";
+import { checkBackendAvailability } from "../../di/http";
 
 const BACKEND_OUTAGE_RELOAD_STORAGE_KEY = "sikk:backend-outage-reload-attempts";
 const BACKEND_OUTAGE_COOLDOWN_UNTIL_STORAGE_KEY = "sikk:backend-outage-cooldown-until";

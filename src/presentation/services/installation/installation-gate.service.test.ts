@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { LocalInstallation } from "./installation.api";
+import type { LocalInstallation } from "../../di/installation";
 import {
   LOCATION_FETCH_FAILED_ERROR,
   LOCATION_PERMISSION_DENIED_ERROR,

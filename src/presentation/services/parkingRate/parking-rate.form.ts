@@ -1,4 +1,4 @@
-import type { ParkingRateRules } from "./parking-rate.api";
+import type { ParkingRateRules } from "../../di/parking-rate";
 
 /** The rate as the form edits it: text fields. */
 export type ParkingRateForm = {

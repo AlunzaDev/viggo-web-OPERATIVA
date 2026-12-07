@@ -2,7 +2,7 @@ import { InfoChip, PageHeader } from "@alunzadev/viggo-ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FaCar, FaChartBar, FaIdCard, FaParking, FaSyncAlt, FaTicketAlt } from "react-icons/fa";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
-import { getOccupancy, type Occupancy } from "../../services/occupancy/occupancy.api";
+import { getOccupancy, type Occupancy } from "../../di/occupancy";
 import { formatStay, occupancyTone } from "@alunzadev/viggo-contracts";
 import { OccupancyChart } from "@alunzadev/viggo-ui/charts";
 import { formatParkingTime } from "../../services/occupancy/occupancy.format";

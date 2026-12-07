@@ -27,7 +27,7 @@ import { buildInitials } from "../../utils/identity";
 import {
   type LocalConfigStatus,
   type LocalConfigSyncResult,
-} from "../../services/config/config.api";
+} from "../../di/config";
 import {
   loadLocalConfigFlowState,
   runLocalConfigSyncFlow,
@@ -41,7 +41,7 @@ import {
 } from "../../services/config/config-status.presenter";
 import {
   type MonthlyFlushStatus,
-} from "../../services/monthlyFlush/monthlyFlush.api";
+} from "../../di/monthly-flush";
 import {
   createMonthlyFlushFormFromStatus,
   loadMonthlyFlushFlow,
@@ -52,7 +52,7 @@ import { MonthlyFlushModal } from "./MonthlyFlushModal";
 import {
   getLocalInstallation,
   resetLocalInstallation,
-} from "../../services/installation/installation.api";
+} from "../../di/installation";
 import "../../styles/settings/SettingsPage.css";
 
 const ROLE_LABEL: Record<string, string> = {

@@ -2,7 +2,7 @@ import type {
   BrowserInstallationLocation,
   LocalInstallation,
   LocalInstallationStatus,
-} from "./installation.api";
+} from "../../di/installation";
 import {
   isOperationalBackendUnavailable,
   normalizeOperationalUserMessage,

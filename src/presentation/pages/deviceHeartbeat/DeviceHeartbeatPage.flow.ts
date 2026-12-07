@@ -3,8 +3,8 @@ import {
   type ModuleEntity,
   type ModuleSubmodule,
 } from "../../../domain/entities/module.entity";
-import { loadHeartbeatWorkspaceSnapshot } from "../../services/heartbeat/heartbeat.service";
-import type { LocalConfigStatus } from "../../services/config/config.api";
+import { loadHeartbeatWorkspaceSnapshot } from "../../di/heartbeat";
+import type { LocalConfigStatus } from "../../di/config";
 import {
   HEARTBEAT_STATUS_LABEL,
   MODULE_TYPE_LABEL,

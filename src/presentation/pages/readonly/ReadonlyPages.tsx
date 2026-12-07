@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { FaCalendarAlt, FaCreditCard, FaExchangeAlt, FaParking, FaReceipt, FaTicketAlt, FaUser } from "react-icons/fa";
 import {
   getApiErrorMessage,
-} from "../../../infrastructure/http/api-contracts";
+} from "../../di/http";
 import {
   ReadonlyTablePage as SharedReadonlyTablePage,
 } from "../../components/readonly/ReadonlyShared";
@@ -18,7 +18,7 @@ import {
   type ReadonlyPaymentRow as PaymentRow,
   type ReadonlyPensionMoveRow as MoveRow,
   type ReadonlyTicketRow as TicketRow,
-} from "../../services/readonly/readonly.api";
+} from "../../di/readonly";
 import {
   renderReadonlyBooleanStatus,
   renderReadonlyStatusBadge,

@@ -22,7 +22,7 @@ import {
   QUICK_FILTERS,
   type OperationalQuickFilterId,
 } from "../../services/operationalLogs/operational-logs.flow";
-import type { LogScope, OperationalLogsSummary } from "../../services/operationalLogs/operational-logs.api";
+import type { LogScope, OperationalLogsSummary } from "../../di/operational-logs";
 import { normalizeOperationalUserMessage } from "../../services/operations/operational-state.presenter";
 import "./OperationalLogsPage.css";
 

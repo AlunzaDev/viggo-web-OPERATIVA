@@ -16,8 +16,8 @@ import type {
   CashSession,
   CashierOption,
   TicketView,
-} from "../../types/cashPayments/cash-payments.types";
-import type { ScannerInputMeta } from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
+import type { ScannerInputMeta } from "../../../domain/entities/cash-payments.types";
 import "../../styles/cashPayments/CashPaymentsWorkbench.css";
 
 type Props = {

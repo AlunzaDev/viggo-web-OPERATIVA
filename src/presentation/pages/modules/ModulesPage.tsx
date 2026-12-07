@@ -11,7 +11,7 @@ import { useModules } from "../../hooks/modules/useModules";
 import { useParkings } from "../../hooks/parkings/useParkings";
 import { useRemoteSupportPrewarm } from "../../hooks/remoteSupport/useRemoteSupportPrewarm";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
-import { getLocalConfigStatus } from "../../services/config/config.api";
+import { getLocalConfigStatus } from "../../di/config";
 import { ModuleDetailModal } from "../../components/modules/ModuleDetailModal";
 import { ModuleModal } from "../../components/modules/ModuleModal";
 import { ModuleRequestDetailModal } from "../../components/modules/ModuleRequestDetailModal";

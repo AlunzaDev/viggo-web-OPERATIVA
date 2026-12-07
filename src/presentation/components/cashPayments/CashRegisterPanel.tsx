@@ -14,7 +14,7 @@ import type {
   CashRegisterDenominationLine,
   CashRegisterShiftDetail,
   CashierOption,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 import "../../styles/cashPayments/CashRegisterPanel.css";
 
 type Props = {

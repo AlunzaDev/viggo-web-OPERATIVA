@@ -3,7 +3,7 @@ import {
   runMonthlyFlush,
   updateMonthlyFlushSettings,
   type MonthlyFlushStatus,
-} from "./monthlyFlush.api";
+} from "../../di/monthly-flush";
 
 export type MonthlyFlushFormState = {
   enabled: boolean;

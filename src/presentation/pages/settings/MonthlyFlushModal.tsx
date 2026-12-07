@@ -2,7 +2,7 @@ import { BaseModalWrapper, ScreenLoader } from "@alunzadev/viggo-ui";
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaCalendarAlt, FaChevronDown, FaClock } from "react-icons/fa";
-import type { MonthlyFlushHistoryItem } from "../../services/monthlyFlush/monthlyFlush.api";
+import type { MonthlyFlushHistoryItem } from "../../di/monthly-flush";
 
 const dateTimeFormatter = new Intl.DateTimeFormat("es-MX", {
   dateStyle: "short",

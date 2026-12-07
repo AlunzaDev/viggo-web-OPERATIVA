@@ -7,7 +7,7 @@ import {
     deleteParkingUseCase,
     getParkingsPageUseCase,
     updateParkingUseCase,
-} from "../../../application/dependencies/parking.dependencies";
+} from "../../di/parkings";
 export type ProjectFormPayload = {
     nombre: string;
     ciudad: string;

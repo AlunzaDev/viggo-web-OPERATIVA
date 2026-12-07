@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { PermissionProfileEntity } from "../../../domain/entities/permission-profile.entity";
-import { getApiErrorMessage } from "../../../infrastructure/http/api-contracts";
+import { getApiErrorMessage } from "../../di/http";
 import {
   createPermissionProfile,
   deletePermissionProfile,
   fetchPermissionProfiles,
   updatePermissionProfile,
-} from "../../services/permissionProfiles/permission-profiles.api";
+} from "../../di/permission-profiles";
 
 type PermissionProfilePayload = {
   nombre: string;

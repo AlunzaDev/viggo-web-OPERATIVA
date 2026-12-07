@@ -1,0 +1,65 @@
+# Arquitectura de la web OPERATIVA
+
+React 19 + Vite + TypeScript. Habla con la API local de OPERATIVO dentro del estacionamiento. Las capas son las mismas que en la web ADMIN: cambiar cómo se habla con el servidor no toca pantallas, y las reglas de negocio no dependen de React. ESLint hace cumplir las fronteras (`eslint.config.js`).
+
+## Capas
+
+```text
+src/
+  presentation/      lo que se ve
+    di/                arma datasources, repositorios y casos de uso; única puerta hacia infrastructure
+    pages/, components/, hooks/, context/, router/
+    services/<tema>/   lógica de interfaz sin red: flujos, presenters y formularios
+    utils/<tema>/      formato y utilidades de interfaz
+    types/<tema>/      tipos que solo usa la interfaz
+  application/       casos de uso (use-cases/) y lo que se envía al servidor (dtos/)
+  domain/            el negocio, sin React ni red
+    entities/          cómo es cada cosa
+    repositories/, datasources/   interfaces
+    mappers/           convierten datos crudos en entidades (funciones puras)
+  infrastructure/    el mundo de afuera
+    datasources/<dominio>/   peticiones HTTP; único lugar con axios o fetch
+    repositories/      implementan las interfaces de domain
+    http/              instancia de axios, lectura de colecciones y errores, salud del backend
+  config/            variables de entorno y políticas (VITE_*)
+```
+
+```text
+presentation  ->  application  ->  domain  <-  infrastructure
+     |                                              ^
+     +---------------->  di/  ----------------------+
+```
+
+## Lo que revisa ESLint
+
+| Capa | No puede importar |
+|---|---|
+| `presentation` (fuera de `di/`) | `infrastructure`, `axios`, `socket.io-client`; tampoco usar `fetch` |
+| `application`, `domain` | `presentation`, `infrastructure`, React |
+| `infrastructure`, `config` | `presentation` |
+
+Las pruebas (`*.test.ts(x)`) pueden importar lo que necesiten.
+
+## Camino de una petición
+
+1. La pantalla usa un hook o un flujo de `presentation/services`.
+2. El hook importa la operación desde `presentation/di/<dominio>.ts`.
+3. `di/` expone el caso de uso (auth, módulos, estacionamientos) o el datasource del dominio.
+4. El datasource, en `infrastructure/datasources/<dominio>/`, hace la petición y convierte la respuesta.
+
+Los dominios con caso de uso (`application/use-cases/`) pasan por repositorio. Los demás (caja, pensiones, configuración local, instalación, bitácora operativa, etc.) exponen su datasource directamente desde `di/`; cuando una operación necesite lógica propia se le agrega su caso de uso. `di/heartbeat.ts` junta proyecto vinculado, módulos y configuración local para la pantalla de latidos.
+
+Para agregar una operación: función en el datasource del dominio y, si el dominio usa casos de uso, método en la interfaz del repositorio, su implementación, el caso de uso y su instancia en `di/`.
+
+## Comandos
+
+```bash
+npm run typecheck   # tsc -b
+npm run lint        # eslint, sin advertencias
+npm test            # vitest
+npm run build
+```
+
+## Pendiente
+
+Las reglas del React Compiler `react-hooks/set-state-in-effect` y `react-hooks/refs` están apagadas en `eslint.config.js` hasta corregir los casos existentes.

@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { authRepository, loginUseCase, markSessionToken } from "../../../application/dependencies/auth.dependencies";
+import { authRepository, loginUseCase, markSessionToken } from "../../di/auth";
 import {
   authUserFromObject,
   type AuthUserEntity,

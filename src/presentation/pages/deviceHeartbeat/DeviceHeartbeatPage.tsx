@@ -60,7 +60,7 @@ import {
   toHeartbeatMapLatLng,
 } from "./device-heartbeat.map";
 import { normalizeOperationalUserMessage } from "../../services/operations/operational-state.presenter";
-import type { LocalConfigStatus } from "../../services/config/config.api";
+import type { LocalConfigStatus } from "../../di/config";
 import { formatConfigStatusDate, getConfigSyncStatusLabel } from "../../services/config/config-status.presenter";
 import { useRemoteSupportPrewarm } from "../../hooks/remoteSupport/useRemoteSupportPrewarm";
 import {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createProjectRemoteSupportSessionUrlUseCase } from "../../../application/dependencies/module.dependencies";
+import { createProjectRemoteSupportSessionUrlUseCase } from "../../di/modules";
 import type { ModuleEntity } from "../../../domain/entities/module.entity";
 import { getRemoteSupportLinks } from "../../services/remoteSupport/remote-support.presenter";
 

@@ -4,7 +4,7 @@ import {
   type LogSeverity,
   type OperationalLogItem,
   type OperationalLogsSummary,
-} from "./operational-logs.api";
+} from "../../di/operational-logs";
 
 export const QUICK_FILTERS = [
   { id: "all", label: "Todo", keywords: [] as string[] },

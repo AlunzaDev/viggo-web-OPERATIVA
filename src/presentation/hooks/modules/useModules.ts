@@ -10,7 +10,7 @@ import {
     resetModuleDeviceBindingUseCase,
     resolveModuleRemoteSupportDeviceUseCase,
     updateModuleUseCase,
-} from "../../../application/dependencies/module.dependencies";
+} from "../../di/modules";
 import { CreateModuleDto } from "../../../application/dtos/module/create-module.dto";
 import { UpdateModuleDto } from "../../../application/dtos/module/update-module.dto";
 import { ModuleEntity, type ModuleType } from "../../../domain/entities/module.entity";

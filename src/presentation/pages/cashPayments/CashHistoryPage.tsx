@@ -29,7 +29,7 @@ import {
 import type {
   CashRegisterShiftAggregate,
   CashRegisterShiftDetail,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 import "../../styles/cashPayments/CashHistoryPage.css";
 
 export function CashHistoryPage() {

@@ -13,7 +13,7 @@ import {
   type ParkingFeeSimulation,
   type ParkingRate,
   type ParkingRateState,
-} from "../../services/parkingRate/parking-rate.api";
+} from "../../di/parking-rate";
 import {
   DEFAULT_RATE_FORM,
   formatMoney,

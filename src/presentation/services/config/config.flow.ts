@@ -3,7 +3,7 @@ import {
   syncLocalConfiguration,
   type LocalConfigStatus,
   type LocalConfigSyncResult,
-} from "./config.api";
+} from "../../di/config";
 import { normalizeConfigSyncError } from "./config-status.presenter";
 
 export type LocalConfigFlowState = {

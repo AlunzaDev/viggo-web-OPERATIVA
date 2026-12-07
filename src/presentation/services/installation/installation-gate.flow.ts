@@ -3,8 +3,8 @@ import {
   previewInstallationLink,
   requestLocalInstallationProject,
   type LocalInstallation,
-} from "./installation.api";
-import type { InstallationLinkProject } from "./installation.contract";
+} from "../../di/installation";
+import type { InstallationLinkProject } from "../../di/installation";
 import { isBackendUnavailableMessage, resolveBrowserLocation } from "./installation-gate.service";
 
 export type InstallationGateState = {

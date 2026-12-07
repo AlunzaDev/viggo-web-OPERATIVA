@@ -1,11 +1,11 @@
 import { CopyableId, CreateModalBase, CrudActionsIsland, CrudRowActions, CrudStatusBadge, TableBase, UniqueModalBase } from "@alunzadev/viggo-ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FaCalendarAlt, FaCheckCircle, FaIdCard, FaParking, FaPlus, FaPowerOff, FaTicketAlt, FaUser } from "react-icons/fa";
-import { getApiErrorMessage } from "../../../infrastructure/http/api-contracts";
-import { loadPensionOptions, loadUserOptions } from "../../services/catalogs/catalog-options";
+import { getApiErrorMessage } from "../../di/http";
+import { loadPensionOptions, loadUserOptions } from "../../di/catalogs";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
-import { buildPensionPassForm, createInitialPensionPassForm, type PensionPassForm, type PensionPassRecord } from "../../services/pensionPasses/pension-passes.contract";
-import { loadPensionPasses, savePensionPass, updatePensionPassStatus } from "../../services/pensionPasses/pension-passes.api";
+import { buildPensionPassForm, createInitialPensionPassForm, type PensionPassForm, type PensionPassRecord } from "../../di/pension-passes";
+import { loadPensionPasses, savePensionPass, updatePensionPassStatus } from "../../di/pension-passes";
 
 type PensionPass = PensionPassRecord;
 type Option = { id: string; nombre: string };

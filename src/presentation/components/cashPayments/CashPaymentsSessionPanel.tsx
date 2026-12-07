@@ -9,7 +9,7 @@ import {
 import type {
   CashRegisterShiftDetail,
   CashSession,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 import "../../styles/cashPayments/CashPaymentsSessionPanel.css";
 
 type Props = {

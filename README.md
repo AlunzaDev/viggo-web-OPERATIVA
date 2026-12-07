@@ -38,3 +38,14 @@ VITE_DEV_SOCKET_URL=http://localhost:3002
 
 El web local intenta iniciar en `3001`. Si ese puerto ya esta ocupado por
 ADMINISTRATIVO Web, automaticamente usa `3003`.
+
+## Antes de subir cambios
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+Las capas y lo que revisa ESLint están en [docs/arquitectura.md](docs/arquitectura.md).

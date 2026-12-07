@@ -3,11 +3,11 @@ import {
   getCashRegisterShiftStats,
   listCashRegisterShiftSummaries,
   type CashRegisterShiftFilters,
-} from "./cash-payments.api";
+} from "../../di/cash-payments";
 import type {
   CashRegisterShiftAggregate,
   CashRegisterShiftDetail,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 import {
   formatMoney,
   getNumber,

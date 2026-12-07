@@ -1,7 +1,7 @@
 import type {
   LocalConfigStatus,
   LocalConfigSyncResult,
-} from "./config.api";
+} from "../../di/config";
 import {
   isOperationalBackendUnavailable,
   normalizeOperationalUserMessage,

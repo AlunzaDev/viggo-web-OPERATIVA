@@ -1,8 +1,8 @@
 import { ScreenLoader } from "@alunzadev/viggo-ui";
 import { useEffect, useState, type ReactNode } from "react";
 import { FaCheckCircle, FaExclamationTriangle, FaKey, FaLink, FaLock, FaParking, FaSyncAlt } from "react-icons/fa";
-import { type LocalInstallation } from "../../services/installation/installation.api";
-import { type InstallationLinkProject } from "../../services/installation/installation.contract";
+import { type LocalInstallation } from "../../di/installation";
+import { type InstallationLinkProject } from "../../di/installation";
 import {
   loadInstallationGateState,
   previewInstallationGateLink,
@@ -110,6 +110,7 @@ export function InstallationGate({ children }: InstallationGateProps) {
 
   useEffect(() => {
     void loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- carga única al montar; se corrige con las reglas del React Compiler.
   }, []);
 
   const polling = shouldPollInstallation(installation, backendUnavailable);

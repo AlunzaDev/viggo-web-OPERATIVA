@@ -1,7 +1,7 @@
 import type {
   CashSession,
   CashierOption,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 
 export const createManualCashDeviceEvent = (
   session: CashSession,

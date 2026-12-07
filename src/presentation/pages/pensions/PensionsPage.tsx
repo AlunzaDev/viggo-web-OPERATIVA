@@ -1,11 +1,11 @@
 import { CopyableId, CreateModalBase, CrudActionsIsland, CrudRowActions, CrudStatusBadge, TableBase, UniqueModalBase } from "@alunzadev/viggo-ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FaAlignLeft, FaCalendarAlt, FaClock, FaDollarSign, FaPlus, FaPowerOff, FaProjectDiagram, FaTicketAlt } from "react-icons/fa";
-import { getApiErrorMessage } from "../../../infrastructure/http/api-contracts";
-import { loadProjectOptions } from "../../services/catalogs/catalog-options";
+import { getApiErrorMessage } from "../../di/http";
+import { loadProjectOptions } from "../../di/catalogs";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
-import { buildPensionForm, buildWeekSchedule, createInitialPensionForm, normalizeValidez, type PensionForm, type PensionRecord, type ValidezItem, WEEK_DAYS } from "../../services/pensions/pensions.contract";
-import { loadPensionsPage, savePension, updatePensionStatus } from "../../services/pensions/pensions.api";
+import { buildPensionForm, buildWeekSchedule, createInitialPensionForm, normalizeValidez, type PensionForm, type PensionRecord, type ValidezItem, WEEK_DAYS } from "../../di/pensions";
+import { loadPensionsPage, savePension, updatePensionStatus } from "../../di/pensions";
 import "../../styles/pensions/PensionsPage.css";
 
 type Pension = PensionRecord;

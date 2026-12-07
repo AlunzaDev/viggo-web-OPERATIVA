@@ -9,7 +9,7 @@ import {
   saveCashRegisterCount,
   startCashTicketSession,
   type ResolveQrResult,
-} from "./cash-payments.api";
+} from "../../di/cash-payments";
 import type {
   CashRegisterCutPreview,
   CashRegisterDenominationLine,
@@ -17,7 +17,7 @@ import type {
   CashSession,
   CashierOption,
   TicketView,
-} from "../../types/cashPayments/cash-payments.types";
+} from "../../../domain/entities/cash-payments.types";
 import {
   createDefaultDenominationLines,
   getDenominationCountTotal,
