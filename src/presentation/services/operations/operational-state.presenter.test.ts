@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { isTechnicalMessage, normalizeOperationalUserMessage } from "./operational-state.presenter";
+import { NETWORK_ERROR_MESSAGE } from "../../../domain/entities/api-error.entity";
+import { isOperationalBackendUnavailable, isTechnicalMessage, normalizeOperationalUserMessage } from "./operational-state.presenter";
 
 describe("operational-state.presenter", () => {
   it("never shows raw technical errors to the user", () => {
@@ -16,5 +17,10 @@ describe("operational-state.presenter", () => {
     const result = normalizeOperationalUserMessage("Network Error");
     expect(result.title).toBe("Sin conexión con el sistema");
     expect(`${result.title} ${result.message}`).not.toMatch(/api|backend/i);
+  });
+
+  it("reconoce la falta de conexión con el mensaje de NETWORK_ERROR", () => {
+    expect(isOperationalBackendUnavailable(NETWORK_ERROR_MESSAGE)).toBe(true);
+    expect(isOperationalBackendUnavailable("El turno ya está cerrado")).toBe(false);
   });
 });

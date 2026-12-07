@@ -1,5 +1,5 @@
-﻿import { isAxiosError } from "axios";
-
+﻿
+import { ApiError } from "../../domain/entities/api-error.entity";
 import type {
   AuthDataSource,
   AuthSession,
@@ -125,27 +125,17 @@ const formatRetryAfterMessage = (retryAfter: unknown): string | null => {
 
 const getErrorMessage = (error: unknown, fallback: string): string => {
   const retryAfterMessage =
-    isAxiosError(error) && error.response?.status === 429
-      ? formatRetryAfterMessage(error.response.headers?.["retry-after"])
+    error instanceof ApiError && error.statusCode === 429
+      ? formatRetryAfterMessage(error.retryAfter)
       : null;
 
   if (retryAfterMessage) {
     return retryAfterMessage;
   }
 
-  const errorData =
-    isAxiosError(error) && isRecord(error.response?.data)
-      ? error.response.data
-      : null;
-
-  return (
-    (typeof errorData?.message === "string" && errorData.message) ||
-    (typeof errorData?.error === "string" && errorData.error) ||
-    (error instanceof Error && error.message.trim().length > 0
-      ? error.message
-      : null) ||
-    fallback
-  );
+  return error instanceof Error && error.message.trim().length > 0
+    ? error.message
+    : fallback;
 };
 
 export class AuthDataSourceImpl implements AuthDataSource {

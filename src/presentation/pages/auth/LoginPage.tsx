@@ -3,6 +3,7 @@ import { FaEnvelope, FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { NETWORK_ERROR_MESSAGE } from "../../../domain/entities/api-error.entity";
 import { useAuth } from "../../context/auth/useAuth";
 import { getDefaultAuthorizedPath } from "../../router/module-routing";
 import { applyTheme, resolveInitialTheme, type ThemeMode } from "../../../config/theme-mode";
@@ -19,6 +20,7 @@ const normalizeLoginError = (rawMessage: string) => {
   if (
     normalized.includes("cors") ||
     normalized.includes("network error") ||
+    normalized === NETWORK_ERROR_MESSAGE.toLowerCase() ||
     normalized.includes("servidor no disponible") ||
     normalized.includes("failed to fetch") ||
     normalized.includes("load failed")

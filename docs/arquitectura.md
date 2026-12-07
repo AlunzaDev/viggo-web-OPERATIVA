@@ -51,6 +51,18 @@ Los dominios con caso de uso (`application/use-cases/`) pasan por repositorio. L
 
 Para agregar una operación: función en el datasource del dominio y, si el dominio usa casos de uso, método en la interfaz del repositorio, su implementación, el caso de uso y su instancia en `di/`.
 
+## Errores de la API
+
+Toda respuesta con error sale del interceptor de `infrastructure/http/axios.instance.ts` como `ApiError` (`domain/entities/api-error.entity.ts`), leída con `parseApiError` de `@alunzadev/viggo-contracts`:
+
+- `message`: texto para mostrar; `code`: lo que se compara (`VALIDATION_ERROR`, `NOT_FOUND`, `TOKEN_EXPIRED`...); `statusCode`; `details`; `fields` para errores por campo; `retryAfter` en un 429.
+- Sin respuesta del servidor: `code` `NETWORK_ERROR`, `statusCode` 0 y el mensaje `NETWORK_ERROR_MESSAGE`. Antes de rendirse, el interceptor reintenta una vez y, con `VITE_API_FALLBACK_ENABLED`, prueba el servidor de respaldo (localhost por 127.0.0.1 o al revés). Las cancelaciones no se convierten.
+- Un 401 con sesión activa cierra la sesión (evento `sikk:session-expired`). También un 403 cuando la API retira el acceso al Web Operativo: la API responde `FORBIDDEN` sin código propio, así que ese caso se reconoce por su mensaje.
+- Sin respuesta o con un 5xx se avisa que el servidor no está disponible (evento `sikk:backend-unavailable`).
+- Las pantallas deciden por `code` con `isApiError(error, "CODIGO")`, nunca por el texto. `getApiErrorMessage` (en `di/http`) y `getErrorMessage` de caja devuelven el mensaje de un `ApiError`. Lo que solo recibe texto reconoce la falta de conexión con `NETWORK_ERROR_MESSAGE`.
+- Una lectura por id solo devuelve `null` cuando el `code` es `NOT_FOUND`; cualquier otro error se propaga.
+- La regla de contraseña (`PASSWORD_POLICY_REGEX`, `PASSWORD_POLICY_MESSAGE`) viene de `@alunzadev/viggo-contracts`.
+
 ## Comandos
 
 ```bash

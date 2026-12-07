@@ -1,3 +1,4 @@
+import { ApiError } from "../../../domain/entities/api-error.entity";
 import type { CashRegisterDenominationLine } from "../../../domain/entities/cash-payments.types";
 import { asRecord, getText } from "../../../domain/mappers/cash-payments.mapper";
 
@@ -166,10 +167,8 @@ export const getDenominationCountTotal = (lines: CashRegisterDenominationLine[])
       .toFixed(2),
   );
 
-export const getErrorMessage = (error: unknown, fallback: string) => {
-  const data = asRecord(asRecord(asRecord(error).response).data);
-  return String(data.error ?? data.message ?? fallback);
-};
+export const getErrorMessage = (error: unknown, fallback: string) =>
+  error instanceof ApiError ? error.message : fallback;
 
 export const getCashPaymentFlowStorageKey = () => {
   if (typeof window === "undefined") {

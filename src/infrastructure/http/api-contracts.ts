@@ -1,11 +1,4 @@
-type ApiErrorPayload = {
-  response?: {
-    data?: {
-      error?: string;
-      message?: string;
-    };
-  };
-};
+import { ApiError } from "../../domain/entities/api-error.entity";
 
 type PaginationPayload = {
   total?: unknown;
@@ -19,11 +12,9 @@ const asRecord = (value: unknown): Record<string, unknown> | null =>
 
 export { asRecord };
 
-export const getApiErrorMessage = (error: unknown): string | undefined => {
-  if (typeof error !== "object" || error === null) return undefined;
-  const parsedError = error as ApiErrorPayload;
-  return parsedError.response?.data?.error || parsedError.response?.data?.message;
-};
+/** Message of an API error; undefined for any other error. */
+export const getApiErrorMessage = (error: unknown): string | undefined =>
+  error instanceof ApiError ? error.message : undefined;
 
 export const extractNamedEntity = (
   data: unknown,

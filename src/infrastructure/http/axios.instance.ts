@@ -1,5 +1,7 @@
 import axios from "axios";
 import { apiUrl, fallbackApiUrl } from "../../config/backend";
+import { ApiError } from "../../domain/entities/api-error.entity";
+import { handleApiError } from "./handle-api-error";
 
 const SESSION_EXPIRED_EVENT = "sikk:session-expired";
 
@@ -79,31 +81,17 @@ api.interceptors.response.use(
       });
     }
 
-    const responseData =
-      typeof error.response?.data === "object" &&
-      error.response.data !== null &&
-      !Array.isArray(error.response.data)
-        ? (error.response.data as Record<string, unknown>)
-        : null;
-
-    const normalizedMessage =
-      (typeof responseData?.error === "string" && responseData.error.trim()) ||
-      (typeof responseData?.message === "string" &&
-        responseData.message.trim()) ||
-      null;
-
-    if (normalizedMessage) {
-      error.message = normalizedMessage;
-    }
-
+    // Toda respuesta con error sale como ApiError (contrato común).
+    const apiError = handleApiError(error);
     const status = error.response?.status as number | undefined;
 
     const shouldHandleSessionExpired = !config?.skipSessionExpiredHandling;
 
+    // La API responde FORBIDDEN sin un código propio para el acceso revocado: se reconoce por su mensaje.
     const accessWasRevoked =
       status === 403 &&
-      normalizedMessage !== null &&
-      SESSION_INVALIDATING_MESSAGES.has(normalizedMessage);
+      apiError instanceof ApiError &&
+      SESSION_INVALIDATING_MESSAGES.has(apiError.message);
 
     const sessionIsInvalid = status === 401 || accessWasRevoked;
 
@@ -125,12 +113,12 @@ api.interceptors.response.use(
           detail: {
             source: "http",
             status: status ?? null,
-            message: error.message ?? "Backend no disponible",
+            message: apiError instanceof Error ? apiError.message : "Backend no disponible",
           },
         }),
       );
     }
 
-    return Promise.reject(error);
+    return Promise.reject(apiError);
   },
 );

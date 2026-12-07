@@ -1,3 +1,5 @@
+import { NETWORK_ERROR_MESSAGE } from "../../../domain/entities/api-error.entity";
+
 export type OperationalFeedbackTone = "error" | "warning";
 
 export type OperationalMessageContext =
@@ -21,6 +23,7 @@ export const isOperationalBackendUnavailable = (rawMessage: string): boolean => 
 
   return (
     normalized === "network error" ||
+    normalized === NETWORK_ERROR_MESSAGE.toLowerCase() ||
     normalized.includes("backend no disponible") ||
     normalized.includes("failed to fetch") ||
     normalized.includes("fetch failed") ||

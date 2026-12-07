@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Mock } from "vitest";
 
+import { ApiError } from "../../domain/entities/api-error.entity";
 import { api } from "../http/axios.instance";
 import { AuthDataSourceImpl } from "./auth.datasource.impl";
 
@@ -192,18 +193,12 @@ describe("AuthDataSourceImpl", () => {
   });
 
   it("reports backend login rate limits with retry guidance", async () => {
-    mockedApi.post.mockRejectedValueOnce({
-      isAxiosError: true,
-      response: {
-        status: 429,
-        headers: {
-          "retry-after": "300",
-        },
-        data: {
-          error: "Demasiados intentos. Intenta de nuevo más tarde.",
-        },
-      },
-    });
+    mockedApi.post.mockRejectedValueOnce(
+      new ApiError(
+        { message: "Demasiados intentos. Intenta de nuevo más tarde.", code: "TOO_MANY_REQUESTS", statusCode: 429, details: null },
+        "300",
+      ),
+    );
 
     await expect(
       datasource.login({
@@ -211,6 +206,16 @@ describe("AuthDataSourceImpl", () => {
         password: "Password1",
       }),
     ).rejects.toThrow("Demasiados intentos. Intenta de nuevo en 5 min.");
+  });
+
+  it("shows the API message of a failed login", async () => {
+    mockedApi.post.mockRejectedValueOnce(
+      new ApiError({ message: "Credenciales incorrectas", code: "UNAUTHORIZED", statusCode: 401, details: null }),
+    );
+
+    await expect(
+      datasource.login({ email: "admin@viggo.com", password: "Password1" }),
+    ).rejects.toThrow("Credenciales incorrectas");
   });
 
   it("posts reset password data and returns the backend message", async () => {

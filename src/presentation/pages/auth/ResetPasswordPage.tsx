@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Swal from "sweetalert2";
-import { PASSWORD_POLICY_MESSAGE, PASSWORD_POLICY_REGEX } from "../../../config/password-policy";
+import { PASSWORD_POLICY_MESSAGE, PASSWORD_POLICY_REGEX } from "@alunzadev/viggo-contracts";
 import { resetPassword } from "../../di/auth-actions";
 import "../../styles/auth/ResetPasswordPage.css";
 
