@@ -1,4 +1,3 @@
-import { PermissionProfileEntity } from "../../../domain/entities/permission-profile.entity";
 import { api } from "../../http/axios.instance";
 import { asRecord, extractNamedCollection } from "../../http/api-contracts";
 
@@ -62,15 +61,5 @@ export const loadPensionPassOptions = async (): Promise<CatalogOption[]> => {
   return extractNamedCollection(data, "pensionPasses")
     .map((item) => normalizeNamedOption(item, ["name", "idPass"]))
     .filter((item): item is CatalogOption => item !== null)
-    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
-};
-
-export const loadPermissionProfileOptions = async (): Promise<
-  PermissionProfileEntity[]
-> => {
-  const { data } = await api.get("/api/permission-profiles");
-  return extractNamedCollection(data, "profiles")
-    .map((item) => PermissionProfileEntity.fromObject(asRecord(item) ?? {}))
-    .filter((item) => item.id.length > 0 && item.estado)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 };
