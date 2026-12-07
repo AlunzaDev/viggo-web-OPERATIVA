@@ -11,9 +11,9 @@ import {
   authUserFromObject,
   type AuthUserEntity,
 } from "../../../domain/entities/auth-user.entity";
-import { hasWebOperativeAccess } from "../../../domain/entities/user-app-access";
+import { hasWebOperativeAccess } from "../../../domain/entities/user-app-access.entity";
 import { AuthContext } from "./AuthContext";
-import type { LoginPayload } from "./auth.types";
+import type { LoginPayload } from "./authTypes";
 
 const AUTH_TOKEN_STORAGE_KEY = "viggo.auth.token";
 const AUTH_USER_STORAGE_KEY = "viggo.auth.user";

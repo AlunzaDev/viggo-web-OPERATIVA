@@ -2,10 +2,10 @@ import { ScreenLoader } from "@alunzadev/viggo-ui";
 import { useEffect, type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import type { AuthUserRole } from "../../domain/entities/auth-user.entity";
-import type { AppModuleAccess } from "../../domain/entities/module-access";
-import { hasModuleAccess } from "../../domain/entities/module-access";
+import type { AppModuleAccess } from "../../domain/entities/module-access.entity";
+import { hasModuleAccess } from "../../domain/entities/module-access.entity";
 import { useAuth } from "../context/auth/useAuth";
-import { getDefaultAuthorizedPath } from "./module-routing";
+import { getDefaultAuthorizedPath } from "./moduleRouting";
 
 type ProtectedRouteProps = {
   children: ReactNode;

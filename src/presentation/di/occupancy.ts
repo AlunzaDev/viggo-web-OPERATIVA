@@ -1,1 +1,1 @@
-export * from "../../infrastructure/datasources/occupancy/occupancy.api";
+export * from "../../infrastructure/datasources/occupancy/occupancy.datasource";

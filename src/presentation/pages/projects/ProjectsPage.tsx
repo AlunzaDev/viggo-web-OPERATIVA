@@ -3,17 +3,17 @@ import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { FaEdit, FaEraser, FaInfoCircle, FaPlus, FaPowerOff, FaSortAlphaDown, FaSortAlphaDownAlt } from "react-icons/fa";
-import { UniqueProjectModal } from "../../components/projects/UniqueProjectModal/UniqueProjectModal";
+import { UniqueProjectModal } from "../../components/projects/unique-project-modal/UniqueProjectModal";
 import { useMediaQuery } from "../../hooks/shared/useMediaQuery";
 import { useParkings } from "../../hooks/parkings/useParkings";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
 import type { ParkingEntity } from "../../../domain/entities/parking.entity";
 import "../../styles/projects/ProjectsPage.css";
 
-import type { CreateProjectPayload } from "../../components/projects/CreateProjectModal/CreateProjectModal";
+import type { CreateProjectPayload } from "../../components/projects/create-project-modal/CreateProjectModal";
 
 const CreateProjectModal = lazy(async () => {
-  const module = await import("../../components/projects/CreateProjectModal/CreateProjectModal");
+  const module = await import("../../components/projects/create-project-modal/CreateProjectModal");
   return { default: module.CreateProjectModal };
 });
 

@@ -8,7 +8,7 @@ import {
   buildBindingSummary,
   formatDateTime,
   getRequestStatusClassName,
-} from "../../utils/modules/moduleDetail.utils";
+} from "../../utils/modules/moduleDetailUtils";
 
 type ModuleRequestDetailModalProps = {
   open: boolean;

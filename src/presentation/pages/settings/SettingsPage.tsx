@@ -31,14 +31,14 @@ import {
 import {
   loadLocalConfigFlowState,
   runLocalConfigSyncFlow,
-} from "../../services/config/config.flow";
+} from "../../services/config/configFlow";
 import {
   formatConfigStatusDate,
   formatConfigSyncSuccess,
   normalizeConfigSyncError,
   getConfigSyncIssueLabel,
   getConfigSyncStatusLabel,
-} from "../../services/config/config-status.presenter";
+} from "../../services/config/configStatusPresenter";
 import {
   type MonthlyFlushStatus,
 } from "../../di/monthly-flush";
@@ -47,7 +47,7 @@ import {
   loadMonthlyFlushFlow,
   runMonthlyFlushFlow,
   saveMonthlyFlushFlow,
-} from "../../services/monthlyFlush/monthlyFlush.flow";
+} from "../../services/monthly-flush/monthlyFlushFlow";
 import { MonthlyFlushModal } from "./MonthlyFlushModal";
 import {
   getLocalInstallation,

@@ -1,3 +1,3 @@
-export * from "../../infrastructure/datasources/cash-payments/cash-payments.api";
-export * from "../../infrastructure/datasources/cash-payments/cash-payments.catalog";
-export * from "../../infrastructure/datasources/cash-payments/cash-payments.contract";
+export * from "../../infrastructure/datasources/cash-payments/cash-payments.datasource";
+export * from "../../infrastructure/datasources/cash-payments/cash-payments-catalog.datasource";
+export * from "../../infrastructure/datasources/cash-payments/cash-payments.mapper";

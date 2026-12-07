@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { FaBroadcastTower, FaCashRegister, FaReceipt, FaTicketAlt, FaUserCog, FaWallet, FaExclamationTriangle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import { hasModuleAccess, type AppModuleAccess } from "../../../domain/entities/module-access";
-import type { AppUserRole } from "../../../domain/entities/role.utils";
+import { hasModuleAccess, type AppModuleAccess } from "../../../domain/entities/module-access.entity";
+import type { AppUserRole } from "../../../domain/entities/role.rules";
 import { useAuth } from "../../context/auth/useAuth";
 import "./DashboardPage.css";
 

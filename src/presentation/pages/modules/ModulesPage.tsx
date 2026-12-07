@@ -6,10 +6,10 @@ import {
   ModuleEntity,
   type ModuleDeviceBindingRequest,
 } from "../../../domain/entities/module.entity";
-import { RemoteSupportViewerModal } from "../../components/remoteSupport/RemoteSupportViewerModal";
+import { RemoteSupportViewerModal } from "../../components/remote-support/RemoteSupportViewerModal";
 import { useModules } from "../../hooks/modules/useModules";
 import { useParkings } from "../../hooks/parkings/useParkings";
-import { useRemoteSupportPrewarm } from "../../hooks/remoteSupport/useRemoteSupportPrewarm";
+import { useRemoteSupportPrewarm } from "../../hooks/remote-support/useRemoteSupportPrewarm";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
 import { getLocalConfigStatus } from "../../di/config";
 import { ModuleDetailModal } from "../../components/modules/ModuleDetailModal";
@@ -20,17 +20,17 @@ import {
   INITIAL_FORM,
   type ModuloForm,
   type ProyectoOption,
-} from "../../types/modules/moduleForm.types";
+} from "../../types/modules/moduleFormTypes";
 import {
   getBindingStatusClassName,
   getBindingStatusLabel,
-} from "../../utils/modules/moduleDetail.utils";
+} from "../../utils/modules/moduleDetailUtils";
 import {
   isEmbeddedRemoteSupportViewMode,
   MESH_CENTRAL_DESKTOP_VIEW_MODE,
   MESH_CENTRAL_TERMINAL_VIEW_MODE,
   type RemoteSupportViewMode,
-} from "../../services/remoteSupport/remote-support-view-mode";
+} from "../../services/remote-support/remoteSupportViewMode";
 
 const PAGE_SIZE_OPTIONS = [5, 10, 20];
 const ENABLE_MODULE_MUTATIONS = false;

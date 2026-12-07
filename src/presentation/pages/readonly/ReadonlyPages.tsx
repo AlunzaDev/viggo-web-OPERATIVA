@@ -22,7 +22,7 @@ import {
 import {
   renderReadonlyBooleanStatus,
   renderReadonlyStatusBadge,
-} from "../../services/readonly/readonly.presenters";
+} from "../../services/readonly/readonlyPresenters";
 
 type Option = { id: string; nombre: string };
 const ALL_FILTER_VALUE = "__all__";

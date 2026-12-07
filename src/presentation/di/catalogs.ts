@@ -1,1 +1,1 @@
-export * from "../../infrastructure/datasources/catalogs/catalog-options";
+export * from "../../infrastructure/datasources/catalogs/catalog-options.datasource";

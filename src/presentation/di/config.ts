@@ -1,1 +1,1 @@
-export * from "../../infrastructure/datasources/config/config.api";
+export * from "../../infrastructure/datasources/config/config.datasource";

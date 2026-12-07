@@ -17,7 +17,7 @@ import {
 import {
   hasWebOperativeAccess,
   USER_APPS,
-} from "../../domain/entities/user-app-access";
+} from "../../domain/entities/user-app-access.entity";
 
 import { api } from "../http/axios.instance";
 

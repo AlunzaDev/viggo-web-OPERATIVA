@@ -1,7 +1,7 @@
 import { CreateModalBase } from "@alunzadev/viggo-ui";
 import { FaLayerGroup } from "react-icons/fa";
 import { MODULE_TYPE_LABEL, MODULE_TYPES } from "../../../domain/entities/module-type.entity";
-import type { ModuloForm, ProyectoOption } from "../../types/modules/moduleForm.types";
+import type { ModuloForm, ProyectoOption } from "../../types/modules/moduleFormTypes";
 
 type ModuleModalProps = {
   open: boolean;

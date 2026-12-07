@@ -1,5 +1,5 @@
 import { useContext, useEffect } from "react";
-import { PageTitleContext } from "./page-title-context.value";
+import { PageTitleContext } from "./pageTitleContextValue";
 
 export function usePageTitle(title: string) {
   const context = useContext(PageTitleContext);

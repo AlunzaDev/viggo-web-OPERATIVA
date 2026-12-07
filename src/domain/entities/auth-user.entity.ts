@@ -1,6 +1,6 @@
-import { normalizeUserModules, type AppModuleAccess } from "./module-access";
-import { normalizeUserApps, type UserAppAccess } from "./user-app-access";
-import { normalizeUserRole, type AppUserRole } from "./role.utils";
+import { normalizeUserModules, type AppModuleAccess } from "./module-access.entity";
+import { normalizeUserApps, type UserAppAccess } from "./user-app-access.entity";
+import { normalizeUserRole, type AppUserRole } from "./role.rules";
 
 export type AuthUserRole = AppUserRole;
 

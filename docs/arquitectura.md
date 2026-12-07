@@ -1,6 +1,6 @@
 # Arquitectura de la web OPERATIVA
 
-React 19 + Vite + TypeScript. Habla con la API local de OPERATIVO dentro del estacionamiento. Las capas son las mismas que en la web ADMIN: cambiar cómo se habla con el servidor no toca pantallas, y las reglas de negocio no dependen de React. ESLint hace cumplir las fronteras (`eslint.config.js`).
+React 19 + Vite + TypeScript. Habla con la API local de OPERATIVO dentro del estacionamiento. Las capas son las mismas que en la web ADMIN: cambiar cómo se habla con el servidor no toca pantallas, y las reglas de negocio no dependen de React. ESLint hace cumplir las fronteras (`eslint.config.js`). Los nombres siguen [la convención de nombres](./convencion-nombres.md).
 
 ## Capas
 

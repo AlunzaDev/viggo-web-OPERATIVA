@@ -3,7 +3,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { PageTitleContext } from "./page-title-context.value";
+import { PageTitleContext } from "./pageTitleContextValue";
 
 export function PageTitleProvider({ children }: { children: ReactNode }) {
   const [pageTitle, setPageTitle] = useState("");

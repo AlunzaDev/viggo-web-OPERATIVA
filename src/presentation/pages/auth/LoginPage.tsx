@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import { NETWORK_ERROR_MESSAGE } from "../../../domain/entities/api-error.entity";
 import { useAuth } from "../../context/auth/useAuth";
-import { getDefaultAuthorizedPath } from "../../router/module-routing";
+import { getDefaultAuthorizedPath } from "../../router/moduleRouting";
 import { applyTheme, resolveInitialTheme, type ThemeMode } from "../../../config/theme-mode";
 import { requestPasswordReset, resendValidationEmail } from "../../di/auth-actions";
 import { showAppToast } from "../../utils/feedback/swalToast";

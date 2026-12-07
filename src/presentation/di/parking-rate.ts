@@ -1,1 +1,1 @@
-export * from "../../infrastructure/datasources/parking-rate/parking-rate.api";
+export * from "../../infrastructure/datasources/parking-rate/parking-rate.datasource";

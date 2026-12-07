@@ -23,11 +23,11 @@ import {
   getBindingStatusClassName,
   getBindingStatusLabel,
   getRequestStatusClassName,
-} from "../../utils/modules/moduleDetail.utils";
+} from "../../utils/modules/moduleDetailUtils";
 import {
   getRemoteSupportLinks,
   getRemoteSupportProviderLabel,
-} from "../../services/remoteSupport/remote-support.presenter";
+} from "../../services/remote-support/remoteSupportPresenter";
 
 type ModuleDetailModalProps = {
   open: boolean;

@@ -1,1 +1,1 @@
-export * from "../../infrastructure/datasources/readonly/readonly.api";
+export * from "../../infrastructure/datasources/readonly/readonly.datasource";

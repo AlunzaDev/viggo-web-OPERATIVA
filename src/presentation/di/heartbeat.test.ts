@@ -4,7 +4,7 @@ const getLocalConfigStatusMock = vi.fn();
 const parkingGetAllMock = vi.fn();
 const moduleGetAllMock = vi.fn();
 
-vi.mock("../../infrastructure/datasources/config/config.api", () => ({
+vi.mock("../../infrastructure/datasources/config/config.datasource", () => ({
   getLocalConfigStatus: getLocalConfigStatusMock,
 }));
 

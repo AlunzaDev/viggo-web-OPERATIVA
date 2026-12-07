@@ -1,1 +1,1 @@
-export * from "../../infrastructure/datasources/monthly-flush/monthlyFlush.api";
+export * from "../../infrastructure/datasources/monthly-flush/monthly-flush.datasource";

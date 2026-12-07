@@ -1,2 +1,2 @@
-export * from "../../infrastructure/datasources/installation/installation.api";
-export * from "../../infrastructure/datasources/installation/installation.contract";
+export * from "../../infrastructure/datasources/installation/installation.datasource";
+export * from "../../infrastructure/datasources/installation/installation.mapper";

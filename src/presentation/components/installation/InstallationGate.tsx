@@ -7,7 +7,7 @@ import {
   loadInstallationGateState,
   previewInstallationGateLink,
   submitInstallationGateRequest,
-} from "../../services/installation/installation-gate.flow";
+} from "../../services/installation/installationGateFlow";
 import {
   getInstallationBackendMessage,
   getInstallationGateMode,
@@ -23,7 +23,7 @@ import {
   normalizeInstallationError,
   shouldPollInstallation,
   shouldRedirectToSessionExpired,
-} from "../../services/installation/installation-gate.service";
+} from "../../services/installation/installationGateService";
 import { showAppToast } from "../../utils/feedback/swalToast";
 import "./InstallationGate.css";
 

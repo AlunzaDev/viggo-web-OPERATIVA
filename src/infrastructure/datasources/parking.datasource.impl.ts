@@ -12,7 +12,7 @@ import {
     normalizeProjectCollection,
     normalizeProjectPage,
     normalizeProjectRecord,
-} from "./parking.contract";
+} from "./parking.mapper";
 
 export class ParkingDatasourceImpl implements ParkingDatasource {
     async getAll(): Promise<ParkingEntity[]> {

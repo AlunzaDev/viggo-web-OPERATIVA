@@ -1,11 +1,11 @@
 import { ScreenLoader } from "@alunzadev/viggo-ui";
 import { lazy, Suspense } from "react";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
-import { MainLayout } from "../components/mainLayout/MainLayout";
+import { MainLayout } from "../components/main-layout/MainLayout";
 import { useAuth } from "../context/auth/useAuth";
-import { RemoteSupportLauncherPage } from "../pages/remoteSupport/RemoteSupportLauncherPage";
+import { RemoteSupportLauncherPage } from "../pages/remote-support/RemoteSupportLauncherPage";
 import { ProtectedRoute } from "./ProtectedRoute";
-import { getDefaultAuthorizedPath } from "./module-routing";
+import { getDefaultAuthorizedPath } from "./moduleRouting";
 
 const OccupancyPage = lazy(async () => {
   const module = await import("../pages/occupancy/OccupancyPage");
@@ -13,7 +13,7 @@ const OccupancyPage = lazy(async () => {
 });
 
 const ParkingRatePage = lazy(async () => {
-  const module = await import("../pages/parkingRate/ParkingRatePage");
+  const module = await import("../pages/parking-rate/ParkingRatePage");
   return { default: module.ParkingRatePage };
 });
 const LoginPage = lazy(async () => {
@@ -32,7 +32,7 @@ const ResetPasswordPage = lazy(async () => {
 });
 
 const CashCheckoutPage = lazy(async () => {
-  const module = await import("../pages/cashPayments/CashCheckoutPage");
+  const module = await import("../pages/cash-payments/CashCheckoutPage");
   return { default: module.CashCheckoutPage };
 });
 
@@ -42,17 +42,17 @@ const DashboardPage = lazy(async () => {
 });
 
 const CashShiftPage = lazy(async () => {
-  const module = await import("../pages/cashPayments/CashShiftPage");
+  const module = await import("../pages/cash-payments/CashShiftPage");
   return { default: module.CashShiftPage };
 });
 
 const CashHistoryPage = lazy(async () => {
-  const module = await import("../pages/cashPayments/CashHistoryPage");
+  const module = await import("../pages/cash-payments/CashHistoryPage");
   return { default: module.CashHistoryPage };
 });
 
 const DeviceHeartbeatPage = lazy(async () => {
-  const module = await import("../pages/deviceHeartbeat/DeviceHeartbeatPage");
+  const module = await import("../pages/device-heartbeat/DeviceHeartbeatPage");
   return { default: module.DeviceHeartbeatPage };
 });
 
@@ -62,7 +62,7 @@ const ModulesPage = lazy(async () => {
 });
 
 const OperationalLogsPage = lazy(async () => {
-  const module = await import("../pages/operationalLogs/OperationalLogsPage");
+  const module = await import("../pages/operational-logs/OperationalLogsPage");
   return { default: module.OperationalLogsPage };
 });
 
@@ -72,7 +72,7 @@ const PensionsPage = lazy(async () => {
 });
 
 const PensionPassesPage = lazy(async () => {
-  const module = await import("../pages/pensionPasses/PensionPassesPage");
+  const module = await import("../pages/pension-passes/PensionPassesPage");
   return { default: module.PensionPassesPage };
 });
 

@@ -1,4 +1,4 @@
-import { normalizeUserModules, type AppModuleAccess } from "./module-access";
+import { normalizeUserModules, type AppModuleAccess } from "./module-access.entity";
 
 export interface PermissionProfile {
   id: string;

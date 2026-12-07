@@ -14,7 +14,7 @@ import {
     normalizeModuleCollection,
     normalizeModulePage,
     normalizeModuleRecord,
-} from "./module.contract";
+} from "./module.mapper";
 
 export class ModuleDatasourceImpl implements ModuleDatasource {
     async getAll(projectId?: string): Promise<ModuleEntity[]> {

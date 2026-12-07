@@ -12,7 +12,7 @@ import type {
   CashSession,
   CashSessionEvent,
   TicketView,
-} from "../entities/cash-payments.types";
+} from "../entities/cash-payments.entity";
 
 export const CASHIER_STORAGE_KEY = "viggo.cash-payments.selected-pos";
 export const asRecord = (value: unknown): AnyRecord =>

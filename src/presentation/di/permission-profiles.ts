@@ -1,2 +1,2 @@
-export * from "../../infrastructure/datasources/permission-profiles/permission-profiles.api";
-export * from "../../infrastructure/datasources/permission-profiles/permission-profiles.contract";
+export * from "../../infrastructure/datasources/permission-profiles/permission-profiles.datasource";
+export * from "../../infrastructure/datasources/permission-profiles/permission-profiles.mapper";

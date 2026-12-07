@@ -1,2 +1,2 @@
-export * from "../../infrastructure/datasources/pension-passes/pension-passes.api";
-export * from "../../infrastructure/datasources/pension-passes/pension-passes.contract";
+export * from "../../infrastructure/datasources/pension-passes/pension-passes.datasource";
+export * from "../../infrastructure/datasources/pension-passes/pension-passes.mapper";

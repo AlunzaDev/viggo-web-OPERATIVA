@@ -2,7 +2,7 @@ import { ParkingDatasourceImpl } from "../../infrastructure/datasources/parking.
 import { ModuleDatasourceImpl } from "../../infrastructure/datasources/module.datasource.impl";
 import type { ParkingEntity } from "../../domain/entities/parking.entity";
 import type { ModuleEntity } from "../../domain/entities/module.entity";
-import { getLocalConfigStatus, type LocalConfigStatus } from "../../infrastructure/datasources/config/config.api";
+import { getLocalConfigStatus, type LocalConfigStatus } from "../../infrastructure/datasources/config/config.datasource";
 
 const parkingDatasource = new ParkingDatasourceImpl();
 const moduleDatasource = new ModuleDatasourceImpl();

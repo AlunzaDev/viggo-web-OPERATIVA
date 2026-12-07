@@ -17,7 +17,7 @@ import {
 } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
 import { NavSidebar, type NavSidebarGroup } from "@alunzadev/viggo-ui";
-import { hasModuleAccess } from "../../../../domain/entities/module-access";
+import { hasModuleAccess } from "../../../../domain/entities/module-access.entity";
 import { useAuth } from "../../../context/auth/useAuth";
 
 interface SidebarProps {
