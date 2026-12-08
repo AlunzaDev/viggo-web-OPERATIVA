@@ -1,4 +1,4 @@
-import { BaseCombobox, type ComboOption } from "@alunzadev/viggo-ui";
+import { BaseCombobox, Button, type ComboOption } from "@alunzadev/viggo-ui";
 import { useState, type KeyboardEvent, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -194,17 +194,16 @@ export function CashPaymentsWorkbench({
               </p>
             ) : null}
             <div className="cash-payments-actions">
-              <button
-                type="button"
-                className="cash-payments-button cash-payments-button--primary cash-payments-button--validate"
+              <Button
+                variant="primary"
+                icon={<FaQrcode />}
                 onClick={onResolveQr}
                 disabled={loading}
               >
-                <FaQrcode />{" "}
                 {selectedCashierId && activeShiftDetail
                   ? "Validar y abrir cobro"
                   : "Validar boleto"}
-              </button>
+              </Button>
             </div>
             </>
           ) : null}
@@ -217,22 +216,21 @@ export function CashPaymentsWorkbench({
                 donde se va a cobrar.
               </p>
               <div className="cash-payments-actions">
-                <button
-                  type="button"
-                  className="cash-payments-button cash-payments-button--primary"
+                <Button
+                  variant="primary"
+                  icon={<FaCashRegister />}
                   onClick={onStartSession}
                   disabled={loading || !selectedCashierId || !activeShiftDetail}
                 >
-                  <FaCashRegister /> Iniciar cobro
-                </button>
-                <button
-                  type="button"
-                  className="cash-payments-button cash-payments-button--secondary"
+                  Iniciar cobro
+                </Button>
+                <Button
+                  icon={<FaUndo />}
                   onClick={onResetFlow}
                   disabled={loading}
                 >
-                  <FaUndo /> Escanear otro boleto
-                </button>
+                  Escanear otro boleto
+                </Button>
               </div>
             </>
           ) : null}
@@ -273,50 +271,46 @@ export function CashPaymentsWorkbench({
                     </label>
                   </div>
                   <div className="cash-payments-actions">
-                    <button
-                      type="button"
-                      className="cash-payments-button cash-payments-button--primary"
+                    <Button
+                      variant="primary"
+                      icon={<FaMoneyBillWave />}
                       onClick={onInsertCash}
                       disabled={loading}
                     >
-                      <FaMoneyBillWave /> Confirmar efectivo
-                    </button>
-                    <button
-                      type="button"
-                      className="cash-payments-button cash-payments-button--danger"
+                      Confirmar efectivo
+                    </Button>
+                    <Button
+                      variant="danger"
                       onClick={onCancelCash}
                       disabled={loading}
                     >
                       Cancelar cobro
-                    </button>
+                    </Button>
                   </div>
                 </>
               ) : (
                 <div className="cash-payments-actions">
-                  <button
-                    type="button"
-                    className="cash-payments-button cash-payments-button--primary"
+                  <Button
+                    variant="primary"
+                    icon={<FaCashRegister />}
                     onClick={onStartSession}
                     disabled={loading}
                   >
-                    <FaCashRegister /> Iniciar de nuevo
-                  </button>
-                  <button
-                    type="button"
-                    className="cash-payments-button cash-payments-button--secondary"
+                    Iniciar de nuevo
+                  </Button>
+                  <Button
                     onClick={onBackToCashierStep}
                     disabled={loading}
                   >
                     Cambiar de caja
-                  </button>
-                  <button
-                    type="button"
-                    className="cash-payments-button cash-payments-button--secondary"
+                  </Button>
+                  <Button
+                    icon={<FaUndo />}
                     onClick={onResetFlow}
                     disabled={loading}
                   >
-                    <FaUndo /> Escanear otro boleto
-                  </button>
+                    Escanear otro boleto
+                  </Button>
                 </div>
               )}
             </>
@@ -335,13 +329,13 @@ export function CashPaymentsWorkbench({
                 </p>
               </div>
               <div className="cash-payments-actions">
-                <button
-                  type="button"
-                  className="cash-payments-button cash-payments-button--primary"
+                <Button
+                  variant="primary"
+                  icon={<FaQrcode />}
                   onClick={onResetFlow}
                 >
-                  <FaQrcode /> Nuevo cobro
-                </button>
+                  Nuevo cobro
+                </Button>
               </div>
             </>
           ) : null}

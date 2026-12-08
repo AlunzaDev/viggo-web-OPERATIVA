@@ -1,4 +1,4 @@
-import { ScreenLoader } from "@alunzadev/viggo-ui";
+import { Button, ScreenLoader } from "@alunzadev/viggo-ui";
 import { lazy, Suspense } from "react";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { MainLayout } from "../components/main-layout/MainLayout";
@@ -117,9 +117,7 @@ function NotFoundPage() {
     <div style={{ padding: "100px", textAlign: "center" }}>
       <h1>404 - Ruta No Encontrada</h1>
       <p>Verifica que la URL coincida con lo esperado.</p>
-      <button type="button" onClick={() => window.history.back()}>
-        Volver
-      </button>
+      <Button onClick={() => window.history.back()}>Volver</Button>
     </div>
   );
 }

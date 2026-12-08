@@ -1,4 +1,4 @@
-import { InfoChip, PageHeader } from "@alunzadev/viggo-ui";
+import { Button, InfoChip, PageHeader } from "@alunzadev/viggo-ui";
 import { useEffect } from "react";
 import { FaCar, FaChartBar, FaIdCard, FaParking, FaSyncAlt, FaTicketAlt } from "react-icons/fa";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
@@ -44,9 +44,9 @@ export function OccupancyPage() {
     <PageHeader title="Ocupación" hideTitle error={error}
       meta={<>
         {data ? <InfoChip tone="muted">Actualizado {formatParkingTime(data.generadoEn, zone, data.generadoEn)}</InfoChip> : null}
-        <button type="button" className="btn-form-secondary occupancy-refresh" onClick={() => void load()} disabled={loading}>
-          <FaSyncAlt className={loading ? "occupancy-spin" : undefined} /> Actualizar
-        </button>
+        <Button size="sm" icon={<FaSyncAlt className={loading ? "occupancy-spin" : undefined} />} onClick={() => void load()} disabled={loading}>
+          Actualizar
+        </Button>
       </>} />
 
     {!data ? <section className="page-card"><p className="occupancy-muted">{loading ? "Cargando…" : "Sin datos."}</p></section> : <>

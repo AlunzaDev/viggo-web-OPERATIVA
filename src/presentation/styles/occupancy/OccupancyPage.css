@@ -4,12 +4,6 @@
   animation: fadeIn 0.4s ease-out;
 }
 
-.occupancy-refresh {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .occupancy-spin {
   animation: occupancy-spin 0.9s linear infinite;
 }

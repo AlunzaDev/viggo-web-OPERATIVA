@@ -297,17 +297,6 @@
   gap: 12px;
 }
 
-.operational-log-card__action {
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(81, 105, 166, 0.18);
-  background: rgba(81, 105, 166, 0.08);
-  color: #3f5798;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .operational-logs-pagination {
   display: flex;
   align-items: center;
@@ -432,8 +421,8 @@
   color: var(--operational-muted);
 }
 
-:root[data-theme="dark"] :is(.operational-logs-eyebrow, .operational-log-kind, .operational-log-card__action),
-:root:not([data-theme="light"]) :is(.operational-logs-eyebrow, .operational-log-kind, .operational-log-card__action) {
+:root[data-theme="dark"] :is(.operational-logs-eyebrow, .operational-log-kind),
+:root:not([data-theme="light"]) :is(.operational-logs-eyebrow, .operational-log-kind) {
   background: rgba(143, 169, 242, 0.14);
   color: var(--operational-accent);
 }

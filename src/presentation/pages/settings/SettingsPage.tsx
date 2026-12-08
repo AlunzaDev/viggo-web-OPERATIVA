@@ -1,3 +1,4 @@
+import { Button } from "@alunzadev/viggo-ui";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -402,23 +403,24 @@ export function SettingsPage() {
                 <p className="settings-sync__success">{formatConfigSyncSuccess(syncResult)}</p>
               ) : null}
 
-              <button
-                className="btn-setting-action"
+              <Button
+                className="settings-action"
+                icon={syncing ? <FaSyncAlt /> : <FaCloudDownloadAlt />}
                 disabled={configLoading || syncing || !configStatus?.configured}
                 onClick={handleSyncNow}
               >
-                {syncing ? <FaSyncAlt /> : <FaCloudDownloadAlt />}
                 {syncing ? "Sincronizando..." : "Sincronizar ahora"}
-              </button>
+              </Button>
 
               {canResetInstallation ? (
-                <button
-                  className="btn-setting-action"
+                <Button
+                  className="settings-action"
+                  icon={<FaUnlink />}
                   disabled={configLoading || syncing}
                   onClick={() => void handleResetInstallation()}
                 >
-                  <FaUnlink /> Reiniciar instalacion
-                </button>
+                  Reiniciar instalacion
+                </Button>
               ) : null}
             </div>
           </div>
@@ -442,14 +444,14 @@ export function SettingsPage() {
             </div>
 
             <div className="theme-button-row">
-              <button
-                type="button"
-                className="btn-setting-action theme-toggle"
+              <Button
+                className="settings-action"
+                icon={runtimeTheme === "dark" ? <FaSun /> : <FaMoon />}
                 onClick={toggleTheme}
                 disabled={isThemeLockedByEnv}
               >
-                {runtimeTheme === "dark" ? <FaSun /> : <FaMoon />} Cambiar tema
-              </button>
+                Cambiar tema
+              </Button>
             </div>
           </div>
         </div>
@@ -461,18 +463,18 @@ export function SettingsPage() {
           </div>
 
           <div className="admin-actions-grid">
-            <button className="btn-setting-action" onClick={() => navigate("/accesos")}>
-              <FaUsers /> Administrar Accesos
-            </button>
+            <Button className="settings-action" icon={<FaUsers />} onClick={() => navigate("/accesos")}>
+              Administrar Accesos
+            </Button>
 
-            <button className="btn-setting-action" onClick={() => navigate("/projects")}>
-              <FaBuilding /> Gestionar Proyectos
-            </button>
+            <Button className="settings-action" icon={<FaBuilding />} onClick={() => navigate("/projects")}>
+              Gestionar Proyectos
+            </Button>
 
             {canManageLocalConfig ? (
-              <button className="btn-setting-action" onClick={() => void handleOpenMonthlyFlush()}>
-                <FaHistory /> Limpieza mensual
-              </button>
+              <Button className="settings-action" icon={<FaHistory />} onClick={() => void handleOpenMonthlyFlush()}>
+                Limpieza mensual
+              </Button>
             ) : null}
           </div>
         </div>
@@ -483,9 +485,9 @@ export function SettingsPage() {
             <h3>Sesion</h3>
           </div>
 
-          <button className="btn-setting-action danger" onClick={handleLogout}>
-            <FaSignOutAlt /> Cerrar Sesion
-          </button>
+          <Button variant="danger" className="settings-action" icon={<FaSignOutAlt />} onClick={handleLogout}>
+            Cerrar Sesion
+          </Button>
         </div>
       </div>
 

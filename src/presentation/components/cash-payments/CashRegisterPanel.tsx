@@ -1,4 +1,4 @@
-import { BaseCombobox, type ComboOption } from "@alunzadev/viggo-ui";
+import { BaseCombobox, Button, type ComboOption } from "@alunzadev/viggo-ui";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -174,14 +174,14 @@ export function CashRegisterPanel({
                   />
                 </label>
               </div>
-              <button
-                type="button"
-                className="cash-register-card__action cash-register-card__action--open"
+              <Button
+                variant="primary"
+                icon={<FaBoxOpen />}
                 onClick={onOpenShift}
                 disabled={loading || loadingShift || !selectedCashierId}
               >
-                <FaBoxOpen /> Abrir turno
-              </button>
+                Abrir turno
+              </Button>
             </>
           ) : (
             <p className="cash-payments-panel__caption">
@@ -252,14 +252,12 @@ export function CashRegisterPanel({
                   />
                 </label>
               </div>
-              <button
-                type="button"
-                className="cash-register-card__action cash-register-card__action--movement"
+              <Button
                 onClick={onRegisterManualMovement}
                 disabled={loading}
               >
                 Registrar movimiento
-              </button>
+              </Button>
             </section>
 
             <section className="cash-register-card cash-register-card--close">
@@ -279,14 +277,13 @@ export function CashRegisterPanel({
                   <strong>{formatMoney(countedTotal)}</strong>
                 </article>
               </div>
-              <button
-                type="button"
-                className="cash-register-card__action cash-register-card__action--danger"
+              <Button
+                variant="danger"
                 onClick={() => setIsCutModalOpen(true)}
                 disabled={loading}
               >
                 <FaLock /> Cerrar turno
-              </button>
+              </Button>
             </section>
           </div>
 
@@ -306,14 +303,12 @@ export function CashRegisterPanel({
                       antes de confirmar el cierre.
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    className="cash-register-cut-modal__close"
+                  <Button
+                    variant="ghost"
+                    icon={<FaTimes />}
                     onClick={() => setIsCutModalOpen(false)}
                     aria-label="Cerrar modal de corte"
-                  >
-                    <FaTimes />
-                  </button>
+                  />
                 </header>
 
                 <div className="cash-register-panel__summary">
@@ -364,14 +359,14 @@ export function CashRegisterPanel({
                 </label>
 
                 <div className="cash-register-card__actions cash-register-cut-modal__actions">
-                  <button
-                    type="button"
-                    className="cash-register-card__action cash-register-card__action--danger"
+                  <Button
+                    variant="danger"
+                    icon={<FaLock />}
                     onClick={onCloseShift}
                     disabled={loading}
                   >
-                    <FaLock /> Confirmar cierre
-                  </button>
+                    Confirmar cierre
+                  </Button>
                 </div>
               </section>
             </div>,

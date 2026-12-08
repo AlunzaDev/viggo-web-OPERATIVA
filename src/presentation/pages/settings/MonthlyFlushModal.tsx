@@ -1,4 +1,4 @@
-import { BaseModalWrapper, ScreenLoader } from "@alunzadev/viggo-ui";
+import { BaseModalWrapper, Button, ScreenLoader } from "@alunzadev/viggo-ui";
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaCalendarAlt, FaChevronDown, FaClock } from "react-icons/fa";
@@ -372,14 +372,13 @@ export function MonthlyFlushModal({
                         onChange={(event) => onManualMonthChange(event.target.value)}
                         disabled={isLoading || isRunningManual}
                       />
-                      <button
-                        type="button"
-                        className="settings-monthly-flush-modal__manual-run"
+                      <Button
+                        variant="primary"
                         onClick={onRunManual}
                         disabled={manualRunDisabled || isLoading || isRunningManual}
                       >
                         {isRunningManual ? "Ejecutando..." : "Ejecutar"}
-                      </button>
+                      </Button>
                     </div>
                     {manualRunHint ? (
                       <small className="settings-monthly-flush-modal__manual-hint">
@@ -468,17 +467,16 @@ export function MonthlyFlushModal({
           </div>
 
           <div className="modal-form-actions">
-            <button type="button" className="cancel-button" onClick={onClose}>
+            <Button onClick={onClose}>
               Cerrar
-            </button>
-            <button
-              type="button"
-              className="submit-button"
+            </Button>
+            <Button
+              variant="primary"
               onClick={onSave}
               disabled={isLoading || isSaving}
             >
               {isSaving ? "Guardando..." : "Guardar configuracion"}
-            </button>
+            </Button>
           </div>
         </div>
       </BaseModalWrapper>

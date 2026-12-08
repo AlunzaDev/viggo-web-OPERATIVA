@@ -1,4 +1,4 @@
-import { CopyableId, UniqueModalBase } from "@alunzadev/viggo-ui";
+import { CopyableId, InfoChip, UniqueModalBase } from "@alunzadev/viggo-ui";
 import {
   FaBroadcastTower,
   FaCalendarAlt,
@@ -113,12 +113,14 @@ export function OperationalLogDetailModal({
           </div>
           <div className="operational-log-detail-modal__hero-copy shared-modal-hero__copy">
             <div className="operational-log-detail-modal__hero-badges">
-              <span className={`operational-log-detail-modal__pill is-${log.kind}`}>
-                {log.kind === "incident" ? <FaExclamationTriangle /> : <FaClipboardList />}
+              <InfoChip
+                tone={log.kind === "incident" ? "warning" : "info"}
+                icon={log.kind === "incident" ? <FaExclamationTriangle /> : <FaClipboardList />}
+              >
                 {getKindLabel(log.kind)}
-              </span>
-              <span className="operational-log-detail-modal__pill">{getScopeLabel(log.scope)}</span>
-              <span className="operational-log-detail-modal__pill">{getSeverityLabel(log.severity)}</span>
+              </InfoChip>
+              <InfoChip>{getScopeLabel(log.scope)}</InfoChip>
+              <InfoChip>{getSeverityLabel(log.severity)}</InfoChip>
             </div>
             <h4 className="shared-modal-hero__title">{log.message}</h4>
             <p className="shared-modal-hero__meta">{log.type}</p>

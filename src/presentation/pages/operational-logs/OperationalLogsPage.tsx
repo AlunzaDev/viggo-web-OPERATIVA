@@ -1,4 +1,4 @@
-import { CrudActionsIsland, FilterSidebar, ScreenLoader, SidebarFilterField, SidebarFilterForm } from "@alunzadev/viggo-ui";
+import { Button, CrudActionsIsland, FilterSidebar, ScreenLoader, SidebarFilterField, SidebarFilterForm } from "@alunzadev/viggo-ui";
 import { useEffect, useMemo, useState } from "react";
 import {
   FaBroadcastTower,
@@ -394,16 +394,14 @@ export function OperationalLogsPage() {
                   <FaQrcode />
                   {item.ticketId ? `Ticket ${item.ticketId}` : "Sin ticket asociado"}
                 </span>
-                <button
-                  type="button"
-                  className="operational-log-card__action"
+                <Button
                   onClick={(event) => {
                     event.stopPropagation();
                     setSelectedLog(item);
                   }}
                 >
                   Ver detalle
-                </button>
+                </Button>
               </footer>
             </article>
           ))}

@@ -1,4 +1,4 @@
-import { CopyableId, HeartbeatStatusFilter, HeartbeatStatusPill, HeartbeatSummary, ModuleHeartbeatCard, ScreenLoader, SubmoduleList, UniqueModalBase } from "@alunzadev/viggo-ui";
+import { Button, CopyableId, HeartbeatStatusFilter, HeartbeatStatusPill, HeartbeatSummary, ModuleHeartbeatCard, ScreenLoader, SubmoduleList, UniqueModalBase } from "@alunzadev/viggo-ui";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import L, { type Map as LeafletMap, type Marker, type Polygon, type TileLayer } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -761,20 +761,19 @@ export function DeviceHeartbeatPage() {
                       onClick={() => handleModulePreview(module.id)}
                       actions={
                         <>
-                          <button
-                            type="button"
-                            className="device-heartbeat-device-card__action"
+                          <Button
+                            size="sm"
                             onClick={() => handleModulePreview(module.id)}
                           >
                             Ver en mapa
-                          </button>
-                          <button
-                            type="button"
-                            className="device-heartbeat-device-card__action device-heartbeat-device-card__action--primary"
+                          </Button>
+                          <Button
+                            variant="primary"
+                            size="sm"
                             onClick={() => handleModuleDetail(module.id)}
                           >
                             Abrir detalle
-                          </button>
+                          </Button>
                         </>
                       }
                     >
@@ -985,19 +984,15 @@ export function DeviceHeartbeatPage() {
                               : FaExternalLinkAlt;
 
                         return (
-                          <button
+                          <Button
                             key={`${link.kind}-${link.viewMode}`}
-                            type="button"
-                            className={`device-heartbeat-device-card__action${
-                              link.kind === "primary"
-                                ? " device-heartbeat-device-card__action--primary"
-                                : ""
-                            }`}
+                            variant={link.kind === "primary" ? "primary" : "secondary"}
+                            size="sm"
+                            icon={<Icon />}
                             onClick={() => handleOpenRemoteSupport(detailModule, link.viewMode)}
                           >
-                            <Icon />
                             {link.label}
-                          </button>
+                          </Button>
                         );
                       })}
                     </div>

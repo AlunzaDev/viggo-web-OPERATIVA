@@ -23,28 +23,6 @@
   margin-bottom: 8px;
 }
 
-.operational-log-detail-modal__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(28, 42, 88, 0.08);
-  color: #54617d;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.operational-log-detail-modal__pill.is-incident {
-  background: rgba(255, 239, 207, 0.92);
-  color: #9a680e;
-}
-
-.operational-log-detail-modal__pill.is-event {
-  background: rgba(226, 236, 255, 0.92);
-  color: #315495;
-}
-
 .operational-log-detail-modal__hero-copyable {
   margin-top: 12px;
 }
@@ -81,24 +59,6 @@
 :root:not([data-theme="light"]) .operational-log-detail-modal__hero-icon {
   background: rgba(143, 169, 242, 0.14);
   color: #aebfff;
-}
-
-:root[data-theme="dark"] .operational-log-detail-modal__pill,
-:root:not([data-theme="light"]) .operational-log-detail-modal__pill {
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.72);
-}
-
-:root[data-theme="dark"] .operational-log-detail-modal__pill.is-incident,
-:root:not([data-theme="light"]) .operational-log-detail-modal__pill.is-incident {
-  background: rgba(226, 166, 67, 0.16);
-  color: #f4d18f;
-}
-
-:root[data-theme="dark"] .operational-log-detail-modal__pill.is-event,
-:root:not([data-theme="light"]) .operational-log-detail-modal__pill.is-event {
-  background: rgba(91, 155, 255, 0.16);
-  color: #b1ccff;
 }
 
 :root[data-theme="dark"] :is(.operational-log-detail-modal__item p, .operational-log-detail-modal__json),
