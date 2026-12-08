@@ -1,7 +1,7 @@
-﻿import { forwardRef, useCallback, useEffect, useMemo } from "react";
+﻿import { confirmViggo } from "@alunzadev/viggo-ui";
+import { forwardRef, useCallback, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaCog, FaSignOutAlt, FaTimes, FaUser } from "react-icons/fa";
-import Swal from "sweetalert2";
 import "./UserSidebar.css";
 
 type SidebarUserInfo = {
@@ -62,22 +62,14 @@ export const UserSidebar = forwardRef<HTMLDivElement, UserSidebarProps>(
     );
 
     const handleLogout = useCallback(async () => {
-      const result = await Swal.fire({
+      const confirmed = await confirmViggo({
         title: "Cerrar sesión?",
         text: "Tendras que ingresar tus credenciales nuevamente para acceder.",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Si, salir",
-        cancelButtonText: "Cancelar",
-        background: "transparent",
-        customClass: {
-          popup: "swal-custom-popup",
-          title: "swal-custom-title",
-          htmlContainer: "swal-custom-text",
-        },
+        tone: "danger",
+        confirmText: "Si, salir",
       });
 
-      if (!result.isConfirmed) return;
+      if (!confirmed) return;
 
       if (onLogout) {
         await onLogout();

@@ -1,4 +1,4 @@
-import { ScreenLoader } from "@alunzadev/viggo-ui";
+import { ScreenLoader, showViggoToast } from "@alunzadev/viggo-ui";
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { FaCheckCircle, FaExclamationTriangle, FaKey, FaLink, FaLock, FaParking, FaSyncAlt } from "react-icons/fa";
 import { type LocalInstallation } from "../../di/installation";
@@ -24,7 +24,6 @@ import {
   shouldPollInstallation,
   shouldRedirectToSessionExpired,
 } from "../../services/installation/installationGateService";
-import { showAppToast } from "../../utils/feedback/swalToast";
 import "./InstallationGate.css";
 
 type InstallationGateProps = {
@@ -72,7 +71,7 @@ export function InstallationGate({ children }: InstallationGateProps) {
     }
 
     const nextAlert = normalizeInstallationError(rawMessage);
-    void showAppToast(
+    void showViggoToast(
       nextAlert.tone === "warning" ? "warning" : "error",
       nextAlert.title,
       nextAlert.message,

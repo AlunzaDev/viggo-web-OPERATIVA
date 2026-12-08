@@ -1,13 +1,11 @@
-import { BaseCombobox, Button, type ComboOption } from "@alunzadev/viggo-ui";
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { BaseCombobox, BaseModalWrapper, Button, type ComboOption } from "@alunzadev/viggo-ui";
+import { useState } from "react";
 import {
   FaBoxOpen,
   FaCashRegister,
   FaArrowCircleDown,
   FaArrowCircleUp,
   FaLock,
-  FaTimes,
 } from "react-icons/fa";
 import { formatMoney } from "../../utils/cash-payments/cashPaymentsFormatters";
 import type {
@@ -84,19 +82,6 @@ export function CashRegisterPanel({
   const projectedDifference = activeShiftDetail
     ? Number((countedTotal - activeShiftDetail.summary.expectedAmount).toFixed(2))
     : 0;
-  const shouldRenderCutModal =
-    isCutModalOpen && activeShiftDetail && typeof document !== "undefined";
-
-  useEffect(() => {
-    if (!isCutModalOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isCutModalOpen]);
 
   return (
     <section className="cash-register-panel cash-payments-panel">
@@ -287,13 +272,12 @@ export function CashRegisterPanel({
             </section>
           </div>
 
-          {shouldRenderCutModal ? createPortal(
-            <div className="cash-register-cut-modal" role="dialog" aria-modal="true">
-              <div
-                className="cash-register-cut-modal__backdrop"
-                onClick={() => setIsCutModalOpen(false)}
-              />
-              <section className="cash-register-cut-modal__card">
+          <BaseModalWrapper
+            open={isCutModalOpen}
+            onClose={() => setIsCutModalOpen(false)}
+            isSubmitting={loading}
+            className="cash-register-cut-modal"
+          >
                 <header className="cash-register-cut-modal__header">
                   <div>
                     <span className="cash-register-panel__badge">Corte de caja</span>
@@ -303,12 +287,6 @@ export function CashRegisterPanel({
                       antes de confirmar el cierre.
                     </p>
                   </div>
-                  <Button
-                    variant="ghost"
-                    icon={<FaTimes />}
-                    onClick={() => setIsCutModalOpen(false)}
-                    aria-label="Cerrar modal de corte"
-                  />
                 </header>
 
                 <div className="cash-register-panel__summary">
@@ -368,10 +346,7 @@ export function CashRegisterPanel({
                     Confirmar cierre
                   </Button>
                 </div>
-              </section>
-            </div>,
-            document.body
-          ) : null}
+          </BaseModalWrapper>
           </>
         ) : null}
       </div>

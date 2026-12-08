@@ -1,7 +1,6 @@
-import { InfoChip, PageHeader } from "@alunzadev/viggo-ui";
+import { confirmViggo, InfoChip, PageHeader } from "@alunzadev/viggo-ui";
 import { useEffect, useMemo, useState } from "react";
 import { FaCalculator, FaHistory, FaSave, FaTags } from "react-icons/fa";
-import Swal from "sweetalert2";
 import { hasModuleAccess } from "../../../domain/entities/module-access.entity";
 import { useAuth } from "../../context/auth/useAuth";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
@@ -91,13 +90,12 @@ export function ParkingRatePage() {
 
   const save = async () => {
     if (!("rules" in draft)) { setError(draft.error); return; }
-    const confirmation = await Swal.fire({
+    const confirmed = await confirmViggo({
       title: "¿Guardar la nueva tarifa?",
       text: "Se aplica a los tickets que se coticen desde ahora. Un cobro que ya está en curso conserva su monto.",
-      icon: "question", showCancelButton: true, confirmButtonText: "Guardar", cancelButtonText: "Cancelar",
-      background: "transparent", customClass: { popup: "swal-custom-popup", title: "swal-custom-title", htmlContainer: "swal-custom-text" },
+      icon: "question", confirmText: "Guardar",
     });
-    if (!confirmation.isConfirmed) return;
+    if (!confirmed) return;
     setSaving(true); setError(null);
     try {
       const state = await saveParkingRate(draft.rules);

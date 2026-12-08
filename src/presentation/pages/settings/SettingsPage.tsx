@@ -1,4 +1,4 @@
-import { Button } from "@alunzadev/viggo-ui";
+import { alertViggo, Button, confirmViggo, promptViggo } from "@alunzadev/viggo-ui";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -14,7 +14,6 @@ import {
   FaUnlink,
   FaUsers,
 } from "react-icons/fa";
-import Swal from "sweetalert2";
 import {
   applyTheme,
   isThemeLockedByEnv,
@@ -140,22 +139,14 @@ export function SettingsPage() {
   };
 
   const handleLogout = async () => {
-    const result = await Swal.fire({
-      icon: "warning",
+    const confirmed = await confirmViggo({
       title: "Cerrar sesion",
       text: "Quieres salir de tu cuenta?",
-      showCancelButton: true,
-      confirmButtonText: "Si, salir",
-      cancelButtonText: "Cancelar",
-      background: "transparent",
-      customClass: {
-        popup: "swal-custom-popup",
-        title: "swal-custom-title",
-        htmlContainer: "swal-custom-text",
-      },
+      tone: "danger",
+      confirmText: "Si, salir",
     });
 
-    if (!result.isConfirmed) return;
+    if (!confirmed) return;
 
     await logout();
     navigate("/login", { replace: true });
@@ -183,25 +174,23 @@ export function SettingsPage() {
   const handleResetInstallation = async () => {
     try {
       const { installationId } = await getLocalInstallation();
-      const result = await Swal.fire({
-        icon: "warning",
+      const confirmedId = await promptViggo({
         title: "Reiniciar instalacion",
-        html:
-          "Este punto local se desvinculara de su proyecto y dejara de comunicarse con la nube hasta que se apruebe una nueva vinculacion. Los datos locales se conservan.<br/><br/>" +
-          `Escribe el ID de la instalacion para confirmar: <strong>${installationId}</strong>`,
+        tone: "danger",
+        text:
+          "Este punto local se desvinculara de su proyecto y dejara de comunicarse con la nube hasta que se apruebe una nueva vinculacion. Los datos locales se conservan. " +
+          `Escribe el ID de la instalacion para confirmar: ${installationId}`,
         input: "text",
-        inputPlaceholder: installationId,
-        showCancelButton: true,
-        confirmButtonText: "Reiniciar",
-        cancelButtonText: "Cancelar",
-        inputValidator: (value) => (value.trim() === installationId ? undefined : "El ID no coincide"),
+        placeholder: installationId,
+        confirmText: "Reiniciar",
+        validate: (value) => (value === installationId ? null : "El ID no coincide"),
       });
-      if (!result.isConfirmed) return;
+      if (confirmedId === null) return;
       await resetLocalInstallation(installationId);
       // The installation gate takes over and shows the linking screen.
       window.location.assign("/");
     } catch (error) {
-      await Swal.fire({
+      await alertViggo({
         icon: "error",
         title: "No se pudo reiniciar la instalacion",
         text: error instanceof Error ? error.message : "Intenta de nuevo en un momento.",

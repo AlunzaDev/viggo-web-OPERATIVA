@@ -1,14 +1,13 @@
+import { promptViggo, showViggoToast } from "@alunzadev/viggo-ui";
 import { useCallback, useEffect, useState } from "react";
 import { FaEnvelope, FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import Swal from "sweetalert2";
 import { NETWORK_ERROR_MESSAGE } from "../../../domain/entities/api-error.entity";
 import { useAuth } from "../../context/auth/useAuth";
 import { getDefaultAuthorizedPath } from "../../router/moduleRouting";
 import { applyTheme, resolveInitialTheme, type ThemeMode } from "../../../config/theme-mode";
 import { requestPasswordReset, resendValidationEmail } from "../../di/auth-actions";
-import { showAppToast } from "../../utils/feedback/swalToast";
 import "../../styles/auth/LoginPage.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -135,17 +134,17 @@ export function LoginPage() {
       const normalizedEmail = email.trim().toLowerCase();
 
       if (!normalizedEmail || !password) {
-        void showAppToast("warning", "Campos incompletos", "Ingresa tu correo y contraseña.");
+        void showViggoToast("warning", "Campos incompletos", "Ingresa tu correo y contraseña.");
         return;
       }
 
       if (!EMAIL_PATTERN.test(normalizedEmail)) {
-        void showAppToast("warning", "Correo no válido", "Escribe un correo electrónico con un formato válido.");
+        void showViggoToast("warning", "Correo no válido", "Escribe un correo electrónico con un formato válido.");
         return;
       }
 
       if (password.length < 6) {
-        void showAppToast("warning", "Contraseña no válida", "La contraseña debe tener al menos 6 caracteres.");
+        void showViggoToast("warning", "Contraseña no válida", "La contraseña debe tener al menos 6 caracteres.");
         return;
       }
 
@@ -158,7 +157,7 @@ export function LoginPage() {
           password,
         });
 
-        void showAppToast("success", "Bienvenido a Viggo");
+        void showViggoToast("success", "Bienvenido a Viggo");
 
         const nextPath = getDefaultAuthorizedPath(authenticatedUser);
         navigate(nextPath === "/login" ? "/projects" : nextPath, { replace: true });
@@ -168,7 +167,7 @@ export function LoginPage() {
             ? error.message
             : "Credenciales incorrectas o servidor no disponible.";
         const normalizedError = normalizeLoginError(errorMessage);
-        void showAppToast("error", normalizedError.title, normalizedError.message);
+        void showViggoToast("error", normalizedError.title, normalizedError.message);
       } finally {
         isSubmittingRef.current = false;
         setLoading(false);
@@ -178,92 +177,56 @@ export function LoginPage() {
   );
 
   const handleForgotPassword = useCallback(() => {
-    void Swal.fire({
+    void promptViggo({
       icon: "info",
       title: "Recuperar Contraseña",
       text: "Ingresa tu correo electrónico para enviarte un enlace de recuperación.",
       input: "email",
-      inputPlaceholder: "tu@correo.com",
-      showCancelButton: true,
-      confirmButtonText: "Enviar Enlace",
-      cancelButtonText: "Cancelar",
-      background: "var(--surface)",
-      customClass: {
-        popup: "swal-custom-popup",
-        title: "swal-custom-title",
-        htmlContainer: "swal-custom-text",
-      },
-      showLoaderOnConfirm: true,
-      preConfirm: async (value) => {
-        const normalizedEmail = typeof value === "string" ? value.trim().toLowerCase() : "";
-        if (!normalizedEmail) {
-          Swal.showValidationMessage("Ingresa un correo electrónico");
-          return null;
-        }
-
+      placeholder: "tu@correo.com",
+      confirmText: "Enviar Enlace",
+      validate: (value) => (value ? null : "Ingresa un correo electrónico"),
+      onSubmit: async (value) => {
         try {
-          return await requestPasswordReset(normalizedEmail);
+          return await requestPasswordReset(value.toLowerCase());
         } catch (error) {
-          Swal.showValidationMessage(
-            error instanceof Error ? error.message : "No se pudo enviar el enlace",
-          );
-          return null;
+          throw error instanceof Error ? error : new Error("No se pudo enviar el enlace");
         }
       },
-    }).then((result) => {
-      if (result.isConfirmed) {
-        const backendMessage =
-          typeof result.value === "string" && result.value.trim().length > 0
-            ? result.value
-            : "Si el correo existe, revisa tu bandeja de entrada.";
+    }).then((message) => {
+      if (message === null) return;
+      const backendMessage =
+        typeof message === "string" && message.trim().length > 0
+          ? message
+          : "Si el correo existe, revisa tu bandeja de entrada.";
 
-        void showAppToast("success", "Enlace enviado", backendMessage);
-      }
+      void showViggoToast("success", "Enlace enviado", backendMessage);
     });
   }, []);
 
   const handleResendValidationEmail = useCallback(() => {
-    void Swal.fire({
+    void promptViggo({
       icon: "info",
       title: "Reenviar validación",
       text: "Ingresa tu correo electrónico para reenviar el enlace de validación.",
       input: "email",
-      inputPlaceholder: "tu@correo.com",
-      showCancelButton: true,
-      confirmButtonText: "Reenviar enlace",
-      cancelButtonText: "Cancelar",
-      background: "var(--surface)",
-      customClass: {
-        popup: "swal-custom-popup",
-        title: "swal-custom-title",
-        htmlContainer: "swal-custom-text",
-      },
-      showLoaderOnConfirm: true,
-      preConfirm: async (value) => {
-        const normalizedEmail = typeof value === "string" ? value.trim().toLowerCase() : "";
-        if (!normalizedEmail) {
-          Swal.showValidationMessage("Ingresa un correo electrónico");
-          return null;
-        }
-
+      placeholder: "tu@correo.com",
+      confirmText: "Reenviar enlace",
+      validate: (value) => (value ? null : "Ingresa un correo electrónico"),
+      onSubmit: async (value) => {
         try {
-          return await resendValidationEmail(normalizedEmail);
+          return await resendValidationEmail(value.toLowerCase());
         } catch (error) {
-          Swal.showValidationMessage(
-            error instanceof Error ? error.message : "No se pudo reenviar el enlace",
-          );
-          return null;
+          throw error instanceof Error ? error : new Error("No se pudo reenviar el enlace");
         }
       },
-    }).then((result) => {
-      if (result.isConfirmed) {
-        const backendMessage =
-          typeof result.value === "string" && result.value.trim().length > 0
-            ? result.value
-            : "Si el correo existe y sigue pendiente, revisa tu bandeja de entrada.";
+    }).then((message) => {
+      if (message === null) return;
+      const backendMessage =
+        typeof message === "string" && message.trim().length > 0
+          ? message
+          : "Si el correo existe y sigue pendiente, revisa tu bandeja de entrada.";
 
-        void showAppToast("success", "Validacion reenviada", backendMessage);
-      }
+      void showViggoToast("success", "Validacion reenviada", backendMessage);
     });
   }, []);
 

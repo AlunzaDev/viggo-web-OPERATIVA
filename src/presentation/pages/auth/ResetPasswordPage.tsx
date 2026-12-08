@@ -1,7 +1,7 @@
+import { alertViggo } from "@alunzadev/viggo-ui";
 import { useMemo, useState } from "react";
 import { FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import Swal from "sweetalert2";
 import { PASSWORD_POLICY_MESSAGE, PASSWORD_POLICY_REGEX } from "@alunzadev/viggo-contracts";
 import { resetPassword } from "../../di/auth-actions";
 import "../../styles/auth/ResetPasswordPage.css";
@@ -25,7 +25,7 @@ export function ResetPasswordPage() {
     event.preventDefault();
 
     if (!isTokenValid) {
-      Swal.fire({
+      void alertViggo({
         icon: "error",
         title: "Enlace invalido",
         text: "El enlace de recuperación no es válido o ya venció.",
@@ -34,7 +34,7 @@ export function ResetPasswordPage() {
     }
 
     if (!PASSWORD_POLICY_REGEX.test(newPassword)) {
-      Swal.fire({
+      void alertViggo({
         icon: "warning",
         title: "Contraseña inválida",
         text: PASSWORD_POLICY_MESSAGE,
@@ -43,7 +43,7 @@ export function ResetPasswordPage() {
     }
 
     if (newPassword !== confirmPassword) {
-      Swal.fire({
+      void alertViggo({
         icon: "warning",
         title: "No coinciden",
         text: "La confirmación no coincide con la nueva contraseña.",
@@ -55,16 +55,16 @@ export function ResetPasswordPage() {
     try {
       const message = await resetPassword(sanitizedToken, newPassword);
 
-      await Swal.fire({
+      await alertViggo({
         icon: "success",
         title: "Contraseña actualizada",
         text: message,
-        confirmButtonText: "Ir al login",
+        confirmText: "Ir al login",
       });
 
       navigate("/login", { replace: true });
     } catch (error) {
-      Swal.fire({
+      void alertViggo({
         icon: "error",
         title: "No fue posible restablecer",
         text:
