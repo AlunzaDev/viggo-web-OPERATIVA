@@ -17,7 +17,7 @@
 }
 
 .cash-register-panel__title small {
-  color: #698072;
+  color: var(--viggo-text-muted);
   font-size: 0.82rem;
 }
 
@@ -28,13 +28,13 @@
   height: 42px;
   flex: 0 0 auto;
   border-radius: 14px;
-  color: #1d6a40;
+  color: var(--viggo-color-primary);
   background: linear-gradient(145deg, rgba(46, 106, 69, 0.14), rgba(46, 106, 69, 0.06));
   border: 1px solid rgba(46, 106, 69, 0.12);
 }
 
 .cash-register-panel__helper {
-  color: #698072;
+  color: var(--viggo-text-muted);
   font-size: 0.88rem;
   font-weight: 700;
 }
@@ -45,7 +45,7 @@
   border-radius: 999px;
   padding: 8px 12px;
   background: rgba(30, 104, 64, 0.12);
-  color: #1d6a40;
+  color: var(--viggo-status-success);
   font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -54,7 +54,7 @@
 
 .cash-register-panel__badge--muted {
   background: rgba(98, 112, 103, 0.12);
-  color: #5f7168;
+  color: var(--viggo-text-muted);
 }
 
 .cash-register-panel__summary {
@@ -68,7 +68,7 @@
   overflow: hidden;
   border-radius: 18px;
   padding: 12px;
-  background: #f4f7f4;
+  background: var(--viggo-surface);
   border: 1px solid rgba(29, 84, 54, 0.06);
 }
 
@@ -77,32 +77,32 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
-  background: #84958a;
+  background: var(--viggo-text-soft);
 }
 
 .cash-register-summary-card--income::before {
-  background: #2f9b59;
+  background: var(--viggo-status-success);
 }
 
 .cash-register-summary-card--expense::before {
-  background: #c06464;
+  background: var(--viggo-status-danger);
 }
 
 .cash-register-summary-card--expected::before {
-  background: #c8932d;
+  background: var(--viggo-status-warning);
 }
 
 .cash-register-panel__summary span {
   display: block;
   margin-bottom: 4px;
   font-size: 0.76rem;
-  color: #698072;
+  color: var(--viggo-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .cash-register-panel__summary strong {
-  color: #173624;
+  color: var(--viggo-title-text);
   font-size: 1rem;
 }
 
@@ -117,8 +117,8 @@
   gap: 12px;
   border-radius: 20px;
   padding: 14px;
-  border: 1px solid #e6ede7;
-  background: #fff;
+  border: 1px solid var(--viggo-border);
+  background: var(--viggo-surface);
 }
 
 .cash-register-card > .viggo-button {
@@ -128,7 +128,7 @@
 .cash-register-card--setup {
   background:
     linear-gradient(135deg, rgba(46, 106, 69, 0.055), transparent 55%),
-    #f8fbf8;
+    var(--viggo-surface);
   border-color: rgba(46, 106, 69, 0.13);
 }
 
@@ -146,7 +146,7 @@
 
 .cash-register-card__header h3 {
   margin: 0;
-  color: #173624;
+  color: var(--viggo-title-text);
   font-size: 1rem;
 }
 
@@ -170,13 +170,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #eef4ef;
-  color: #2c5b41;
+  background: var(--viggo-surface);
+  color: var(--viggo-color-primary);
 }
 
 .cash-register-card__type-toggle button.is-active {
-  background: linear-gradient(135deg, #1d5436 0%, #2e6a45 100%);
-  color: #f7f5ef;
+  background: linear-gradient(135deg, var(--viggo-status-success) 0%, var(--viggo-status-success) 100%);
+  color: var(--viggo-text-on-primary);
 }
 
 .cash-register-card__fields {
@@ -188,7 +188,7 @@
 .cash-register-card label {
   display: grid;
   gap: 8px;
-  color: #365240;
+  color: var(--viggo-text);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -196,17 +196,17 @@
 .cash-register-card input {
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid #d8dfd8;
+  border: 1px solid var(--viggo-input-border);
   border-radius: 14px;
   padding: 11px 14px;
-  background: #fff;
-  color: #173624;
+  background: var(--viggo-input-background);
+  color: var(--viggo-text);
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .cash-register-card input:focus {
-  border-color: #2e6a45;
+  border-color: color-mix(in srgb, var(--viggo-color-primary) 45%, transparent);
   box-shadow: 0 0 0 3px rgba(46, 106, 69, 0.12);
 }
 
@@ -224,7 +224,7 @@
   grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
   gap: 12px;
   padding: 14px;
-  border: 1px solid #e5ece5;
+  border: 1px solid var(--viggo-border);
   border-radius: 22px;
   background:
     linear-gradient(180deg, rgba(247, 250, 247, 0.96), rgba(255, 253, 248, 0.96));
@@ -235,10 +235,10 @@
   gap: 8px;
   min-width: 0;
   padding: 12px;
-  border: 1px solid #dde6de;
+  border: 1px solid var(--viggo-border);
   border-radius: 16px;
-  background: #ffffff;
-  color: #365240;
+  background: var(--viggo-surface);
+  color: var(--viggo-text);
   font-size: 0.82rem;
   font-weight: 800;
   box-shadow: 0 10px 24px rgba(23, 54, 36, 0.05);
@@ -251,8 +251,8 @@
   min-height: 26px;
   padding: 4px 9px;
   border-radius: 999px;
-  background: #eef6f1;
-  color: #1d5436;
+  background: var(--viggo-surface);
+  color: var(--viggo-color-primary);
   font-size: 0.78rem;
   letter-spacing: 0.02em;
 }
@@ -260,11 +260,11 @@
 .cash-register-card__denoms input {
   width: 100%;
   min-height: 46px;
-  border: 1px solid #d8dfd8;
+  border: 1px solid var(--viggo-input-border);
   border-radius: 12px;
   padding: 9px 11px;
-  background: #fff;
-  color: #173624;
+  background: var(--viggo-input-background);
+  color: var(--viggo-text);
   font-size: 1.05rem;
   font-weight: 800;
   outline: none;
@@ -274,7 +274,7 @@
 }
 
 .cash-register-card__denoms input:focus {
-  border-color: #1d6a40;
+  border-color: color-mix(in srgb, var(--viggo-color-primary) 45%, transparent);
   box-shadow: 0 0 0 3px rgba(29, 106, 64, 0.14);
 }
 
@@ -299,14 +299,14 @@
 
 .cash-register-cut-modal__header h3 {
   margin: 10px 0 6px;
-  color: #173624;
+  color: var(--viggo-title-text);
   font-size: clamp(1.55rem, 2.2vw, 2.05rem);
 }
 
 .cash-register-cut-modal__header p {
   margin: 0;
   max-width: 680px;
-  color: #66786c;
+  color: var(--viggo-text-muted);
   line-height: 1.5;
 }
 
@@ -314,18 +314,18 @@
   display: grid;
   gap: 8px;
   align-self: end;
-  color: #365240;
+  color: var(--viggo-text);
   font-size: 0.9rem;
   font-weight: 600;
 }
 
 .cash-register-cut-modal__note input {
   width: 100%;
-  border: 1px solid #d8dfd8;
+  border: 1px solid var(--viggo-input-border);
   border-radius: 14px;
   padding: 11px 14px;
-  background: #fff;
-  color: #173624;
+  background: var(--viggo-input-background);
+  color: var(--viggo-text);
 }
 
 .cash-register-cut-modal__actions {
@@ -353,7 +353,7 @@
 :root[data-theme="dark"] .cash-register-panel__badge,
 :root:not([data-theme="light"]) .cash-register-panel__badge {
   background: rgba(43, 164, 94, 0.18);
-  color: #7be0a1;
+  color: var(--viggo-status-success);
 }
 
 :root[data-theme="dark"] .cash-register-panel__badge--muted,
@@ -382,7 +382,7 @@
 
 :root[data-theme="dark"] .cash-register-panel__title-icon,
 :root:not([data-theme="light"]) .cash-register-panel__title-icon {
-  color: #91e9b1;
+  color: var(--viggo-color-primary);
   background: rgba(43, 164, 94, 0.12);
   border-color: rgba(123, 224, 161, 0.14);
 }
@@ -398,14 +398,14 @@
 :root:not([data-theme="light"]) .cash-register-panel__summary strong,
 :root[data-theme="dark"] .cash-register-card__header h3,
 :root:not([data-theme="light"]) .cash-register-card__header h3 {
-  color: #eef6ef;
+  color: var(--viggo-text);
 }
 
 :root[data-theme="dark"] .cash-register-card input,
 :root:not([data-theme="light"]) .cash-register-card input {
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.08);
-  color: #eef6ef;
+  color: var(--viggo-text);
   color-scheme: dark;
 }
 
@@ -440,14 +440,14 @@
 :root[data-theme="dark"] .cash-register-card__denoms label span,
 :root:not([data-theme="light"]) .cash-register-card__denoms label span {
   background: rgba(123, 224, 161, 0.12);
-  color: #7be0a1;
+  color: var(--viggo-color-primary);
 }
 
 :root[data-theme="dark"] .cash-register-card__denoms input,
 :root:not([data-theme="light"]) .cash-register-card__denoms input {
   background: rgba(255, 255, 255, 0.045);
   border-color: rgba(255, 255, 255, 0.1);
-  color: #eef6ef;
+  color: var(--viggo-text);
 }
 
 :root[data-theme="dark"] .cash-register-card__type-toggle button,
@@ -458,7 +458,7 @@
 
 :root[data-theme="dark"] .cash-register-cut-modal__header h3,
 :root:not([data-theme="light"]) .cash-register-cut-modal__header h3 {
-  color: #eef6ef;
+  color: var(--viggo-text);
 }
 
 :root[data-theme="dark"] .cash-register-cut-modal__header p,
@@ -472,5 +472,5 @@
 :root:not([data-theme="light"]) .cash-register-cut-modal__note input {
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.08);
-  color: #eef6ef;
+  color: var(--viggo-text);
 }

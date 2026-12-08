@@ -1,8 +1,8 @@
 {
   "clasesBtnPropias": 3,
   "swalFire": 0,
-  "hexEnCss": 357,
-  "hexEnCodigo": 73,
+  "hexEnCss": 14,
+  "hexEnCodigo": 60,
   "estilosEnLinea": 16,
   "portalesPropios": 2,
   "archivosGrandes": 6,
@@ -14,7 +14,7 @@
     },
     {
       "archivo": "src/presentation/pages/device-heartbeat/DeviceHeartbeatPage.tsx",
-      "lineas": 1044
+      "lineas": 1045
     },
     {
       "archivo": "src/presentation/hooks/cash-payments/useCashPaymentsFlow.ts",

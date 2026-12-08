@@ -287,7 +287,7 @@ export class AppErrorBoundary extends Component<
       const Icon = isBackendOutage ? ServerCrash : ShieldAlert;
       const backgroundImage = isBackendOutage
         ? `url(${backendDownBackground})`
-        : "radial-gradient(circle at 18% 18%, rgba(235, 87, 87, 0.16), transparent 28%), linear-gradient(135deg, #101114 0%, #1d2228 48%, #2f3438 100%)";
+        : "radial-gradient(circle at 18% 18%, rgba(235, 87, 87, 0.16), transparent 28%), linear-gradient(135deg, var(--viggo-background) 0%, var(--viggo-background-raised) 100%)";
 
       return (
         <div
@@ -299,7 +299,7 @@ export class AppErrorBoundary extends Component<
             padding: "24px",
             position: "relative",
             overflow: "hidden",
-            backgroundColor: "#101414",
+            backgroundColor: "var(--viggo-background)",
             color: "var(--text)",
           }}
         >
@@ -358,8 +358,8 @@ export class AppErrorBoundary extends Component<
                 placeItems: "center",
                 margin: "0 auto 20px",
                 borderRadius: "50%",
-                background: isBackendOutage ? "rgba(102, 212, 61, 0.16)" : "#eef2ff",
-                color: isBackendOutage ? "#66d43d" : "#4338ca",
+                background: isBackendOutage ? "rgba(102, 212, 61, 0.16)" : "var(--viggo-status-danger-soft)",
+                color: isBackendOutage ? "var(--viggo-color-primary)" : "var(--viggo-status-danger)",
                 border: isBackendOutage ? "1px solid rgba(102, 212, 61, 0.42)" : "none",
                 boxShadow: isBackendOutage ? "0 0 34px rgba(102, 212, 61, 0.24)" : "none",
               }}
@@ -373,7 +373,7 @@ export class AppErrorBoundary extends Component<
                 fontWeight: 800,
                 letterSpacing: "0",
                 textTransform: "uppercase",
-                color: isBackendOutage ? "#8bec6a" : "#4338ca",
+                color: isBackendOutage ? "var(--viggo-color-primary)" : "var(--viggo-status-danger)",
               }}
             >
               {isBackendOutage ? "Operacion detenida" : "Error de aplicacion"}
@@ -424,8 +424,8 @@ export class AppErrorBoundary extends Component<
                 justifyContent: "center",
                 gap: "8px",
                 border: "1px solid rgba(102, 212, 61, 0.74)",
-                background: "linear-gradient(135deg, #66d43d, #56b333)",
-                color: "#071008",
+                background: "linear-gradient(135deg, var(--viggo-color-primary), var(--viggo-color-primary-strong))",
+                color: "var(--viggo-text-on-primary)",
                 borderRadius: "8px",
                 padding: "11px 16px",
                 fontWeight: 800,

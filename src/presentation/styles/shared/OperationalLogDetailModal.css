@@ -12,7 +12,7 @@
   display: grid;
   place-items: center;
   background: linear-gradient(180deg, rgba(81, 105, 166, 0.16), rgba(81, 105, 166, 0.08));
-  color: #42599c;
+  color: var(--viggo-color-primary);
   font-size: 1.6rem;
 }
 
@@ -33,7 +33,7 @@
   padding: 14px 16px;
   border-radius: 16px;
   background: rgba(245, 247, 251, 0.92);
-  color: #243252;
+  color: var(--viggo-color-primary);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -52,13 +52,13 @@
 
 .operational-log-detail-modal__empty {
   margin: 0;
-  color: #72809c;
+  color: var(--viggo-text-muted);
 }
 
 :root[data-theme="dark"] .operational-log-detail-modal__hero-icon,
 :root:not([data-theme="light"]) .operational-log-detail-modal__hero-icon {
   background: rgba(143, 169, 242, 0.14);
-  color: #aebfff;
+  color: var(--viggo-text-muted);
 }
 
 :root[data-theme="dark"] :is(.operational-log-detail-modal__item p, .operational-log-detail-modal__json),

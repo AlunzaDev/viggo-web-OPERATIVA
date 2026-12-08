@@ -28,29 +28,29 @@
 
 .cash-payments-session__status--pending_cash,
 .cash-payments-session__status--created {
-  color: #755100;
-  background: #fff4d8;
+  color: var(--viggo-status-warning);
+  background: var(--viggo-surface);
 }
 
 .cash-payments-session__status--partially_paid {
-  color: #1f5a6a;
-  background: #e7f7fb;
+  color: var(--viggo-status-info);
+  background: var(--viggo-surface);
 }
 
 .cash-payments-session__status--paid {
-  color: #235934;
-  background: #e8f7ea;
+  color: var(--viggo-status-success);
+  background: var(--viggo-surface);
 }
 
 .cash-payments-session__status--cancelled,
 .cash-payments-session__status--expired,
 .cash-payments-session__status--failed {
-  color: #8f3434;
-  background: #fdeeee;
+  color: var(--viggo-status-danger);
+  background: var(--viggo-surface);
 }
 
 .cash-payments-session__status--open {
-  color: #1d6f44;
+  color: var(--viggo-status-success);
   background: rgba(44, 160, 95, 0.14);
 }
 
@@ -63,7 +63,7 @@
 .cash-payments-session__summary article {
   border-radius: 18px;
   padding: 12px;
-  background: #f4f7f4;
+  background: var(--viggo-surface);
 }
 
 .cash-payments-session__summary span {
@@ -72,12 +72,12 @@
   font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #698072;
+  color: var(--viggo-text-muted);
 }
 
 .cash-payments-session__summary strong {
   font-size: 1.02rem;
-  color: #173624;
+  color: var(--viggo-title-text);
 }
 
 .cash-payments-events {
@@ -92,8 +92,8 @@
 .cash-payments-events article {
   border-radius: 16px;
   padding: 10px 12px;
-  background: #f7f7f3;
-  border: 1px solid #ecefe7;
+  background: var(--viggo-surface);
+  border: 1px solid var(--viggo-border);
 }
 
 .cash-payments-events article header {
@@ -105,7 +105,7 @@
 }
 
 .cash-payments-events strong {
-  color: #173624;
+  color: var(--viggo-title-text);
   text-transform: uppercase;
   font-size: 0.83rem;
   letter-spacing: 0.06em;
@@ -113,7 +113,7 @@
 
 .cash-payments-events time,
 .cash-payments-events p {
-  color: #6a796f;
+  color: var(--viggo-text-muted);
   margin: 0;
 }
 
@@ -127,7 +127,7 @@
 .cash-payments-session__empty-copy h3 {
   margin: 0;
   font-size: 1rem;
-  color: #173624;
+  color: var(--viggo-title-text);
 }
 
 .cash-payments-panel__header--compact {
@@ -160,7 +160,7 @@
 
 :root[data-theme="dark"] .cash-payments-session__status--open,
 :root:not([data-theme="light"]) .cash-payments-session__status--open {
-  color: #7be0a1;
+  color: var(--viggo-status-success);
   background: rgba(43, 164, 94, 0.18);
 }
 
@@ -172,19 +172,19 @@
     .cash-payments-session__status--pending_cash,
     .cash-payments-session__status--created
   ) {
-  color: #f2cb82;
+  color: var(--viggo-status-warning);
   background: rgba(222, 161, 57, 0.16);
 }
 
 :root[data-theme="dark"] .cash-payments-session__status--partially_paid,
 :root:not([data-theme="light"]) .cash-payments-session__status--partially_paid {
-  color: #8ed8ec;
+  color: var(--viggo-status-info);
   background: rgba(65, 164, 190, 0.16);
 }
 
 :root[data-theme="dark"] .cash-payments-session__status--paid,
 :root:not([data-theme="light"]) .cash-payments-session__status--paid {
-  color: #91e9b1;
+  color: var(--viggo-status-success);
   background: rgba(43, 164, 94, 0.16);
 }
 
@@ -198,7 +198,7 @@
     .cash-payments-session__status--expired,
     .cash-payments-session__status--failed
   ) {
-  color: #ffb5b5;
+  color: var(--viggo-text-muted);
   background: rgba(212, 74, 74, 0.16);
 }
 
@@ -220,7 +220,7 @@
     .cash-payments-events strong,
     .cash-payments-session__empty-copy h3
   ) {
-  color: #eef6ef;
+  color: var(--viggo-text);
 }
 
 :root[data-theme="dark"] :is(

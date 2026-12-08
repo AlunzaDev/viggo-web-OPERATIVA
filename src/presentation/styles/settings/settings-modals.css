@@ -186,7 +186,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--viggo-surface);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   transition: transform 0.18s ease;
 }
@@ -553,21 +553,21 @@
 
 .settings-monthly-flush-modal__job-status--completed {
   background: rgba(47, 184, 163, 0.18);
-  color: #8ff0de;
+  color: var(--viggo-status-success);
 }
 
 .settings-monthly-flush-modal__job-status--failed {
   background: rgba(231, 76, 60, 0.18);
-  color: #ffb5ad;
+  color: var(--viggo-text-on-primary);
 }
 
 .settings-monthly-flush-modal__job-status--running {
   background: rgba(241, 196, 15, 0.18);
-  color: #ffe59a;
+  color: var(--viggo-status-warning);
 }
 
 .settings-monthly-flush-modal__job-error {
-  color: #ffb5ad !important;
+  color: var(--viggo-text-on-primary) !important;
 }
 
 .settings-monthly-flush-modal__empty {

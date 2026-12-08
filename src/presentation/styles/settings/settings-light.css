@@ -67,6 +67,6 @@
 :root[data-theme="light"] .btn-setting-action.danger:hover {
   background: linear-gradient(180deg, rgba(244, 67, 54, 0.88) 0%, rgba(244, 67, 54, 0.68) 100%);
   border-color: rgba(244, 67, 54, 0.68);
-  color: #fff;
+  color: var(--viggo-text-on-primary);
   box-shadow: 0 12px 32px rgba(244, 67, 54, 0.18);
 }

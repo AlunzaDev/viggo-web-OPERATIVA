@@ -55,6 +55,7 @@ import {
   HEARTBEAT_MAP_CENTER,
   HEARTBEAT_MAP_DEFAULT_ZOOM,
   HEARTBEAT_MAP_PROJECT_MAX_ZOOM,
+  readThemeColor,
   recenterHeartbeatMap,
   safelyRefreshHeartbeatMap,
   toHeartbeatMapLatLng,
@@ -367,9 +368,9 @@ export function DeviceHeartbeatPage() {
 
       if (latLngs.length >= 3) {
         polygonRef.current = L.polygon(latLngs, {
-          color: "#1f355f",
+          color: readThemeColor("--viggo-color-primary"),
           weight: 2,
-          fillColor: "#8fb2ff",
+          fillColor: readThemeColor("--viggo-color-primary"),
           fillOpacity: 0.16,
         }).addTo(map);
       }

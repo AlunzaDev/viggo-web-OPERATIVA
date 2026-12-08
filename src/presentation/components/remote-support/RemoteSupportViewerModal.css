@@ -46,7 +46,7 @@
   overflow: hidden;
   border: 1px solid rgba(226, 232, 240, 0.65);
   border-radius: 24px;
-  background: #0f172a;
+  background: var(--viggo-text);
   box-shadow: 0 32px 90px rgba(15, 23, 42, 0.42);
 }
 
@@ -55,7 +55,7 @@
   width: 100%;
   height: 100%;
   border: 0;
-  background: #020617;
+  background: var(--viggo-text);
 }
 
 .remote-support-viewer__toolbar {
@@ -72,7 +72,7 @@
 
 .remote-support-viewer__toolbar span {
   display: block;
-  color: #16a34a;
+  color: var(--viggo-color-primary);
   font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: 0.12em;
@@ -116,8 +116,8 @@
   background:
     radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.18), transparent 30%),
     radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.18), transparent 28%),
-    #020617;
-  color: #e2e8f0;
+    var(--viggo-text);
+  color: var(--viggo-text-on-primary);
 }
 
 .remote-support-viewer__loading-card {
@@ -140,15 +140,15 @@
   display: grid;
   place-items: center;
   border-radius: 18px;
-  background: #16a34a;
-  color: #ffffff;
+  background: var(--viggo-color-primary);
+  color: var(--viggo-text-on-primary);
   font-weight: 900;
   font-size: 1.35rem;
 }
 
 .remote-support-viewer__loading-eyebrow {
   margin: 0;
-  color: #16a34a !important;
+  color: var(--viggo-color-primary) !important;
   font-size: 0.78rem;
   font-weight: 900;
   letter-spacing: 0.14em;
@@ -174,7 +174,7 @@
   border: 1px solid rgba(34, 197, 94, 0.28);
   border-radius: 999px;
   background: rgba(22, 163, 74, 0.12);
-  color: #047857;
+  color: var(--viggo-status-success);
   font-weight: 800;
 }
 

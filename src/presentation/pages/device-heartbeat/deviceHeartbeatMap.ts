@@ -26,6 +26,12 @@ const getPopupTone = (tone: DeviceHeartbeatStatus) => {
   return "syncing";
 };
 
+export const readThemeColor = (name: string): string | undefined => {
+  if (typeof document === "undefined") return undefined;
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return value || undefined;
+};
+
 export const createHeartbeatMapMarkerIcon = (
   tone: DeviceHeartbeatStatus,
   compact = false,

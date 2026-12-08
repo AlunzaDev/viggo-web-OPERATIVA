@@ -34,7 +34,7 @@
   background: color-mix(in srgb, var(--surface) 95%, transparent);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-left: 1.5px solid color-mix(in srgb, var(--border) 60%, #ffffff 40%);
+  border-left: 1.5px solid color-mix(in srgb, var(--border) 60%, var(--viggo-border) 40%);
   box-shadow: -24px 8px 48px rgba(0, 0, 0, 0.18);
   transform: translateX(calc(100% + 70px));
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -456,7 +456,7 @@
   border-color: color-mix(in srgb, var(--error-color) 64%, var(--border));
   transform: translateY(-2px);
   box-shadow: 0 6px 18px color-mix(in srgb, var(--error-color) 36%, transparent);
-  color: #fff;
+  color: var(--viggo-text-on-primary);
 }
 
 .user-logout-btn:hover svg {
@@ -464,7 +464,7 @@
 }
 
 :root[data-theme="light"] .user-logout-btn:hover {
-  color: color-mix(in srgb, var(--error-color) 86%, #111827 14%);
+  color: color-mix(in srgb, var(--error-color) 86%, var(--viggo-text) 14%);
 }
 
 .user-logout-btn:active {

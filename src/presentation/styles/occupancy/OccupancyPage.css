@@ -38,7 +38,7 @@
 }
 
 .occupancy-card--success { border-top-color: var(--success-color); }
-.occupancy-card--warning { border-top-color: var(--edit-color, #f59e0b); }
+.occupancy-card--warning { border-top-color: var(--edit-color, color-mix(in srgb, var(--viggo-status-warning) 45%, transparent)); }
 .occupancy-card--danger { border-top-color: var(--error-color); }
 
 .occupancy-card__label {
@@ -73,7 +73,7 @@
 }
 
 .occupancy-card--success .occupancy-meter span { color: var(--success-color); }
-.occupancy-card--warning .occupancy-meter span { color: var(--edit-color, #f59e0b); }
+.occupancy-card--warning .occupancy-meter span { color: var(--edit-color, var(--viggo-status-warning)); }
 .occupancy-card--danger .occupancy-meter span { color: var(--error-color); }
 
 .occupancy-section {

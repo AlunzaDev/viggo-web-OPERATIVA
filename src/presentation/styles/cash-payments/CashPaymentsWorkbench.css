@@ -15,9 +15,9 @@
   gap: 10px;
   min-width: 0;
   padding: 14px;
-  border: 1px solid #e5ebe4;
+  border: 1px solid var(--viggo-border);
   border-radius: 18px;
-  background: #f8faf7;
+  background: var(--viggo-surface);
 }
 
 .cash-payments-quickbar {
@@ -27,8 +27,8 @@
   gap: 10px;
   padding: 12px;
   border-radius: 18px;
-  background: #f4f7f4;
-  border: 1px solid #e5ebe4;
+  background: var(--viggo-surface);
+  border: 1px solid var(--viggo-border);
   min-width: 0;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .cash-payments-shift-banner small {
-  color: #5d7263;
+  color: var(--viggo-text-muted);
 }
 
 .cash-payments-shift-banner--warning {
@@ -64,7 +64,7 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  color: #95600e;
+  color: var(--viggo-status-warning);
   background: rgba(214, 160, 24, 0.16);
   box-shadow: inset 0 0 0 1px rgba(188, 128, 22, 0.1);
 }
@@ -76,7 +76,7 @@
 }
 
 .cash-payments-shift-banner__copy strong {
-  color: #67450d;
+  color: var(--viggo-status-warning);
   font-size: 0.9rem;
   line-height: 1.2;
 }
@@ -96,7 +96,7 @@
   padding: 0 12px;
   border: 1px solid rgba(149, 96, 14, 0.18);
   border-radius: 12px;
-  color: #76500f;
+  color: var(--viggo-status-warning);
   background: rgba(255, 255, 255, 0.48);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
   font-size: 0.82rem;
@@ -122,12 +122,12 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #155f39;
+  color: var(--viggo-color-primary);
   background: rgba(25, 130, 69, 0.12);
 }
 
 .cash-payments-shift-chip--muted {
-  color: #60726b;
+  color: var(--viggo-text-muted);
   background: rgba(96, 114, 107, 0.14);
 }
 
@@ -141,7 +141,7 @@
   display: grid;
   gap: 8px;
   font-size: 0.9rem;
-  color: #365240;
+  color: var(--viggo-text);
   font-weight: 600;
   min-width: 0;
 }
@@ -149,18 +149,18 @@
 .cash-payments-form input {
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid #d8dfd8;
+  border: 1px solid var(--viggo-input-border);
   border-radius: 16px;
   padding: 12px 16px;
   font-size: 0.95rem;
-  color: #163322;
-  background: #ffffff;
+  color: var(--viggo-text);
+  background: var(--viggo-input-background);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cash-payments-form input:focus {
   outline: none;
-  border-color: #2e6a45;
+  border-color: color-mix(in srgb, var(--viggo-color-primary) 45%, transparent);
   box-shadow: 0 0 0 4px rgba(46, 106, 69, 0.12);
 }
 
@@ -195,15 +195,15 @@
 }
 
 .cash-payments-alert--error {
-  background: #fdeeee;
-  color: #8f3434;
-  border: 1px solid #f4caca;
+  background: var(--viggo-surface);
+  color: var(--viggo-status-danger);
+  border: 1px solid var(--viggo-border);
 }
 
 .cash-payments-alert--success {
-  background: #edf8ef;
-  color: #235934;
-  border: 1px solid #cce6d0;
+  background: var(--viggo-surface);
+  color: var(--viggo-status-success);
+  border: 1px solid var(--viggo-border);
 }
 
 .cash-payments-done {
@@ -212,19 +212,19 @@
   gap: 14px;
   border-radius: 18px;
   padding: 12px 14px;
-  background: #edf8ef;
-  border: 1px solid #cce6d0;
+  background: var(--viggo-surface);
+  border: 1px solid var(--viggo-border);
 }
 
 .cash-payments-done__icon {
   flex-shrink: 0;
   font-size: 1.8rem;
-  color: #2e6a45;
+  color: var(--viggo-color-primary);
 }
 
 .cash-payments-done p {
   margin: 0;
-  color: #235934;
+  color: var(--viggo-color-primary);
 }
 
 @media (max-width: 760px) {
@@ -258,19 +258,19 @@
 
 :root[data-theme="dark"] .cash-payments-shift-banner__icon,
 :root:not([data-theme="light"]) .cash-payments-shift-banner__icon {
-  color: #f2cb82;
+  color: var(--viggo-status-warning);
   background: rgba(222, 161, 57, 0.14);
   box-shadow: inset 0 0 0 1px rgba(242, 203, 130, 0.08);
 }
 
 :root[data-theme="dark"] .cash-payments-shift-banner__copy strong,
 :root:not([data-theme="light"]) .cash-payments-shift-banner__copy strong {
-  color: #f5d797;
+  color: var(--viggo-status-warning);
 }
 
 :root[data-theme="dark"] .cash-payments-shift-banner__action,
 :root:not([data-theme="light"]) .cash-payments-shift-banner__action {
-  color: #f5d797;
+  color: var(--viggo-status-warning);
   border-color: rgba(242, 203, 130, 0.16);
   background: rgba(255, 255, 255, 0.055);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -283,7 +283,7 @@
 
 :root[data-theme="dark"] .cash-payments-shift-chip,
 :root:not([data-theme="light"]) .cash-payments-shift-chip {
-  color: #7be0a1;
+  color: var(--viggo-color-primary);
   background: rgba(43, 164, 94, 0.18);
 }
 
@@ -307,7 +307,7 @@
 
 :root[data-theme="dark"] .cash-payments-quickbar .vcombo-btn,
 :root:not([data-theme="light"]) .cash-payments-quickbar .vcombo-btn {
-  color: #eef6ef;
+  color: var(--viggo-text);
   background: rgba(255, 255, 255, 0.045);
   border-color: rgba(255, 255, 255, 0.11);
 }
@@ -319,7 +319,7 @@
 
 :root[data-theme="dark"] .cash-payments-form input,
 :root:not([data-theme="light"]) .cash-payments-form input {
-  color: #eef6ef;
+  color: var(--viggo-text);
   background: rgba(255, 255, 255, 0.045);
   border-color: rgba(255, 255, 255, 0.11);
   color-scheme: dark;
@@ -338,7 +338,7 @@
 
 :root[data-theme="dark"] .cash-payments-alert--error,
 :root:not([data-theme="light"]) .cash-payments-alert--error {
-  color: #ffc0c0;
+  color: var(--viggo-text-muted);
   background: rgba(212, 74, 74, 0.13);
   border-color: rgba(255, 135, 135, 0.2);
 }
@@ -357,5 +357,5 @@
 :root:not([data-theme="light"]) .cash-payments-alert--success,
 :root[data-theme="dark"] .cash-payments-done p,
 :root:not([data-theme="light"]) .cash-payments-done p {
-  color: #91e9b1;
+  color: var(--viggo-status-success);
 }

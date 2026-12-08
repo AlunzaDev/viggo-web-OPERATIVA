@@ -39,7 +39,7 @@
   place-items: center;
   background:
     radial-gradient(circle at top, color-mix(in srgb, var(--primary-color) 14%, transparent), transparent 36%),
-    linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, #000 18%) 100%);
+    linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, var(--viggo-text) 18%) 100%);
 }
 
 .main-layout-route-loader .screen-loader {

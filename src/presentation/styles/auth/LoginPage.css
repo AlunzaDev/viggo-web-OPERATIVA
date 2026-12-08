@@ -289,7 +289,7 @@
 
 .login-button {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-dark) 100%);
-    color: #fff;
+    color: var(--viggo-text-on-primary);
     font-family: var(--font-heading);
     font-weight: 800;
     font-size: 1.1rem;

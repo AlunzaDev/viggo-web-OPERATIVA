@@ -1,7 +1,7 @@
 .cash-history-page {
   display: grid;
   gap: 16px;
-  color: #15213a;
+  color: var(--viggo-text);
 }
 
 .cash-history-hero,
@@ -9,7 +9,7 @@
 .cash-history-list,
 .cash-history-detail {
   border: 1px solid rgba(20, 42, 68, 0.08);
-  background: #fffdf8;
+  background: var(--viggo-surface);
   box-shadow: 0 20px 55px rgba(16, 41, 29, 0.08);
 }
 
@@ -29,7 +29,7 @@
 .cash-history-eyebrow {
   display: inline-flex;
   margin-bottom: 8px;
-  color: #63766b;
+  color: var(--viggo-text-muted);
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -38,13 +38,13 @@
 
 .cash-history-hero h1 {
   margin: 0;
-  color: #132044;
+  color: var(--viggo-color-primary);
   font-size: clamp(1.7rem, 3vw, 2.35rem);
 }
 
 .cash-history-hero p {
   margin: 6px 0 0;
-  color: #627369;
+  color: var(--viggo-text-muted);
 }
 
 .cash-history-row,
@@ -80,7 +80,7 @@
 
 .cash-history-kpis span,
 .cash-history-detail__numbers span {
-  color: #708074;
+  color: var(--viggo-text-muted);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -89,19 +89,19 @@
 
 .cash-history-kpis strong,
 .cash-history-detail__numbers strong {
-  color: #173624;
+  color: var(--viggo-title-text);
   font-size: 1.25rem;
 }
 
 .cash-history-kpis small {
-  color: #6c7c72;
+  color: var(--viggo-text-muted);
 }
 
 .cash-history-alert {
   padding: 12px 14px;
   border-radius: 16px;
-  color: #7b1f1f;
-  background: #fff1f1;
+  color: var(--viggo-status-danger);
+  background: var(--viggo-surface);
   border: 1px solid rgba(181, 66, 66, 0.16);
   font-weight: 700;
 }
@@ -132,13 +132,13 @@
 .cash-history-detail__header h2,
 .cash-history-movements h3 {
   margin: 0;
-  color: #132044;
+  color: var(--viggo-color-primary);
 }
 
 .cash-history-list__header span,
 .cash-history-detail__header span,
 .cash-history-detail__header small {
-  color: #8a5510;
+  color: var(--viggo-status-warning);
   background: rgba(214, 160, 24, 0.14);
   border-radius: 999px;
   padding: 6px 10px;
@@ -163,14 +163,14 @@
   border: 1px solid rgba(20, 68, 42, 0.08);
   border-radius: 16px;
   padding: 12px;
-  color: #263b2d;
-  background: #fffefa;
+  color: var(--viggo-text);
+  background: var(--viggo-surface);
   text-align: left;
   cursor: pointer;
 }
 
 .cash-history-row--head {
-  color: #728075;
+  color: var(--viggo-text-muted);
   background: transparent;
   border-color: transparent;
   font-size: 0.74rem;
@@ -193,7 +193,7 @@
   gap: 6px;
   border-radius: 999px;
   padding: 8px 10px;
-  color: #1d5c39;
+  color: var(--viggo-color-primary);
   background: rgba(35, 91, 57, 0.1);
   font-weight: 800;
 }
@@ -205,7 +205,7 @@
 
 .cash-history-detail__header p {
   margin: 6px 0 0;
-  color: #66766d;
+  color: var(--viggo-text-muted);
 }
 
 .cash-history-detail__numbers {
@@ -218,7 +218,7 @@
   display: grid;
   gap: 8px;
   margin: 12px 0;
-  color: #66766d;
+  color: var(--viggo-text-muted);
   font-weight: 700;
 }
 
@@ -246,11 +246,11 @@
 .cash-history-movements article span,
 .cash-history-movements p {
   margin: 0;
-  color: #6c7b72;
+  color: var(--viggo-text-muted);
 }
 
 .cash-history-movements b {
-  color: #173624;
+  color: var(--viggo-text);
 }
 
 .cash-history-empty {
@@ -258,18 +258,18 @@
   place-items: center;
   gap: 8px;
   min-height: 220px;
-  color: #6a7a70;
+  color: var(--viggo-text-muted);
   text-align: center;
 }
 
 .cash-history-empty svg {
   width: 32px;
   height: 32px;
-  color: #1d5c39;
+  color: var(--viggo-color-primary);
 }
 
 .cash-history-empty strong {
-  color: #173624;
+  color: var(--viggo-title-text);
 }
 
 @media (max-width: 1180px) {
@@ -306,7 +306,7 @@
 
 :root[data-theme="dark"] .cash-history-page,
 :root:not([data-theme="light"]) .cash-history-page {
-  color: #eef6ef;
+  color: var(--viggo-text);
 }
 
 :root[data-theme="dark"] .cash-history-hero,
@@ -338,7 +338,7 @@
 :root:not([data-theme="light"]) .cash-history-detail__numbers strong,
 :root:not([data-theme="light"]) .cash-history-movements b,
 :root:not([data-theme="light"]) .cash-history-empty strong {
-  color: #eef6ef;
+  color: var(--viggo-text);
 }
 
 :root[data-theme="dark"] .cash-history-hero p,

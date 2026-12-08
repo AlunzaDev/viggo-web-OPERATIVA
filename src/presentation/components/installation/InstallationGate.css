@@ -41,7 +41,7 @@
   border-radius: 999px;
   border: 1px solid rgba(190, 127, 19, 0.24);
   background: rgba(245, 180, 74, 0.14);
-  color: #81550d;
+  color: var(--viggo-status-warning);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -50,7 +50,7 @@
 
 .installation-gate h1 {
   margin: 0;
-  color: #142142;
+  color: var(--viggo-color-primary);
   font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 1;
 }
@@ -58,7 +58,7 @@
 .installation-gate p {
   margin: 16px 0 0;
   max-width: 620px;
-  color: #526455;
+  color: var(--viggo-text);
   font-size: 1rem;
   line-height: 1.65;
 }
@@ -70,7 +70,7 @@
 .installation-gate__selector label {
   display: block;
   margin-bottom: 10px;
-  color: #1f3d2d;
+  color: var(--viggo-text);
   font-weight: 800;
 }
 
@@ -81,8 +81,8 @@
   padding: 0 18px;
   border: 1px solid rgba(31, 61, 45, 0.18);
   border-radius: 18px;
-  background: #fff;
-  color: #1b3024;
+  background: var(--viggo-input-background);
+  color: var(--viggo-text);
   font: inherit;
   font-weight: 700;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
@@ -104,7 +104,7 @@
   border: 1px solid rgba(31, 107, 66, 0.12);
   background:
     linear-gradient(135deg, rgba(31, 97, 66, 0.12), rgba(31, 97, 66, 0.04));
-  color: #173824;
+  color: var(--viggo-text);
   box-shadow: 0 18px 34px rgba(25, 72, 47, 0.08);
 }
 
@@ -127,7 +127,7 @@
 }
 
 .installation-gate__waiting-banner strong {
-  color: #173824;
+  color: var(--viggo-title-text);
   font-size: 1.14rem;
   font-weight: 900;
 }
@@ -135,7 +135,7 @@
 .installation-gate__waiting-banner p {
   margin: 0;
   max-width: none;
-  color: #577060;
+  color: var(--viggo-text-muted);
   font-size: 0.96rem;
   line-height: 1.6;
 }
@@ -148,7 +148,7 @@
   padding: 7px 11px;
   border-radius: 999px;
   background: rgba(31, 107, 66, 0.12);
-  color: #1f6b42;
+  color: var(--viggo-status-success);
   font-size: 0.74rem;
   font-weight: 900;
   letter-spacing: 0.12em;
@@ -166,7 +166,7 @@
   padding: 10px;
   border-radius: 14px;
   background: rgba(31, 107, 66, 0.12);
-  color: #267347;
+  color: var(--viggo-color-primary);
 }
 
 .installation-gate__preview div {
@@ -180,7 +180,7 @@
 }
 
 .installation-gate__preview span {
-  color: #637366;
+  color: var(--viggo-text-muted);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -189,7 +189,7 @@
   padding: 12px 14px;
   border-radius: 14px;
   background: rgba(185, 63, 63, 0.1);
-  color: #9e2f2f !important;
+  color: var(--viggo-status-danger) !important;
   font-weight: 700;
 }
 
@@ -242,8 +242,8 @@
 }
 
 .installation-gate__primary {
-  background: #1f6b42 !important;
-  color: #fff !important;
+  background: var(--viggo-color-primary) !important;
+  color: var(--viggo-text-on-primary) !important;
   box-shadow: 0 18px 36px rgba(31, 107, 66, 0.24);
 }
 
@@ -269,7 +269,7 @@
 :root:not([data-theme="light"]) .installation-gate__eyebrow {
   border-color: rgba(245, 180, 74, 0.3);
   background: rgba(245, 180, 74, 0.12);
-  color: #f2c46f;
+  color: var(--viggo-status-warning);
 }
 
 :root[data-theme="dark"] .installation-gate__selector select,
@@ -305,12 +305,12 @@
 :root[data-theme="dark"] .installation-gate__preview svg,
 :root:not([data-theme="light"]) .installation-gate__preview svg {
   background: rgba(102, 212, 61, 0.12);
-  color: #8ae868;
+  color: var(--viggo-color-primary);
 }
 
 :root[data-theme="dark"] .installation-gate__preview span,
 :root:not([data-theme="light"]) .installation-gate__preview span {
-  color: #aebcaf;
+  color: var(--viggo-text-muted);
 }
 
 :root[data-theme="dark"] .installation-gate__waiting-banner,
@@ -323,13 +323,13 @@
 
 :root[data-theme="dark"] .installation-gate__waiting-banner strong,
 :root:not([data-theme="light"]) .installation-gate__waiting-banner strong {
-  color: #eef6ee;
+  color: var(--viggo-text);
 }
 
 :root[data-theme="dark"] .installation-gate__waiting-badge,
 :root:not([data-theme="light"]) .installation-gate__waiting-badge {
   background: rgba(96, 176, 126, 0.18);
-  color: #b8efc8;
+  color: var(--viggo-text-muted);
 }
 
 :root[data-theme="dark"] .installation-gate h1,

@@ -122,13 +122,13 @@
 }
 
 .settings-sync__error {
-  background: color-mix(in srgb, var(--danger-color, #b42318) 12%, transparent);
-  color: var(--danger-color, #b42318);
+  background: color-mix(in srgb, var(--danger-color, var(--viggo-status-danger)) 12%, transparent);
+  color: var(--danger-color, var(--viggo-status-danger));
 }
 
 .settings-sync__success {
-  background: color-mix(in srgb, var(--success-color, #1f7a4d) 12%, transparent);
-  color: var(--success-color, #1f7a4d);
+  background: color-mix(in srgb, var(--success-color, var(--viggo-status-success)) 12%, transparent);
+  color: var(--success-color, var(--viggo-status-success));
 }
 
 /* Card header */
@@ -308,8 +308,8 @@
   color: var(--text-on-primary);
   background: linear-gradient(
     160deg,
-    color-mix(in srgb, var(--primary-color) 92%, #a0e8b0 8%) 0%,
-    color-mix(in srgb, var(--primary-color-dark) 94%, #0a122f 6%) 100%
+    color-mix(in srgb, var(--primary-color) 92%, var(--viggo-surface-raised) 8%) 0%,
+    color-mix(in srgb, var(--primary-color-dark) 94%, var(--viggo-text) 6%) 100%
   );
   border-radius: 14px;
 }
