@@ -72,6 +72,12 @@ npm test            # vitest
 npm run build
 ```
 
+## Componentes de UI y chequeo de calidad
+
+La pieza adecuada para cada caso se consulta en la [guía de componentes de viggo-ui](https://github.com/AlunzaDev/viggo-ui/blob/main/docs/componentes-ui.md).
+`npm run quality` compara el código con `docs/calidad/ui-base.json` y falla si algún número sube.
+Cuando un número baja, guarda de nuevo la base con `npm run quality -- --save-base` en el mismo commit del arreglo. Nunca guardes la base para hacer pasar una subida.
+
 ## Efectos y estado
 
 Las reglas del React Compiler están prendidas: un efecto no copia ni ajusta estado después de pintar.

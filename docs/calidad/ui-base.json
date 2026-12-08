@@ -1,0 +1,32 @@
+{
+  "clasesBtnPropias": 3,
+  "swalFire": 0,
+  "hexEnCss": 357,
+  "hexEnCodigo": 73,
+  "estilosEnLinea": 16,
+  "portalesPropios": 2,
+  "archivosGrandes": 6,
+  "archivoMasGrande": 1202,
+  "archivosMasGrandes": [
+    {
+      "archivo": "src/presentation/components/auth/BarrierBlasterGame.tsx",
+      "lineas": 1202
+    },
+    {
+      "archivo": "src/presentation/pages/device-heartbeat/DeviceHeartbeatPage.tsx",
+      "lineas": 1044
+    },
+    {
+      "archivo": "src/presentation/hooks/cash-payments/useCashPaymentsFlow.ts",
+      "lineas": 700
+    },
+    {
+      "archivo": "src/domain/entities/module.entity.ts",
+      "lineas": 537
+    },
+    {
+      "archivo": "src/presentation/pages/operational-logs/OperationalLogsPage.tsx",
+      "lineas": 530
+    }
+  ]
+}

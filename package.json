@@ -10,13 +10,14 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc -b",
     "test": "vitest run",
+    "quality": "viggo-ui-quality",
     "preview": "vite preview",
     "smoke:backend": "node scripts/smoke-real-backend.mjs",
     "smoke:real-backend": "node scripts/smoke-real-backend.mjs"
   },
   "dependencies": {
     "@alunzadev/viggo-contracts": "^0.4.0",
-    "@alunzadev/viggo-ui": "^0.8.0",
+    "@alunzadev/viggo-ui": "^0.9.0",
     "@react-pdf/renderer": "^4.5.1",
     "axios": "^1.18.1",
     "country-state-city": "^3.2.1",
