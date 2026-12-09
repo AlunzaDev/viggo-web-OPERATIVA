@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@alunzadev/viggo-contracts": "^0.4.0",
-    "@alunzadev/viggo-ui": "^0.10.2",
+    "@alunzadev/viggo-ui": "^0.10.3",
     "@react-pdf/renderer": "^4.5.1",
     "axios": "^1.18.1",
     "country-state-city": "^3.2.1",
