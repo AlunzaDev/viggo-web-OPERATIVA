@@ -353,7 +353,6 @@
 :root[data-theme="dark"] .cash-register-panel__badge,
 :root:not([data-theme="light"]) .cash-register-panel__badge {
   background: rgba(43, 164, 94, 0.18);
-  color: var(--viggo-status-success);
 }
 
 :root[data-theme="dark"] .cash-register-panel__badge--muted,
@@ -382,7 +381,6 @@
 
 :root[data-theme="dark"] .cash-register-panel__title-icon,
 :root:not([data-theme="light"]) .cash-register-panel__title-icon {
-  color: var(--viggo-color-primary);
   background: rgba(43, 164, 94, 0.12);
   border-color: rgba(123, 224, 161, 0.14);
 }

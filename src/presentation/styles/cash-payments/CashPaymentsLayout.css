@@ -192,7 +192,6 @@
 
 :root[data-theme="dark"] .cash-payments-page-lock__badge,
 :root:not([data-theme="light"]) .cash-payments-page-lock__badge {
-  color: var(--viggo-status-warning);
   background: rgba(222, 161, 57, 0.16);
 }
 

@@ -160,7 +160,6 @@
 
 :root[data-theme="dark"] .cash-payments-session__status--open,
 :root:not([data-theme="light"]) .cash-payments-session__status--open {
-  color: var(--viggo-status-success);
   background: rgba(43, 164, 94, 0.18);
 }
 
@@ -178,13 +177,11 @@
 
 :root[data-theme="dark"] .cash-payments-session__status--partially_paid,
 :root:not([data-theme="light"]) .cash-payments-session__status--partially_paid {
-  color: var(--viggo-status-info);
   background: rgba(65, 164, 190, 0.16);
 }
 
 :root[data-theme="dark"] .cash-payments-session__status--paid,
 :root:not([data-theme="light"]) .cash-payments-session__status--paid {
-  color: var(--viggo-status-success);
   background: rgba(43, 164, 94, 0.16);
 }
 

@@ -269,7 +269,6 @@
 :root:not([data-theme="light"]) .installation-gate__eyebrow {
   border-color: rgba(245, 180, 74, 0.3);
   background: rgba(245, 180, 74, 0.12);
-  color: var(--viggo-status-warning);
 }
 
 :root[data-theme="dark"] .installation-gate__selector select,

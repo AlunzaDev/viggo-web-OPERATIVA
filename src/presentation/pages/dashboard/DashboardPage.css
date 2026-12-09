@@ -191,7 +191,6 @@
 :root:not([data-theme="light"]) .dashboard-action__icon {
   border: 1px solid rgba(102, 212, 61, 0.22);
   background: rgba(102, 212, 61, 0.12);
-  color: var(--viggo-color-primary);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 

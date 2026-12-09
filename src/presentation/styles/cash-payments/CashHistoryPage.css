@@ -304,11 +304,6 @@
   .cash-history-table { min-width: 500px; }
 }
 
-:root[data-theme="dark"] .cash-history-page,
-:root:not([data-theme="light"]) .cash-history-page {
-  color: var(--viggo-text);
-}
-
 :root[data-theme="dark"] .cash-history-hero,
 :root[data-theme="dark"] .cash-history-kpis,
 :root[data-theme="dark"] .cash-history-list,
