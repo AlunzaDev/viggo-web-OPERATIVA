@@ -333,24 +333,6 @@
   font: inherit;
 }
 
-.settings-monthly-flush-modal__manual-run {
-  min-height: 42px;
-  border-radius: var(--radius-md);
-  border: 1px solid color-mix(in srgb, var(--primary-color) 34%, transparent);
-  background: color-mix(in srgb, var(--primary-color) 16%, transparent);
-  color: var(--text);
-  padding: 0 16px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-}
-
-.settings-monthly-flush-modal__manual-run:hover {
-  transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--primary-color) 46%, transparent);
-}
-
 .settings-monthly-flush-modal__days-toolbar {
   display: flex;
   justify-content: flex-end;
@@ -552,24 +534,54 @@
 }
 
 .settings-monthly-flush-modal__job-status--completed {
-  background: rgba(47, 184, 163, 0.18);
+  background: var(--viggo-status-success-soft);
   color: var(--viggo-status-success);
 }
 
 .settings-monthly-flush-modal__job-status--failed {
-  background: rgba(231, 76, 60, 0.18);
-  color: var(--viggo-text-on-primary);
+  background: var(--viggo-status-danger-soft);
+  color: var(--viggo-status-danger);
 }
 
 .settings-monthly-flush-modal__job-status--running {
-  background: rgba(241, 196, 15, 0.18);
+  background: var(--viggo-status-warning-soft);
   color: var(--viggo-status-warning);
 }
 
 .settings-monthly-flush-modal__job-error {
-  color: var(--viggo-text-on-primary) !important;
+  color: var(--viggo-status-danger) !important;
 }
 
 .settings-monthly-flush-modal__empty {
   color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .settings-monthly-flush-modal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-monthly-flush-modal__history-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .settings-monthly-flush-modal__calendar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .settings-monthly-flush-modal__picker-trigger {
+    grid-template-columns: 1fr auto;
+  }
+
+  .settings-monthly-flush-modal__picker-trigger-meta {
+    grid-column: 1 / -1;
+  }
+
+  .settings-monthly-flush-modal__picker-panel--time {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-monthly-flush-modal__manual-controls {
+    grid-template-columns: 1fr;
+  }
 }

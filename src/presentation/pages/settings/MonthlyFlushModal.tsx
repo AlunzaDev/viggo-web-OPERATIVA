@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaCalendarAlt, FaChevronDown, FaClock } from "react-icons/fa";
 import type { MonthlyFlushHistoryItem } from "../../di/monthly-flush";
+import "../../styles/settings/settings-modals.css";
 
 const dateTimeFormatter = new Intl.DateTimeFormat("es-MX", {
   dateStyle: "short",
