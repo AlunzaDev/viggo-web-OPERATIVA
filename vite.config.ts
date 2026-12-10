@@ -2,6 +2,8 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import type { ProxyOptions } from 'vite'
 
+// Only React (used by every screen) gets its own chunk. The rest is left to Rollup, so maps,
+// charts and other libraries download with the lazy page that uses them (initial load < 700 KB).
 const getManualChunk = (id: string) => {
   if (!id.includes('node_modules')) return undefined;
 
@@ -13,38 +15,7 @@ const getManualChunk = (id: string) => {
     return 'vendor-react';
   }
 
-  // Charts (only the occupancy screen): left to Rollup, so they are downloaded with that page
-  // instead of joining the catch-all vendor chunk every page loads.
-  const chartModules = ['@alunzadev/viggo-ui/dist/charts', 'recharts', 'victory-vendor', 'd3-', '@reduxjs', 'react-redux', 'immer', 'reselect', 'decimal.js-light', 'es-toolkit', 'eventemitter3', 'tiny-invariant'];
-  if (chartModules.some((name) => id.includes(`/node_modules/${name}`))) {
-    return undefined;
-  }
-
-  if (id.includes('leaflet') || id.includes('react-leaflet')) {
-    return 'vendor-maps';
-  }
-
-  if (id.includes('sweetalert2')) {
-    return 'vendor-alerts';
-  }
-
-  if (id.includes('react-hot-toast')) {
-    return 'vendor-toast';
-  }
-
-  if (id.includes('framer-motion')) {
-    return 'vendor-motion';
-  }
-
-  if (id.includes('axios')) {
-    return 'vendor-network';
-  }
-
-  if (id.includes('react-icons')) {
-    return 'vendor-icons';
-  }
-
-  return 'vendor-misc';
+  return undefined;
 };
 
 // https://vite.dev/config/
