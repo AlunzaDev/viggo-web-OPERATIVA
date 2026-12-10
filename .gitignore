@@ -34,3 +34,6 @@ dist-ssr
 
 # Cobertura (npm run test:coverage)
 coverage
+
+# Empaquetados locales
+*.zip
