@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import type { ProxyOptions } from 'vite'
@@ -117,6 +118,16 @@ export default defineConfig(({ mode }) => {
     preview: {
       port: Number(env.VITE_DEV_PORT || 3002),
       strictPort: true,
+    },
+    test: {
+      coverage: {
+        provider: "v8",
+        include: ["src/**/*.{ts,tsx}"],
+        exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.d.ts"],
+        reporter: ["text-summary", "html"],
+        // Line coverage floor: raise it when coverage goes up, never lower it to pass a task.
+        thresholds: { lines: 13 },
+      },
     },
     build: {
       chunkSizeWarningLimit: 650,

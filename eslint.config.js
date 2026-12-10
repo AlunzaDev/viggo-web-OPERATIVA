@@ -10,7 +10,7 @@ const presentation = ["**/presentation", "**/presentation/**"];
 const infrastructure = ["**/infrastructure", "**/infrastructure/**"];
 
 export default defineConfig([
-  globalIgnores(["dist", "**/node_modules"]),
+  globalIgnores(["dist", "coverage", "**/node_modules"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [js.configs.recommended, tseslint.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite],

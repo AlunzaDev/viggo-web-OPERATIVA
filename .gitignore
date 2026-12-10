@@ -31,3 +31,6 @@ dist-ssr
 
 # Local registry credentials; only passed as a BuildKit secret.
 .npmrc.auth*
+
+# Cobertura (npm run test:coverage)
+coverage

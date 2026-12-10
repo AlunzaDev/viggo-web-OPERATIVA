@@ -174,13 +174,13 @@ export function CashHistoryPage() {
           ) : (
             <div className="cash-history-table" role="table">
               <div className="cash-history-row cash-history-row--head" role="row">
-                <span>Caja</span>
-                <span>Usuario</span>
-                <span>Estado</span>
-                <span>Esperado</span>
-                <span>Diferencia</span>
-                <span>Apertura</span>
-                <span>Detalle</span>
+                <span role="columnheader">Caja</span>
+                <span role="columnheader">Usuario</span>
+                <span role="columnheader">Estado</span>
+                <span role="columnheader">Esperado</span>
+                <span role="columnheader">Diferencia</span>
+                <span role="columnheader">Apertura</span>
+                <span role="columnheader">Detalle</span>
               </div>
               {items.map((item) => (
                 <button
@@ -192,13 +192,13 @@ export function CashHistoryPage() {
                   onClick={() => void loadDetail(item.shift.id)}
                   role="row"
                 >
-                  <span>{getCashierLabel(item)}</span>
-                  <span>{item.shift.openedByUserName || item.shift.openedByUserId}</span>
-                  <span>{formatShiftStatus(item.shift.status)}</span>
-                  <span>{formatMoney(item.summary.expectedAmount)}</span>
-                  <span>{formatMoney(item.summary.differenceAmount ?? 0)}</span>
-                  <span>{formatDateTime(item.shift.openedAt)}</span>
-                  <span className="cash-history-row__action">
+                  <span role="cell">{getCashierLabel(item)}</span>
+                  <span role="cell">{item.shift.openedByUserName || item.shift.openedByUserId}</span>
+                  <span role="cell">{formatShiftStatus(item.shift.status)}</span>
+                  <span role="cell">{formatMoney(item.summary.expectedAmount)}</span>
+                  <span role="cell">{formatMoney(item.summary.differenceAmount ?? 0)}</span>
+                  <span role="cell">{formatDateTime(item.shift.openedAt)}</span>
+                  <span className="cash-history-row__action" role="cell">
                     <FaEye /> Ver
                   </span>
                 </button>
