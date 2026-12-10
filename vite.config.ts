@@ -44,18 +44,6 @@ const getManualChunk = (id: string) => {
     return 'vendor-icons';
   }
 
-  if (id.includes('@react-pdf/renderer')) {
-    return 'vendor-pdf';
-  }
-
-  if (id.includes('exceljs') || id.includes('file-saver')) {
-    return 'vendor-export';
-  }
-
-  if (id.includes('socket.io-client')) {
-    return 'vendor-socket';
-  }
-
   return 'vendor-misc';
 };
 
