@@ -298,7 +298,7 @@ export function SettingsPage() {
         <div className="settings-card settings-card--hero settings-card--account">
           <div className="card-header">
             <FaUserCog className="icon-setting" />
-            <h3>Mi Cuenta</h3>
+            <h2>Mi Cuenta</h2>
           </div>
 
           <div className="profile-summary">
@@ -309,7 +309,7 @@ export function SettingsPage() {
             </div>
 
             <div className="profile-details">
-              <h4>{user?.name ?? "Usuario Viggo"}</h4>
+              <h3>{user?.name ?? "Usuario Viggo"}</h3>
               <span>{user?.email ?? "Sin correo"}</span>
             </div>
           </div>
@@ -339,7 +339,7 @@ export function SettingsPage() {
           <div className="settings-card settings-card--wide settings-card--local-config">
             <div className="card-header">
               <FaCloudDownloadAlt className="icon-setting" />
-              <h3>Configuracion local</h3>
+              <h2>Configuracion local</h2>
             </div>
 
             <div className="settings-sync">
@@ -418,7 +418,7 @@ export function SettingsPage() {
         <div className="settings-card settings-card--appearance">
           <div className="card-header">
             <ThemeIcon className="icon-setting" />
-            <h3>Apariencia</h3>
+            <h2>Apariencia</h2>
           </div>
 
           <div className="setting-row theme-container">
@@ -448,7 +448,7 @@ export function SettingsPage() {
         <div className="settings-card settings-card--administration">
           <div className="card-header">
             <FaShieldAlt className="icon-setting" />
-            <h3>Administracion</h3>
+            <h2>Administracion</h2>
           </div>
 
           <div className="admin-actions-grid">
@@ -471,7 +471,7 @@ export function SettingsPage() {
         <div className="settings-card settings-card--session">
           <div className="card-header">
             <FaSignOutAlt className="icon-setting" />
-            <h3>Sesion</h3>
+            <h2>Sesion</h2>
           </div>
 
           <Button variant="danger" className="settings-action" icon={<FaSignOutAlt />} onClick={handleLogout}>

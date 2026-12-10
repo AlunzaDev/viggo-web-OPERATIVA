@@ -147,7 +147,7 @@ export function ReadonlyTablePage<T extends { id: string }>({
   const effectiveTotalPages = isControlledPagination ? totalPages : derivedTotalPages;
 
   return (
-    <main className="admin-crud-page">
+    <section className="admin-crud-page">
       <CrudActionsIsland
         searchValue={effectiveSearch}
         onSearchChange={(event) => {
@@ -222,6 +222,6 @@ export function ReadonlyTablePage<T extends { id: string }>({
         fields={selected ? getDetailFields(selected) : []}
         onClose={onCloseDetail}
       />
-    </main>
+    </section>
   );
 }

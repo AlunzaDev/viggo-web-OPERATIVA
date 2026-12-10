@@ -86,7 +86,7 @@ export function CashHistoryPage() {
   };
 
   return (
-    <main className="cash-history-page">
+    <section className="cash-history-page">
       <section className="cash-history-hero">
         <div>
           <span className="cash-history-eyebrow">Auditoria de caja</span>
@@ -183,8 +183,7 @@ export function CashHistoryPage() {
                 <span role="columnheader">Detalle</span>
               </div>
               {items.map((item) => (
-                <button
-                  type="button"
+                <div
                   className={`cash-history-row${
                     selectedDetail?.shift.id === item.shift.id ? " is-active" : ""
                   }`}
@@ -198,10 +197,20 @@ export function CashHistoryPage() {
                   <span role="cell">{formatMoney(item.summary.expectedAmount)}</span>
                   <span role="cell">{formatMoney(item.summary.differenceAmount ?? 0)}</span>
                   <span role="cell">{formatDateTime(item.shift.openedAt)}</span>
-                  <span className="cash-history-row__action" role="cell">
-                    <FaEye /> Ver
+                  <span role="cell">
+                    <button
+                      type="button"
+                      className="cash-history-row__action"
+                      aria-label={`Ver turno de ${getCashierLabel(item)}`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        void loadDetail(item.shift.id);
+                      }}
+                    >
+                      <FaEye aria-hidden="true" /> Ver
+                    </button>
                   </span>
-                </button>
+                </div>
               ))}
             </div>
           )}
@@ -345,6 +354,6 @@ export function CashHistoryPage() {
           </SidebarFilterField>
         </SidebarFilterForm>
       </FilterSidebar>
-    </main>
+    </section>
   );
 }

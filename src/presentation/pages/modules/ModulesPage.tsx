@@ -293,7 +293,7 @@ export function ModulesPage() {
 
   return (
     <>
-    <main className="admin-crud-page">
+    <section className="admin-crud-page">
       <PageHeader
         title="Módulos operativos"
         hideTitle
@@ -454,7 +454,7 @@ export function ModulesPage() {
         onClose={() => setRemoteViewer((current) => ({ ...current, open: false }))}
       />
 
-    </main>
+    </section>
     </>
   );
 }

@@ -187,6 +187,9 @@
 }
 
 .cash-history-row__action {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;

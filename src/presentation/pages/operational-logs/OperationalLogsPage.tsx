@@ -239,7 +239,7 @@ export function OperationalLogsPage() {
   }
 
   return (
-    <main className="operational-logs-page">
+    <section className="operational-logs-page">
       <section className="operational-logs-hero">
         <div>
           <span className="operational-logs-eyebrow">Seguimiento local</span>
@@ -524,6 +524,6 @@ export function OperationalLogsPage() {
           </SidebarFilterField>
         </SidebarFilterForm>
       </FilterSidebar>
-    </main>
+    </section>
   );
 }

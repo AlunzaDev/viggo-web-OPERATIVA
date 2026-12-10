@@ -26,7 +26,7 @@ export function CashPaymentsPage({
   }));
 
   return (
-    <main className="cash-payments-page">
+    <section className="cash-payments-page">
       {activeTab === "checkout" && flow.isShiftRequiredForCheckout ? (
         <div className="cash-payments-page-lock" role="alertdialog" aria-modal="true">
           <div className="cash-payments-page-lock__backdrop" />
@@ -142,6 +142,6 @@ export function CashPaymentsPage({
           onUpdateDenominationQuantity={flow.updateDenominationQuantity}
         />
       )}
-    </main>
+    </section>
   );
 }

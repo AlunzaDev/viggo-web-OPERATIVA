@@ -71,14 +71,14 @@ export function OccupancyPage() {
       </div>
 
       <section className="page-card occupancy-section">
-        <div className="modal-section-header"><FaChartBar className="modal-section-icon" /><h3 className="modal-section-title">Hoy por hora</h3></div>
+        <div className="modal-section-header"><FaChartBar className="modal-section-icon" /><h2 className="modal-section-title">Hoy por hora</h2></div>
         <p className="occupancy-muted">Autos dentro al inicio de cada hora, con las entradas y salidas de esa hora{now!.capacidad !== null ? "; la línea es la capacidad" : ""}.</p>
         <OccupancyChart hours={hours} capacity={now!.capacidad} />
       </section>
 
       <div className="occupancy-lists">
         <section className="page-card occupancy-section">
-          <div className="modal-section-header"><FaTicketAlt className="modal-section-icon" /><h3 className="modal-section-title">Tickets abiertos</h3>
+          <div className="modal-section-header"><FaTicketAlt className="modal-section-icon" /><h2 className="modal-section-title">Tickets abiertos</h2>
             <InfoChip tone="muted">{data.ticketsAbiertos.total}</InfoChip></div>
           {!data.ticketsAbiertos.items.length ? <p className="occupancy-muted">No hay tickets abiertos.</p> : <>
             <table className="occupancy-table">
@@ -98,7 +98,7 @@ export function OccupancyPage() {
         </section>
 
         <section className="page-card occupancy-section">
-          <div className="modal-section-header"><FaIdCard className="modal-section-icon" /><h3 className="modal-section-title">Pensionados dentro</h3>
+          <div className="modal-section-header"><FaIdCard className="modal-section-icon" /><h2 className="modal-section-title">Pensionados dentro</h2>
             <InfoChip tone="muted">{data.pensionadosDentro.total}</InfoChip></div>
           {!data.pensionadosDentro.items.length ? <p className="occupancy-muted">No hay pensionados dentro.</p> :
             <table className="occupancy-table">

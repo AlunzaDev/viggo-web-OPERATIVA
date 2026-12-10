@@ -615,7 +615,7 @@ export function DeviceHeartbeatPage() {
   }
 
   return (
-    <main className="device-heartbeat-page">
+    <section className="device-heartbeat-page">
       <section className="device-heartbeat-map-shell">
         <div className="device-heartbeat-map-topbar">
           <div>
@@ -1039,6 +1039,6 @@ export function DeviceHeartbeatPage() {
         externalUrl={activeRemoteTargetUrl}
         onClose={() => setRemoteViewer((current) => ({ ...current, open: false }))}
       />
-    </main>
+    </section>
   );
 }

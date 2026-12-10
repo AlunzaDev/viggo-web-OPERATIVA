@@ -116,7 +116,7 @@ export function ParkingRatePage() {
 
     <div className="parking-rate-page__grid">
       <section className="page-card parking-rate-card">
-        <div className="modal-section-header"><FaTags className="modal-section-icon" /><h3 className="modal-section-title">Tarifa del estacionamiento</h3></div>
+        <div className="modal-section-header"><FaTags className="modal-section-icon" /><h2 className="modal-section-title">Tarifa del estacionamiento</h2></div>
         {loading ? <p className="parking-rate-muted">Cargando…</p> : <>
           <p className="parking-rate-summary">{current?.descripcion}</p>
           {current?.configurada
@@ -149,7 +149,7 @@ export function ParkingRatePage() {
       </section>
 
       <section className="page-card parking-rate-card">
-        <div className="modal-section-header"><FaCalculator className="modal-section-icon" /><h3 className="modal-section-title">Calculadora</h3></div>
+        <div className="modal-section-header"><FaCalculator className="modal-section-icon" /><h2 className="modal-section-title">Calculadora</h2></div>
         <p className="parking-rate-muted">{canEdit && dirty ? "Calcula con la tarifa que estás editando (sin guardar)." : "Calcula con la tarifa vigente."}</p>
         <div className="parking-rate-stay">
           <div className="form-group"><label htmlFor="stay-hours">Horas</label><input id="stay-hours" inputMode="numeric" value={stay.hours} onChange={(event) => setStay({ ...stay, hours: event.target.value })} /></div>
@@ -164,7 +164,7 @@ export function ParkingRatePage() {
     </div>
 
     {canEdit && history.length ? <section className="page-card parking-rate-card">
-      <div className="modal-section-header"><FaHistory className="modal-section-icon" /><h3 className="modal-section-title">Historial de cambios</h3></div>
+      <div className="modal-section-header"><FaHistory className="modal-section-icon" /><h2 className="modal-section-title">Historial de cambios</h2></div>
       <ol className="parking-rate-history">
         {history.map((rate) => <li key={rate.id}>
           <div><strong>Versión {rate.version}</strong>{rate.version === current?.tarifa?.version ? <InfoChip tone="success">Vigente</InfoChip> : null}</div>
