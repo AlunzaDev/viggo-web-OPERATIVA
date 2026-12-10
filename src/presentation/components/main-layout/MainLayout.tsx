@@ -14,18 +14,18 @@ import { UserSidebar } from "../header/user-sidebar/UserSidebar";
 import { useAuth } from "../../context/auth/useAuth";
 import { PageTitleProvider } from "../../context/page-title/PageTitleContext";
 import { useCurrentPageTitle } from "../../context/page-title/usePageTitle";
+import { browserStorage, storageKeys } from "../../di/storage";
 import "./MainLayout.css";
 
 interface MainLayoutProps {
   children: ReactNode;
 }
 
-const SIDEBAR_KEY = "sikk_sidebar_open";
 const ROUTE_LOADING_MS = 420;
 
 const readSidebarState = () => {
   try {
-    const raw = localStorage.getItem(SIDEBAR_KEY);
+    const raw = browserStorage.local.get(storageKeys.sidebarOpen);
     if (!raw) return false;
     return JSON.parse(raw) as boolean;
   } catch {
@@ -35,7 +35,7 @@ const readSidebarState = () => {
 
 const persistSidebarState = (value: boolean) => {
   try {
-    localStorage.setItem(SIDEBAR_KEY, JSON.stringify(value));
+    browserStorage.local.set(storageKeys.sidebarOpen, JSON.stringify(value));
   } catch {
     // no-op
   }

@@ -4,13 +4,13 @@ import { useNavigate } from "react-router-dom";
 import { applyTheme, resolveInitialTheme, type ThemeMode } from "../../../config/theme-mode";
 import { ParkingMergeGame } from "../../components/auth/ParkingMergeGame";
 import { useAuth } from "../../context/auth/useAuth";
+import { browserStorage, storageKeys } from "../../di/storage";
 import "../../styles/auth/SessionExpiredPage.css";
 
-const HIGH_SCORE_KEY = "viggo-operative-barrier-blaster-high-score";
 
 const readHighScore = () => {
   if (typeof window === "undefined") return 0;
-  const storedValue = Number(window.localStorage.getItem(HIGH_SCORE_KEY));
+  const storedValue = Number(browserStorage.local.get(storageKeys.sessionExpiredHighScore));
   return Number.isFinite(storedValue) && storedValue > 0 ? Math.floor(storedValue) : 0;
 };
 
@@ -33,7 +33,7 @@ export function SessionExpiredPage() {
   const handleGameOver = (gameScore: number) => {
     const nextHighScore = Math.max(highScore, gameScore);
     setHighScore(nextHighScore);
-    window.localStorage.setItem(HIGH_SCORE_KEY, String(nextHighScore));
+    browserStorage.local.set(storageKeys.sessionExpiredHighScore, String(nextHighScore));
   };
 
   return (

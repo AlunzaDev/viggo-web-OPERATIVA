@@ -6,10 +6,10 @@ import type {
 } from "../../../domain/entities/cash-payments.entity";
 import {
   asRecord,
-  CASHIER_STORAGE_KEY,
   getProjectId,
   getText,
 } from "../../../domain/mappers/cash-payments.mapper";
+import { browserStorage, storageKeys } from "../../storage/browserStorage";
 
 export type CashPaymentsCatalog = {
   cashiers: CashierOption[];
@@ -62,7 +62,7 @@ export const getInitialCashierId = (
 ) => {
   const storedCashierId =
     typeof window !== "undefined"
-      ? window.localStorage.getItem(CASHIER_STORAGE_KEY)?.trim() ?? ""
+      ? browserStorage.local.get(storageKeys.cashierSelectedPos)?.trim() ?? ""
       : "";
 
   if (currentCashierId && cashiers.some((cashier) => cashier.id === currentCashierId)) {

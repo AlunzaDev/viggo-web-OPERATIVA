@@ -2,10 +2,8 @@ import { Component, type ReactNode } from "react";
 import { FiAlertTriangle, FiRefreshCw, FiServer } from "react-icons/fi";
 import backendDownBackground from "../../../assets/images/fondobackenddown.png";
 import { checkBackendAvailability } from "../../di/http";
+import { browserStorage, storageKeys } from "../../di/storage";
 
-const BACKEND_OUTAGE_RELOAD_STORAGE_KEY = "sikk:backend-outage-reload-attempts";
-const BACKEND_OUTAGE_COOLDOWN_UNTIL_STORAGE_KEY = "sikk:backend-outage-cooldown-until";
-const BACKEND_OUTAGE_FAILED_BATCHES_STORAGE_KEY = "sikk:backend-outage-failed-batches";
 const BACKEND_OUTAGE_MAX_RELOAD_ATTEMPTS = 5;
 const BACKEND_OUTAGE_AUTO_RELOAD_DELAY_MS = 1_500;
 const BACKEND_OUTAGE_STABLE_RESET_MS = 30_000;
@@ -38,43 +36,43 @@ const isBackendOutageMessage = (message: string) => {
 };
 
 const readBackendOutageReloadAttempts = () => {
-  return readPositiveSessionNumber(BACKEND_OUTAGE_RELOAD_STORAGE_KEY);
+  return readPositiveSessionNumber(storageKeys.backendOutageReloadAttempts);
 };
 
 const readPositiveSessionNumber = (key: string) => {
-  const rawValue = window.sessionStorage.getItem(key);
+  const rawValue = browserStorage.session.get(key);
   const attempts = Number(rawValue);
   return Number.isFinite(attempts) && attempts > 0 ? attempts : 0;
 };
 
 const writeBackendOutageReloadAttempts = (attempts: number) => {
-  window.sessionStorage.setItem(BACKEND_OUTAGE_RELOAD_STORAGE_KEY, String(attempts));
+  browserStorage.session.set(storageKeys.backendOutageReloadAttempts, String(attempts));
 };
 
 const clearBackendOutageReloadAttempts = () => {
-  window.sessionStorage.removeItem(BACKEND_OUTAGE_RELOAD_STORAGE_KEY);
-  window.sessionStorage.removeItem(BACKEND_OUTAGE_COOLDOWN_UNTIL_STORAGE_KEY);
-  window.sessionStorage.removeItem(BACKEND_OUTAGE_FAILED_BATCHES_STORAGE_KEY);
+  browserStorage.session.remove(storageKeys.backendOutageReloadAttempts);
+  browserStorage.session.remove(storageKeys.backendOutageCooldownUntil);
+  browserStorage.session.remove(storageKeys.backendOutageFailedBatches);
 };
 
 const readBackendOutageCooldownUntil = () => {
-  return readPositiveSessionNumber(BACKEND_OUTAGE_COOLDOWN_UNTIL_STORAGE_KEY);
+  return readPositiveSessionNumber(storageKeys.backendOutageCooldownUntil);
 };
 
 const writeBackendOutageCooldownUntil = (cooldownUntil: number) => {
-  window.sessionStorage.setItem(BACKEND_OUTAGE_COOLDOWN_UNTIL_STORAGE_KEY, String(cooldownUntil));
+  browserStorage.session.set(storageKeys.backendOutageCooldownUntil, String(cooldownUntil));
 };
 
 const readBackendOutageFailedBatches = () => {
-  return readPositiveSessionNumber(BACKEND_OUTAGE_FAILED_BATCHES_STORAGE_KEY);
+  return readPositiveSessionNumber(storageKeys.backendOutageFailedBatches);
 };
 
 const writeBackendOutageFailedBatches = (failedBatches: number) => {
-  window.sessionStorage.setItem(BACKEND_OUTAGE_FAILED_BATCHES_STORAGE_KEY, String(failedBatches));
+  browserStorage.session.set(storageKeys.backendOutageFailedBatches, String(failedBatches));
 };
 
 const clearBackendOutageCooldown = () => {
-  window.sessionStorage.removeItem(BACKEND_OUTAGE_COOLDOWN_UNTIL_STORAGE_KEY);
+  browserStorage.session.remove(storageKeys.backendOutageCooldownUntil);
 };
 
 const formatCountdown = (remainingMs: number) => {

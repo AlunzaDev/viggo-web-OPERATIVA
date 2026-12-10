@@ -9,7 +9,6 @@ import type {
   TicketView,
 } from "../../../domain/entities/cash-payments.entity";
 import {
-  CASHIER_STORAGE_KEY,
   CLOSED_SESSION_STATUSES,
   createDefaultDenominationLines,
   getCashPaymentFlowStorageKey,
@@ -44,6 +43,7 @@ import {
   readPersistedCashPaymentState,
 } from "../../utils/cash-payments/cashPaymentsStorage";
 import { createFinancialOperationKey } from "../../utils/cash-payments/cashPaymentsIdempotency";
+import { browserStorage, storageKeys } from "../../di/storage";
 
 const ENABLE_QR_AUTO_FOCUS = true;
 
@@ -197,7 +197,7 @@ export const useCashPaymentsFlow = () => {
 
   useEffect(() => {
     if (!selectedCashierId) return;
-    window.localStorage.setItem(CASHIER_STORAGE_KEY, selectedCashierId);
+    browserStorage.local.set(storageKeys.cashierSelectedPos, selectedCashierId);
   }, [selectedCashierId]);
 
   useEffect(() => {

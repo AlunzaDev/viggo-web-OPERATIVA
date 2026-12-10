@@ -1,6 +1,6 @@
+import { browserStorage, storageKeys } from "../infrastructure/storage/browserStorage";
 export type ThemeMode = "light" | "dark";
 
-const THEME_STORAGE_KEY = "theme";
 
 const TRUE_VALUES = new Set(["1", "true", "yes", "on"]);
 const FALSE_VALUES = new Set(["0", "false", "no", "off"]);
@@ -48,7 +48,7 @@ export const resolveThemeForRuntime = (theme: ThemeMode): ThemeMode => {
 
 export const readStoredTheme = (): ThemeMode | null => {
   try {
-    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    const savedTheme = browserStorage.local.get(storageKeys.theme);
     return isThemeMode(savedTheme) ? savedTheme : null;
   } catch {
     return null;
@@ -75,7 +75,7 @@ export const applyTheme = (requestedTheme: ThemeMode): ThemeMode => {
 
   try {
     document.documentElement.setAttribute("data-theme", runtimeTheme);
-    localStorage.setItem(THEME_STORAGE_KEY, runtimeTheme);
+    browserStorage.local.set(storageKeys.theme, runtimeTheme);
   } catch {
     // No-op: allow app render even when storage is blocked.
   }

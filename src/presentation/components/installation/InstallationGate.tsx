@@ -24,6 +24,7 @@ import {
   shouldPollInstallation,
   shouldRedirectToSessionExpired,
 } from "../../services/installation/installationGateService";
+import { browserStorage, storageKeys } from "../../di/storage";
 import "./InstallationGate.css";
 
 type InstallationGateProps = {
@@ -31,17 +32,16 @@ type InstallationGateProps = {
 };
 
 // "Continue without the cloud" lasts for this browser session only.
-const OFFLINE_ACK_KEY = "viggo.installation.offlineAck";
 const readOfflineAck = () => {
   try {
-    return window.sessionStorage.getItem(OFFLINE_ACK_KEY) === "1";
+    return browserStorage.session.get(storageKeys.installationOfflineAck) === "1";
   } catch {
     return false;
   }
 };
 const writeOfflineAck = () => {
   try {
-    window.sessionStorage.setItem(OFFLINE_ACK_KEY, "1");
+    browserStorage.session.set(storageKeys.installationOfflineAck, "1");
   } catch {
     // Storage unavailable: the choice lasts until the page reloads.
   }

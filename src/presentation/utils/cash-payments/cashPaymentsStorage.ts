@@ -11,6 +11,7 @@ import {
   mapSession,
   mapTicket,
 } from "./cashPaymentsFormatters";
+import { browserStorage } from "../../di/storage";
 
 type PersistCashPaymentStateInput = {
   storageKey: string;
@@ -25,7 +26,7 @@ type PersistCashPaymentStateInput = {
 
 export const clearPersistedCashPaymentState = (storageKey: string) => {
   if (typeof window === "undefined") return;
-  window.localStorage.removeItem(storageKey);
+  browserStorage.local.remove(storageKey);
 };
 
 export const readPersistedCashPaymentState = (
@@ -33,7 +34,7 @@ export const readPersistedCashPaymentState = (
 ): PersistedCashPaymentState | null => {
   if (typeof window === "undefined") return null;
 
-  const rawSnapshot = window.localStorage.getItem(storageKey);
+  const rawSnapshot = browserStorage.local.get(storageKey);
   if (!rawSnapshot) return null;
 
   try {
@@ -109,8 +110,9 @@ export const persistCashPaymentState = ({
   };
 
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify(snapshot));
+    if (browserStorage.local.set(storageKey, JSON.stringify(snapshot))) return;
   } catch {
-    clearPersistedCashPaymentState(storageKey);
+    // The snapshot could not be serialized.
   }
+  clearPersistedCashPaymentState(storageKey);
 };

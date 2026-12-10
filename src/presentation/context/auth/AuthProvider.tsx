@@ -14,12 +14,9 @@ import {
 import { hasWebOperativeAccess } from "../../../domain/entities/user-app-access.entity";
 import { AuthContext } from "./AuthContext";
 import type { LoginPayload } from "./authTypes";
+import { browserStorage, storageKeys } from "../../di/storage";
 
-const AUTH_TOKEN_STORAGE_KEY = "viggo.auth.token";
-const AUTH_USER_STORAGE_KEY = "viggo.auth.user";
 const SESSION_EXPIRED_EVENT = "sikk:session-expired";
-const BARRIER_BLASTER_HIGH_SCORE_KEY =
-  "viggo-operative-barrier-blaster-high-score";
 const isValidWebOperativeUser = (user: AuthUserEntity): boolean => {
   return (
     user.id.length > 0 && user.active && hasWebOperativeAccess(user.allowedApps)
@@ -27,7 +24,7 @@ const isValidWebOperativeUser = (user: AuthUserEntity): boolean => {
 };
 
 const readStoredUser = (): AuthUserEntity | null => {
-  const storedUser = window.localStorage.getItem(AUTH_USER_STORAGE_KEY);
+  const storedUser = browserStorage.local.get(storageKeys.authUser);
 
   if (!storedUser) {
     return null;
@@ -53,26 +50,26 @@ const readStoredUser = (): AuthUserEntity | null => {
 };
 
 const storeSession = (token: string, nextUser: AuthUserEntity): void => {
-  window.localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+  browserStorage.local.set(storageKeys.authToken, token);
 
-  window.localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(nextUser));
+  browserStorage.local.set(storageKeys.authUser, JSON.stringify(nextUser));
 };
 
 const clearStoredSession = (): void => {
-  window.localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+  browserStorage.local.remove(storageKeys.authToken);
 
-  window.localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+  browserStorage.local.remove(storageKeys.authUser);
 };
 
 const readLocalBarrierBlasterHighScore = (): number => {
   const value = Number(
-    window.localStorage.getItem(BARRIER_BLASTER_HIGH_SCORE_KEY),
+    browserStorage.local.get(storageKeys.sessionExpiredHighScore),
   );
   return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
 };
 
 const readInitialSession = (): { token: string | null; user: AuthUserEntity | null } => {
-  const storedToken = window.localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
+  const storedToken = browserStorage.local.get(storageKeys.authToken);
   const storedUser = readStoredUser();
 
   if (storedToken && storedUser) {
@@ -137,8 +134,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       );
       const highScore =
         await authRepository.updateBarrierBlasterHighScore(candidate);
-      window.localStorage.setItem(
-        BARRIER_BLASTER_HIGH_SCORE_KEY,
+      browserStorage.local.set(
+        storageKeys.sessionExpiredHighScore,
         String(highScore),
       );
       nextUser = { ...session.user, barrierBlasterHighScore: highScore };

@@ -14,7 +14,6 @@ import type {
   TicketView,
 } from "../entities/cash-payments.entity";
 
-export const CASHIER_STORAGE_KEY = "viggo.cash-payments.selected-pos";
 export const asRecord = (value: unknown): AnyRecord =>
   typeof value === "object" && value !== null && !Array.isArray(value)
     ? (value as AnyRecord)

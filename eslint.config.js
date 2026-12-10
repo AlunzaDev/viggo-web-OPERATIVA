@@ -46,4 +46,16 @@ export default defineConfig([
       "no-restricted-syntax": ["error", { selector: "ImportDeclaration[source.value=/^(axios|socket\.io-client)$/]", message: "Las conexiones van en infrastructure (docs/arquitectura.md)." }],
     },
   },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/infrastructure/storage/**", "src/**/*.test.{ts,tsx}"],
+    rules: {
+      "no-restricted-globals": ["error",
+        { name: "localStorage", message: "Usa browserStorage de infrastructure/storage (docs/arquitectura.md)." },
+        { name: "sessionStorage", message: "Usa browserStorage de infrastructure/storage (docs/arquitectura.md)." }],
+      "no-restricted-properties": ["error",
+        { object: "window", property: "localStorage", message: "Usa browserStorage de infrastructure/storage (docs/arquitectura.md)." },
+        { object: "window", property: "sessionStorage", message: "Usa browserStorage de infrastructure/storage (docs/arquitectura.md)." }],
+    },
+  },
 ]);

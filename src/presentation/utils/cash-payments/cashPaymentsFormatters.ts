@@ -1,9 +1,9 @@
 import { ApiError } from "../../../domain/entities/api-error.entity";
 import type { CashRegisterDenominationLine } from "../../../domain/entities/cash-payments.entity";
 import { asRecord, getText } from "../../../domain/mappers/cash-payments.mapper";
+import { browserStorage, storageKeys } from "../../di/storage";
 
 export {
-  CASHIER_STORAGE_KEY,
   asRecord,
   getText,
   getNumber,
@@ -22,9 +22,7 @@ export {
   getDenominationCountPayload,
 } from "../../../domain/mappers/cash-payments.mapper";
 
-export const CASH_PAYMENT_FLOW_STORAGE_PREFIX = "viggo.cash-payments.flow";
 export const CASH_PAYMENT_FLOW_TTL_MS = 12 * 60 * 60 * 1000;
-export const AUTH_USER_STORAGE_KEY = "viggo.auth.user";
 export const CLOSED_SESSION_STATUSES = ["cancelled", "expired", "failed"];
 export const STEPS = [
   { key: "scan-pos", label: "Escanear boleto y seleccionar caja" },
@@ -172,19 +170,19 @@ export const getErrorMessage = (error: unknown, fallback: string) =>
 
 export const getCashPaymentFlowStorageKey = () => {
   if (typeof window === "undefined") {
-    return `${CASH_PAYMENT_FLOW_STORAGE_PREFIX}.anonymous`;
+    return `${storageKeys.cashPaymentFlowPrefix}.anonymous`;
   }
 
   try {
-    const rawUser = window.localStorage.getItem(AUTH_USER_STORAGE_KEY);
-    if (!rawUser) return `${CASH_PAYMENT_FLOW_STORAGE_PREFIX}.anonymous`;
+    const rawUser = browserStorage.local.get(storageKeys.authUser);
+    if (!rawUser) return `${storageKeys.cashPaymentFlowPrefix}.anonymous`;
 
     const parsedUser = JSON.parse(rawUser) as unknown;
     const userRecord = asRecord(parsedUser);
     const userId = getText(userRecord.id ?? userRecord._id ?? userRecord.correo).trim();
 
-    return `${CASH_PAYMENT_FLOW_STORAGE_PREFIX}.${userId || "anonymous"}`;
+    return `${storageKeys.cashPaymentFlowPrefix}.${userId || "anonymous"}`;
   } catch {
-    return `${CASH_PAYMENT_FLOW_STORAGE_PREFIX}.anonymous`;
+    return `${storageKeys.cashPaymentFlowPrefix}.anonymous`;
   }
 };
