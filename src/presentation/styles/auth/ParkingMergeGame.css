@@ -1,8 +1,8 @@
-.parking-merge-game { width: 100%; min-height: 100dvh; padding: clamp(14px,2.5vw,28px); box-sizing: border-box; color: var(--viggo-text-on-primary); background: radial-gradient(circle at 50% -15%,rgba(73,93,146,.38),transparent 42%),var(--viggo-text); }
+.parking-merge-game { width: 100%; min-height: 100dvh; padding: clamp(14px,2.5vw,28px); box-sizing: border-box; color: var(--viggo-text-on-strong); background: radial-gradient(circle at 50% -15%,rgba(73,93,146,.38),transparent 42%),var(--viggo-text); }
 .parking-merge-game__header { display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1040px;margin:0 auto 16px; }
 .parking-merge-game__header span,.parking-merge-game__panel span,.parking-merge-game__evolution>span { color:var(--viggo-text-muted);font-size:.72rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase; }
 .parking-merge-game__header h1 { margin:3px 0 0;font-size:clamp(1.6rem,4vw,2.35rem); }
-.parking-merge-game button { display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.07);color:var(--viggo-text-on-primary);font:inherit;font-weight:800;cursor:pointer; }
+.parking-merge-game button { display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.07);color:var(--viggo-text-on-strong);font:inherit;font-weight:800;cursor:pointer; }
 .parking-merge-game__content { display:grid;grid-template-columns:170px minmax(280px,420px) 170px;justify-content:center;align-items:start;gap:18px; }
 .parking-merge-game__panel,.parking-merge-game__evolution { display:grid;gap:10px; }
 .parking-merge-game__panel article,.parking-merge-game__evolution div { display:grid;gap:3px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.045); }

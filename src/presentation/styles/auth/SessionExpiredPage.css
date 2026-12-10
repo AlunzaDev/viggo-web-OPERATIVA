@@ -246,7 +246,7 @@
   backdrop-filter: blur(8px) saturate(135%);
   -webkit-backdrop-filter: blur(8px) saturate(135%);
   box-shadow: 0 12px 30px rgba(2, 6, 23, 0.22);
-  color: var(--viggo-text-on-primary);
+  color: var(--viggo-text-on-strong);
   overflow: hidden;
 }
 
@@ -260,13 +260,13 @@
   font-size: 0.96rem;
   font-family: var(--font-heading);
   letter-spacing: 0.2px;
-  color: var(--viggo-text-on-primary);
+  color: var(--viggo-text-on-strong);
 }
 
 .session-expired-leaderboard-header p {
   margin: 0.08rem 0;
   font-size: 0.8rem;
-  color: var(--viggo-text-on-primary);
+  color: var(--viggo-text-on-strong);
 }
 
 .session-expired-save-status {
@@ -277,7 +277,7 @@
   margin: 0;
   padding: 0.8rem;
   font-size: 0.82rem;
-  color: var(--viggo-text-on-primary);
+  color: var(--viggo-text-on-strong);
 }
 
 .session-expired-leaderboard-table-wrapper {
@@ -305,7 +305,7 @@
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.45px;
-  color: var(--viggo-text-on-primary);
+  color: var(--viggo-text-on-strong);
 }
 
 .session-expired-leaderboard-table tbody tr {

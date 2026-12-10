@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@alunzadev/viggo-contracts": "^0.4.0",
-    "@alunzadev/viggo-ui": "^0.10.3",
+    "@alunzadev/viggo-ui": "^0.10.4",
     "axios": "^1.18.1",
     "framer-motion": "^12.42.2",
     "leaflet": "^1.9.4",

@@ -456,7 +456,7 @@
   border-color: color-mix(in srgb, var(--error-color) 64%, var(--border));
   transform: translateY(-2px);
   box-shadow: 0 6px 18px color-mix(in srgb, var(--error-color) 36%, transparent);
-  color: var(--viggo-text-on-primary);
+  color: var(--viggo-text-on-strong);
 }
 
 .user-logout-btn:hover svg {
