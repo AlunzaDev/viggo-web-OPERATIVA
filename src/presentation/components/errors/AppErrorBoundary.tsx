@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from "react";
-import { RefreshCw, ServerCrash, ShieldAlert } from "lucide-react";
+import { FiAlertTriangle, FiRefreshCw, FiServer } from "react-icons/fi";
 import backendDownBackground from "../../../assets/images/fondobackenddown.png";
 import { checkBackendAvailability } from "../../di/http";
 
@@ -284,7 +284,7 @@ export class AppErrorBoundary extends Component<
           ? "No se pudo recuperar la conexión después de varios intentos. En unos minutos volveremos a intentar."
           : "El sistema de este estacionamiento no responde. Vamos a recargar la página para intentar reconectar."
         : "Recarga la página o intenta de nuevo en unos momentos.";
-      const Icon = isBackendOutage ? ServerCrash : ShieldAlert;
+      const Icon = isBackendOutage ? FiServer : FiAlertTriangle;
       const backgroundImage = isBackendOutage
         ? `url(${backendDownBackground})`
         : "radial-gradient(circle at 18% 18%, rgba(235, 87, 87, 0.16), transparent 28%), linear-gradient(135deg, var(--viggo-background) 0%, var(--viggo-background-raised) 100%)";
@@ -433,7 +433,7 @@ export class AppErrorBoundary extends Component<
                 opacity: this.state.isRetrying ? 0.78 : 1,
               }}
             >
-              <RefreshCw size={17} />
+              <FiRefreshCw size={17} />
               {this.state.isRetrying ? "Verificando..." : "Reintentar conexion"}
             </button>
             {this.state.retryMessage ? (

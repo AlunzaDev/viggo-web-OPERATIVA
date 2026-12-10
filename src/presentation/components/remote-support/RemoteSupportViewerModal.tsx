@@ -1,5 +1,4 @@
 ﻿import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { FaExternalLinkAlt, FaSpinner, FaTimes } from "react-icons/fa";
 import { automateMeshCentralIframe } from "../../services/remote-support/meshcentralIframeAutomation";
 import {
@@ -69,7 +68,7 @@ export function RemoteSupportViewerModal({
     };
   }, [open, frameKey]);
 
-  const content = (
+  return (
     <div
       aria-hidden={!open}
       className={`remote-support-viewer${open ? " is-active" : ""}`}
@@ -142,6 +141,4 @@ export function RemoteSupportViewerModal({
       </section>
     </div>
   );
-
-  return createPortal(content, document.body);
 }

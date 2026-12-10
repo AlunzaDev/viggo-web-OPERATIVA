@@ -4,24 +4,6 @@
   position: relative;
 }
 
-.settings-monthly-flush-modal__loading-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2200;
-  display: grid;
-  align-items: stretch;
-  padding: 0;
-  background: color-mix(in srgb, var(--bg) 68%, transparent);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.settings-monthly-flush-modal__loading-overlay .screen-loader {
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 24px;
-}
-
 .settings-monthly-flush-modal__hero {
   display: grid;
   gap: 16px;

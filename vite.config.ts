@@ -40,7 +40,7 @@ const getManualChunk = (id: string) => {
     return 'vendor-network';
   }
 
-  if (id.includes('react-icons') || id.includes('lucide-react')) {
+  if (id.includes('react-icons')) {
     return 'vendor-icons';
   }
 

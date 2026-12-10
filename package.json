@@ -21,7 +21,6 @@
     "axios": "^1.18.1",
     "framer-motion": "^12.42.2",
     "leaflet": "^1.9.4",
-    "lucide-react": "^1.24.0",
     "matter-js": "^0.20.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
