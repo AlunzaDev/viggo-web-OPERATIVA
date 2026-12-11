@@ -39,7 +39,7 @@ export const saveParkingRate = async (rules: ParkingRateRules): Promise<ParkingR
 
 export const getParkingRateHistory = async () => {
   const { data } = await api.get("/api/tarifa/historial");
-  return (Array.isArray(data?.historial) ? data.historial : []) as Array<ParkingRate & { descripcion: string }>;
+  return (Array.isArray(data?.items) ? data.items : []) as Array<ParkingRate & { descripcion: string }>;
 };
 
 /** What a stay would cost: with `rules` (a draft not saved yet) or with the current rate. */

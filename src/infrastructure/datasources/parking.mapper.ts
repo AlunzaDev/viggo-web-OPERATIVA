@@ -1,5 +1,5 @@
 import {
-  extractNamedCollection,
+  extractItems,
   extractNamedEntity,
 } from "../http/api-contracts";
 
@@ -25,4 +25,4 @@ export const normalizeProjectRecord = (
 export const normalizeProjectCollection = (
   data: unknown,
 ): Record<string, unknown>[] =>
-  extractNamedCollection(data, "proyectos").map((item) => normalizeProjectRecord(item));
+  extractItems(data).map((item) => normalizeProjectRecord(item));

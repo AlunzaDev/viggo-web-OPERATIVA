@@ -26,7 +26,7 @@ describe("pension-passes.contract", () => {
     });
 
     const items = normalizePensionPassCollection({
-      pensionPasses: [{ _id: "pp-2", name: "Maria" }],
+      items: [{ _id: "pp-2", name: "Maria" }],
     });
     expect(items[0]?.id).toBe("pp-2");
   });

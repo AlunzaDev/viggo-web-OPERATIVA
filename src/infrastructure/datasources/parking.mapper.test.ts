@@ -20,7 +20,7 @@ describe("parking.contract", () => {
 
   it("normalizes project collections", () => {
     const items = normalizeProjectCollection({
-      proyectos: [{ _id: "p1", nombre: "AKIA" }],
+      items: [{ _id: "p1", nombre: "AKIA" }],
     });
 
     expect(items).toHaveLength(1);

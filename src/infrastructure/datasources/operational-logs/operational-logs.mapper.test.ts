@@ -55,17 +55,12 @@ describe("operational-logs.contract", () => {
           createdAt: 123,
         },
       ],
-      pagination: {
-        page: 2,
-        limit: 20,
-        total: 25,
-        totalPages: 2,
-      },
+      total: 25,
       summary: {
         byKind: { event: 10, incident: 5 },
         bySeverity: { info: 7, warning: 6, critical: 2 },
       },
-    });
+    }, 2, 20);
 
     expect(result.page).toBe(2);
     expect(result.totalPages).toBe(2);

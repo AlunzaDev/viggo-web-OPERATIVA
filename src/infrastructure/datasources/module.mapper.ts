@@ -1,4 +1,4 @@
-import { extractNamedCollection, extractNamedEntity } from "../http/api-contracts";
+import { extractItems, extractNamedEntity } from "../http/api-contracts";
 
 export const normalizeModuleRecord = (
   data: { modulo?: unknown } | unknown,
@@ -7,4 +7,4 @@ export const normalizeModuleRecord = (
 };
 
 export const normalizeModuleCollection = (data: unknown): Record<string, unknown>[] =>
-  extractNamedCollection(data, "modulos").map((item) => normalizeModuleRecord(item));
+  extractItems(data).map((item) => normalizeModuleRecord(item));

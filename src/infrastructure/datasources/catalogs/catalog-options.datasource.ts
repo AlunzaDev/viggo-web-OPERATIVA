@@ -1,5 +1,5 @@
 import { api } from "../../http/axios.instance";
-import { asRecord, extractNamedCollection } from "../../http/api-contracts";
+import { asRecord, extractItems } from "../../http/api-contracts";
 
 export type CatalogOption = {
   id: string;
@@ -26,7 +26,7 @@ const normalizeNamedOption = (
 
 export const loadProjectOptions = async (): Promise<CatalogOption[]> => {
   const { data } = await api.get("/api/proyectos");
-  return extractNamedCollection(data, "proyectos")
+  return extractItems(data)
     .map((item) => normalizeNamedOption(item))
     .filter((item): item is CatalogOption => item !== null)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -34,7 +34,7 @@ export const loadProjectOptions = async (): Promise<CatalogOption[]> => {
 
 export const loadModuleOptions = async (): Promise<CatalogOption[]> => {
   const { data } = await api.get("/api/modulos");
-  return extractNamedCollection(data, "modulos")
+  return extractItems(data)
     .map((item) => normalizeNamedOption(item))
     .filter((item): item is CatalogOption => item !== null)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -42,7 +42,7 @@ export const loadModuleOptions = async (): Promise<CatalogOption[]> => {
 
 export const loadUserOptions = async (): Promise<CatalogOption[]> => {
   const { data } = await api.get("/api/usuarios");
-  return extractNamedCollection(data, "usuarios")
+  return extractItems(data)
     .map((item) => normalizeNamedOption(item, ["nombre", "apellido", "correo"]))
     .filter((item): item is CatalogOption => item !== null)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -50,7 +50,7 @@ export const loadUserOptions = async (): Promise<CatalogOption[]> => {
 
 export const loadPensionOptions = async (): Promise<CatalogOption[]> => {
   const { data } = await api.get("/api/pensiones");
-  return extractNamedCollection(data, "pensiones")
+  return extractItems(data)
     .map((item) => normalizeNamedOption(item))
     .filter((item): item is CatalogOption => item !== null)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -58,7 +58,7 @@ export const loadPensionOptions = async (): Promise<CatalogOption[]> => {
 
 export const loadPensionPassOptions = async (): Promise<CatalogOption[]> => {
   const { data } = await api.get("/api/pension-pass");
-  return extractNamedCollection(data, "pensionPasses")
+  return extractItems(data)
     .map((item) => normalizeNamedOption(item, ["name", "idPass"]))
     .filter((item): item is CatalogOption => item !== null)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));

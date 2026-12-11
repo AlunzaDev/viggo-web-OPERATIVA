@@ -1,12 +1,5 @@
 import { ApiError } from "../../domain/entities/api-error.entity";
 
-type PaginationPayload = {
-  total?: unknown;
-  page?: unknown;
-  limit?: unknown;
-  totalPages?: unknown;
-};
-
 const asRecord = (value: unknown): Record<string, unknown> | null =>
   typeof value === "object" && value !== null ? (value as Record<string, unknown>) : null;
 
@@ -32,40 +25,20 @@ export const extractNamedEntity = (
   return resolved;
 };
 
-export const extractNamedCollection = (
-  data: unknown,
-  collectionKey: string,
-): unknown[] => {
-  if (Array.isArray(data)) return data;
-  const source = asRecord(data);
-  if (!source) return [];
-  if (Array.isArray(source.items)) return source.items;
-  const legacy = source[collectionKey];
-  return Array.isArray(legacy) ? legacy : [];
+/** Items of a `{ items, total }` list response. */
+export const extractItems = (data: unknown): unknown[] => {
+  const items = asRecord(data)?.items;
+  return Array.isArray(items) ? items : [];
 };
 
-export const extractPaginatedCollection = (
-  data: unknown,
-  collectionKey: string,
-  fallbackPage = 1,
-  fallbackLimit = 20,
-) => {
-  const source = asRecord(data) ?? {};
-  const items = extractNamedCollection(data, collectionKey);
-  const pagination = asRecord(source.pagination);
+/** Total of a `{ items, total }` list response; the item count when it is missing. */
+export const extractTotal = (data: unknown): number => {
+  const total = asRecord(data)?.total;
+  return typeof total === "number" && Number.isFinite(total) ? total : extractItems(data).length;
+};
 
-  const normalizedPagination: Required<PaginationPayload> = {
-    total: pagination?.total ?? source.total ?? items.length,
-    page: pagination?.page ?? source.page ?? fallbackPage,
-    limit: pagination?.limit ?? source.limit ?? fallbackLimit,
-    totalPages: pagination?.totalPages ?? source.totalPages ?? 1,
-  };
-
-  return {
-    items,
-    total: Number(normalizedPagination.total),
-    page: Number(normalizedPagination.page),
-    limit: Number(normalizedPagination.limit),
-    totalPages: Number(normalizedPagination.totalPages),
-  };
+/** One page of a `{ items, total }` list response requested with `page` and `limit`. */
+export const extractPage = (data: unknown, page: number, limit: number) => {
+  const total = extractTotal(data);
+  return { items: extractItems(data), total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) };
 };

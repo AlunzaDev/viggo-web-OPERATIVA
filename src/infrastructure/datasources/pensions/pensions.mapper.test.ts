@@ -27,7 +27,7 @@ describe("pensions.contract", () => {
     });
 
     const page = normalizePensionsPage(
-      { pensiones: [{ _id: "p2", nombre: "Nocturna" }], total: 1 },
+      { items: [{ _id: "p2", nombre: "Nocturna" }], total: 1 },
       1,
       10,
     );

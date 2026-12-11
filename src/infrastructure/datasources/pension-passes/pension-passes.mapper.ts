@@ -1,4 +1,4 @@
-import { extractNamedCollection } from "../../http/api-contracts";
+import { extractItems } from "../../http/api-contracts";
 
 export type PensionPassRecord = {
   id: string;
@@ -69,7 +69,7 @@ export const normalizePensionPassRecord = (
 };
 
 export const normalizePensionPassCollection = (data: unknown) =>
-  extractNamedCollection(data, "pensionPasses").map((item) =>
+  extractItems(data).map((item) =>
     normalizePensionPassRecord(item),
   );
 

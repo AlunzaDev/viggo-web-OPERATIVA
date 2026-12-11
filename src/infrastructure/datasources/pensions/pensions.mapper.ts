@@ -1,4 +1,4 @@
-import { extractPaginatedCollection } from "../../http/api-contracts";
+import { extractPage } from "../../http/api-contracts";
 
 export type ValidezItem = {
   weekDay: number;
@@ -81,7 +81,7 @@ export const normalizePensionsPage = (
   page: number,
   pageSize: number,
 ) => {
-  const pageResult = extractPaginatedCollection(data, "pensiones", page, pageSize);
+  const pageResult = extractPage(data, page, pageSize);
   return {
     ...pageResult,
     items: pageResult.items.map((item) => normalizePensionRecord(item)),

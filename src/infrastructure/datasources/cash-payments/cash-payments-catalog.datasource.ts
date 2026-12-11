@@ -1,5 +1,5 @@
 import { api } from "../../http/axios.instance";
-import { extractNamedCollection } from "../../http/api-contracts";
+import { extractItems } from "../../http/api-contracts";
 import type {
   CashierOption,
   NamedOption,
@@ -24,7 +24,7 @@ export const loadCashPaymentsCatalog = async (): Promise<CashPaymentsCatalog> =>
     api.get<{ proyectos?: unknown[] } | unknown[]>("/api/proyectos"),
   ]);
 
-  const modules = extractNamedCollection(modulesResponse.data, "modulos");
+  const modules = extractItems(modulesResponse.data);
 
   const cashiers = modules
     .map((item) => {
@@ -41,7 +41,7 @@ export const loadCashPaymentsCatalog = async (): Promise<CashPaymentsCatalog> =>
         cashier.id.trim().length > 0 && cashier.identificador.trim().length > 0,
     );
 
-  const projectsRaw = extractNamedCollection(projectsResponse.data, "proyectos");
+  const projectsRaw = extractItems(projectsResponse.data);
 
   const projects = projectsRaw
     .map((item) => {

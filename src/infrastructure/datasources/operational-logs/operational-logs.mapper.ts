@@ -1,4 +1,4 @@
-import { asRecord, extractPaginatedCollection } from "../../http/api-contracts";
+import { asRecord, extractPage } from "../../http/api-contracts";
 import type {
   LogKind,
   LogScope,
@@ -86,7 +86,7 @@ export const normalizeOperationalLogsListResponse = (
   fallbackPage = 1,
   fallbackLimit = 20,
 ): OperationalLogsListResult => {
-  const collection = extractPaginatedCollection(data, "items", fallbackPage, fallbackLimit);
+  const collection = extractPage(data, fallbackPage, fallbackLimit);
   const payload = asRecord(data) ?? {};
 
   return {

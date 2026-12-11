@@ -1,5 +1,5 @@
 import { api } from "../../http/axios.instance";
-import { asRecord, extractPaginatedCollection } from "../../http/api-contracts";
+import { asRecord, extractPage } from "../../http/api-contracts";
 import {
   loadModuleOptions,
   loadPensionPassOptions,
@@ -66,12 +66,7 @@ export const loadReadonlyTicketsData = async (params: {
     loadUserOptions(),
   ]);
 
-  const pageResult = extractPaginatedCollection(
-    ticketsResponse.data,
-    "tickets",
-    params.page,
-    params.limit,
-  );
+  const pageResult = extractPage(ticketsResponse.data, params.page, params.limit);
 
   const rows = pageResult.items.map((value) => {
     const item = toRecord(value);
@@ -111,12 +106,7 @@ export const loadReadonlyPensionMovesData = async (params: {
     loadPensionPassOptions(),
   ]);
 
-  const pageResult = extractPaginatedCollection(
-    movesResponse.data,
-    "pensionMoves",
-    params.page,
-    params.limit,
-  );
+  const pageResult = extractPage(movesResponse.data, params.page, params.limit);
 
   const rows = pageResult.items.map((value) => {
     const item = toRecord(value);
@@ -143,7 +133,7 @@ export const loadReadonlyPaymentsData = async (params: {
   to?: number;
 }) => {
   const { data } = await api.get("/api/payments/history", { params });
-  const pageResult = extractPaginatedCollection(data, "payments", params.page, params.limit);
+  const pageResult = extractPage(data, params.page, params.limit);
 
   const rows = pageResult.items.map((value) => {
     const item = toRecord(value);
