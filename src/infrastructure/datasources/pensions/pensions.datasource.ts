@@ -1,9 +1,5 @@
 import { api } from "../../http/axios.instance";
-import {
-  buildPensionPayload,
-  normalizePensionsPage,
-  type PensionForm,
-} from "./pensions.mapper";
+import { normalizePensionsPage } from "./pensions.mapper";
 
 export const loadPensionsPage = async (
   page: number,
@@ -20,25 +16,3 @@ export const loadPensionsPage = async (
 
   return normalizePensionsPage(response.data, page, pageSize);
 };
-
-export const savePension = async (
-  form: PensionForm,
-  editingId?: string | null,
-) => {
-  const payload = buildPensionPayload(form);
-
-  if (editingId) {
-    await api.patch(`/api/pensiones/${editingId}`, payload);
-    return;
-  }
-
-  await api.post("/api/pensiones", payload);
-};
-
-export const updatePensionStatus = async (
-  pensionId: string,
-  form: PensionForm,
-) => {
-  await api.patch(`/api/pensiones/${pensionId}`, buildPensionPayload(form));
-};
-
