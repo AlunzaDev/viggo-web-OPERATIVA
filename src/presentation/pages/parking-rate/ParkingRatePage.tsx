@@ -98,13 +98,15 @@ export function ParkingRatePage() {
     if (!confirmed) return;
     setSaving(true); setError(null);
     try {
-      const state = await saveParkingRate(draft.rules);
+      const state = await saveParkingRate(draft.rules, current?.tarifa?.version ?? 0);
       resource.setData((previous) => ({ state, history: previous?.history ?? [] }));
       setForm(null);
       const nextHistory = await getParkingRateHistory();
       resource.setData((previous) => ({ state: previous?.state ?? state, history: nextHistory }));
     } catch (saveError) {
       setError(errorMessage(saveError, "No se pudo guardar la tarifa"));
+      // If someone saved another version, show it; the draft stays to review and save again.
+      void resource.reload();
     } finally {
       setSaving(false);
     }

@@ -32,8 +32,9 @@ export const getParkingRate = async (): Promise<ParkingRateState> => {
   return data as ParkingRateState;
 };
 
-export const saveParkingRate = async (rules: ParkingRateRules): Promise<ParkingRateState> => {
-  const { data } = await api.put("/api/tarifa", rules);
+/** `expectedVersion`: version the form started from (0: none yet); a newer one saved meanwhile answers 409. */
+export const saveParkingRate = async (rules: ParkingRateRules, expectedVersion?: number): Promise<ParkingRateState> => {
+  const { data } = await api.put("/api/tarifa", { ...rules, expectedVersion });
   return data as ParkingRateState;
 };
 
