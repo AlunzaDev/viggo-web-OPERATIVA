@@ -15,9 +15,9 @@ export const HEARTBEAT_MAP_DEFAULT_ZOOM = 5.5;
 export const HEARTBEAT_MAP_PROJECT_MAX_ZOOM = 18;
 
 const getMarkerTone = (value: DeviceHeartbeatStatus) => {
-  if (value === "online") return "#1f9d63";
-  if (value === "offline") return "#c44747";
-  return "#d59b28";
+  if (value === "online") return "var(--viggo-status-text-success)";
+  if (value === "offline") return "var(--viggo-status-text-danger)";
+  return "var(--viggo-status-text-warning)";
 };
 
 const getPopupTone = (tone: DeviceHeartbeatStatus) => {

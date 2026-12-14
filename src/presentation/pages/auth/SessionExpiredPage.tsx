@@ -1,8 +1,8 @@
+import { ParkingMergeGame } from "@alunzadev/viggo-ui/games";
 import { useEffect, useState } from "react";
 import { FiLogIn, FiPlay } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { applyTheme, resolveInitialTheme, type ThemeMode } from "../../../config/theme-mode";
-import { ParkingMergeGame } from "../../components/auth/ParkingMergeGame";
 import { useAuth } from "../../context/auth/useAuth";
 import { browserStorage, storageKeys } from "../../di/storage";
 import "../../styles/auth/SessionExpiredPage.css";

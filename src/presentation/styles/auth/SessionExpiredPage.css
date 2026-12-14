@@ -342,10 +342,6 @@
   border-radius: 10px;
 }
 
-.session-expired-game-shell .barrier-blaster-stats {
-  margin-top: 0;
-}
-
 @media (max-width: 520px) {
   .session-expired-card {
     padding: 1.6rem 1.2rem;
@@ -362,10 +358,6 @@
     right: 10px;
     width: auto;
     padding: 8px 10px;
-  }
-
-  .session-expired-game-shell .barrier-blaster-stats {
-    margin-top: 0;
   }
 
   .session-expired-game-shell {
