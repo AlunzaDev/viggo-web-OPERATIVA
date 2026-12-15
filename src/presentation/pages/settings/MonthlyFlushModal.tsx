@@ -1,5 +1,5 @@
 import { BaseModalWrapper, Button, ScreenLoader } from "@alunzadev/viggo-ui";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { FaCalendarAlt, FaChevronDown, FaClock } from "react-icons/fa";
 import type { MonthlyFlushHistoryItem } from "../../di/monthly-flush";
 import "../../styles/settings/settings-modals.css";
@@ -86,6 +86,7 @@ export function MonthlyFlushModal({
   onRunManual,
   onSave,
 }: MonthlyFlushModalProps) {
+  const titleId = useId();
   const [isDaysPickerOpen, setIsDaysPickerOpen] = useState(false);
   const [isTimePickerOpen, setIsTimePickerOpen] = useState(false);
 
@@ -112,10 +113,11 @@ export function MonthlyFlushModal({
         isSubmitting={isSaving || isRunningManual}
         className="settings-monthly-flush-modal"
         showCloseButton
+        labelledBy={titleId}
       >
         {isRunningManual ? <ScreenLoader label="limpieza mensual" fullscreen={false} registerPageLoading={false} /> : null}
         <div className="settings-monthly-flush-modal__content" hidden={isRunningManual}>
-          <h2 className="modal-form-title">Limpieza mensual</h2>
+          <h2 id={titleId} className="modal-form-title">Limpieza mensual</h2>
 
           {error ? (
             <div className="modal-form-error" role="alert">

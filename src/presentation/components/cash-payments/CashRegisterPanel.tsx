@@ -277,6 +277,7 @@ export function CashRegisterPanel({
             onClose={() => setIsCutModalOpen(false)}
             isSubmitting={loading}
             className="cash-register-cut-modal"
+            label="Contar efectivo y cerrar turno"
           >
                 <header className="cash-register-cut-modal__header">
                   <div>
