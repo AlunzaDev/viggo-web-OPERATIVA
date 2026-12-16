@@ -83,9 +83,11 @@ export function SettingsPage() {
   const [monthlyFlushPartialDays, setMonthlyFlushPartialDays] = useState<number[]>([]);
   const [monthlyFlushHour, setMonthlyFlushHour] = useState("02");
   const [monthlyFlushMinute, setMonthlyFlushMinute] = useState("00");
+  // Defaults to the previous month (December of last year in January).
   const [manualMonth, setManualMonth] = useState(() => {
     const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth()).padStart(2, "0")}`;
+    const previous = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    return `${previous.getFullYear()}-${String(previous.getMonth() + 1).padStart(2, "0")}`;
   });
 
   const runtimeTheme = resolveThemeForRuntime(theme);

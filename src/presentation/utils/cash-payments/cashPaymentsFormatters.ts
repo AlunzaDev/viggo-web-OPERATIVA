@@ -165,8 +165,16 @@ export const getDenominationCountTotal = (lines: CashRegisterDenominationLine[])
       .toFixed(2),
   );
 
+/** A check of the cash flow failed; its message is written for the cashier. */
+export class CashFlowValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "CashFlowValidationError";
+  }
+}
+
 export const getErrorMessage = (error: unknown, fallback: string) =>
-  error instanceof ApiError ? error.message : fallback;
+  error instanceof ApiError || error instanceof CashFlowValidationError ? error.message : fallback;
 
 export const getCashPaymentFlowStorageKey = () => {
   if (typeof window === "undefined") {

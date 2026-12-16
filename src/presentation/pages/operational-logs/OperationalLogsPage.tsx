@@ -254,7 +254,11 @@ export function OperationalLogsPage() {
 
       <CrudActionsIsland
         searchValue={search}
-        onSearchChange={(event) => setSearch(event.target.value)}
+        onSearchChange={(event) => {
+          setSearch(event.target.value);
+          setAppliedSearch(event.target.value.trim());
+          setPage(1);
+        }}
         onSearchClear={() => {
           setSearch("");
           setAppliedSearch("");

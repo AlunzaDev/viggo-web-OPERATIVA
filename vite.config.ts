@@ -143,7 +143,7 @@ export default defineConfig(({ mode }) => {
         exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.d.ts", "src/test/**"],
         reporter: ["text-summary", "html"],
         // Line coverage floor: raise it when coverage goes up, never lower it to pass a task.
-        thresholds: { lines: 45 },
+        thresholds: { lines: 68 },
       },
     },
     build: {

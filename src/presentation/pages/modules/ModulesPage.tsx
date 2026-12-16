@@ -207,12 +207,21 @@ export function ModulesPage() {
     });
   };
 
+  // useModules already shows the error of a binding action; it is caught here so it is not left unhandled.
+  const runBindingAction = async (action: () => Promise<unknown>) => {
+    try {
+      await action();
+    } catch {
+      // Shown by useModules.
+    }
+  };
+
   const handleApproveBinding = async (
     item: ModuleEntity,
     request: ModuleDeviceBindingRequest,
   ) => {
     if (!window.confirm(`Aprobar la huella pendiente de "${item.nombre}"?`)) return;
-    await approveDeviceBinding(item.id, request.fingerprint);
+    await runBindingAction(() => approveDeviceBinding(item.id, request.fingerprint));
   };
 
   const handleRejectBinding = async (
@@ -220,12 +229,12 @@ export function ModulesPage() {
     request: ModuleDeviceBindingRequest,
   ) => {
     if (!window.confirm(`Rechazar la huella pendiente de "${item.nombre}"?`)) return;
-    await rejectDeviceBinding(item.id, request.fingerprint);
+    await runBindingAction(() => rejectDeviceBinding(item.id, request.fingerprint));
   };
 
   const handleResetBinding = async (item: ModuleEntity) => {
     if (!window.confirm(`Desvincular el equipo autorizado de "${item.nombre}"?`)) return;
-    await resetDeviceBinding(item.id);
+    await runBindingAction(() => resetDeviceBinding(item.id));
   };
 
   const handleReopenBinding = async (
@@ -233,7 +242,7 @@ export function ModulesPage() {
     request: ModuleDeviceBindingRequest,
   ) => {
     if (!window.confirm(`Regresar la solicitud de "${item.nombre}" a pendiente?`)) return;
-    await reopenDeviceBinding(item.id, request.fingerprint);
+    await runBindingAction(() => reopenDeviceBinding(item.id, request.fingerprint));
   };
 
   const handleResolveRemoteSupportDevice = async (item: ModuleEntity) => {

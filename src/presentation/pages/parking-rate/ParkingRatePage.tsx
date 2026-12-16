@@ -1,4 +1,4 @@
-import { confirmViggo, InfoChip, PageHeader } from "@alunzadev/viggo-ui";
+import { confirmViggo, InfoChip, PageHeader, showViggoToast } from "@alunzadev/viggo-ui";
 import { useEffect, useMemo, useState } from "react";
 import { FaCalculator, FaHistory, FaSave, FaTags } from "react-icons/fa";
 import { hasModuleAccess } from "../../../domain/entities/module-access.entity";
@@ -101,6 +101,7 @@ export function ParkingRatePage() {
       const state = await saveParkingRate(draft.rules, current?.tarifa?.version ?? 0);
       resource.setData((previous) => ({ state, history: previous?.history ?? [] }));
       setForm(null);
+      void showViggoToast("success", "Tarifa guardada", "La nueva tarifa ya está vigente.");
       const nextHistory = await getParkingRateHistory();
       resource.setData((previous) => ({ state: previous?.state ?? state, history: nextHistory }));
     } catch (saveError) {
