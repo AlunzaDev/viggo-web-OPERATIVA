@@ -44,14 +44,7 @@ export const resolveQrFlow = async (input: {
     input.qrValue.trim(),
   );
 
-  if (activeSession) {
-    return {
-      ticket,
-      session: activeSession,
-      successMessage: "Se recupero un cobro activo para este boleto.",
-    };
-  }
-
+  // The API decides whether an active session can be reused at this register, so it is always asked.
   if (!ticket.pagado && input.selectedCashierId && input.activeShiftDetail) {
     const startedSession = await startCashTicketSession(
       ticket.id,
@@ -61,7 +54,18 @@ export const resolveQrFlow = async (input: {
     return {
       ticket,
       session: startedSession,
-      successMessage: "Boleto validado y cobro iniciado automaticamente.",
+      successMessage:
+        startedSession.id === activeSession?.id
+          ? "Se recupero un cobro activo para este boleto."
+          : "Boleto validado y cobro iniciado automaticamente.",
+    };
+  }
+
+  if (activeSession) {
+    return {
+      ticket,
+      session: activeSession,
+      successMessage: "Se recupero un cobro activo para este boleto.",
     };
   }
 

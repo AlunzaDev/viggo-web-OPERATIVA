@@ -85,10 +85,13 @@ describe("CashCheckoutPage", () => {
 
   it("recupera el cobro que ya estaba abierto para el boleto", async () => {
     answerCashApi({
-      post: (url) =>
-        url === "/api/cash-payments/tickets/resolve-qr"
-          ? { data: { ticket: ticket(), activeSession: session({ amountReceived: 20 }) } }
-          : undefined,
+      post: (url) => {
+        if (url === "/api/cash-payments/tickets/resolve-qr") {
+          return { data: { ticket: ticket(), activeSession: session({ amountReceived: 20 }) } };
+        }
+        if (url === "/api/cash-payments/tickets/ticket-1/start") return { data: { session: session({ amountReceived: 20 }) } };
+        return undefined;
+      },
     });
     const { user } = renderCheckout();
 
@@ -96,6 +99,50 @@ describe("CashCheckoutPage", () => {
 
     expect(await screen.findByText("Se recupero un cobro activo para este boleto.")).toBeInTheDocument();
     expect(screen.getByText(/por cobrar/)).toHaveTextContent("Faltan $20.00 por cobrar.");
+    expect(postsTo("/api/cash-payments/tickets/ticket-1/start")[0][1]).toEqual({ moduloId: "pos-1" });
+  });
+
+  it("si la API reemplaza el cobro abierto, usa el nuevo", async () => {
+    answerCashApi({
+      post: (url) => {
+        if (url === "/api/cash-payments/tickets/resolve-qr") {
+          return { data: { ticket: ticket(), activeSession: session({ id: "session-old" }) } };
+        }
+        if (url === "/api/cash-payments/tickets/ticket-1/start") return { data: { session: session() } };
+        return undefined;
+      },
+    });
+    const { user } = renderCheckout();
+
+    await scan(user);
+
+    expect(await screen.findByText("Boleto validado y cobro iniciado automaticamente.")).toBeInTheDocument();
+    expect(postsTo("/api/cash-payments/tickets/ticket-1/start")).toHaveLength(1);
+  });
+
+  it("muestra el conflicto cuando el boleto se cobra en otra caja", async () => {
+    answerCashApi({
+      post: (url) => {
+        if (url === "/api/cash-payments/tickets/resolve-qr") {
+          return { data: { ticket: ticket(), activeSession: session({ moduloId: "pos-2" }) } };
+        }
+        if (url === "/api/cash-payments/tickets/ticket-1/start") {
+          throw new ApiError({
+            message: "Este boleto ya se esta cobrando en otra caja",
+            code: "CASH_SESSION_IN_OTHER_POS",
+            statusCode: 409,
+            details: { moduloId: "pos-2" },
+          });
+        }
+        return undefined;
+      },
+    });
+    const { user } = renderCheckout();
+
+    await scan(user);
+
+    expect(await screen.findByText("Este boleto ya se esta cobrando en otra caja")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Confirmar efectivo" })).not.toBeInTheDocument();
   });
 
   it("sin QR pide capturarlo y no llama a la API", async () => {
@@ -166,6 +213,7 @@ describe("CashCheckoutPage", () => {
         if (url === "/api/cash-payments/tickets/resolve-qr") {
           return { data: { ticket: ticket(), activeSession: session({ amountReceived: 20 }) } };
         }
+        if (url === "/api/cash-payments/tickets/ticket-1/start") return { data: { session: session({ amountReceived: 20 }) } };
         if (url === "/api/cash-payments/sessions/session-1/cancel") return { data: { session: session({ status: "cancelled" }) } };
         return undefined;
       },
