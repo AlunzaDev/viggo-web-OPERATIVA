@@ -388,6 +388,7 @@ export function DeviceHeartbeatPage() {
 
       const marker = L.marker([item.lat, item.lng], {
         icon: createHeartbeatMapMarkerIcon(item.tone, item.meta.includes("·")),
+        title: `Dispositivo ${item.label}`,
         zIndexOffset: 1000,
       })
         .bindPopup(

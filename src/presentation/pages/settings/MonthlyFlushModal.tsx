@@ -359,6 +359,7 @@ export function MonthlyFlushModal({
                     <div className="settings-monthly-flush-modal__manual-controls">
                       <input
                         type="month"
+                        aria-label="Mes para limpieza manual"
                         value={manualMonth}
                         max={manualMonthMax}
                         onChange={(event) => onManualMonthChange(event.target.value)}

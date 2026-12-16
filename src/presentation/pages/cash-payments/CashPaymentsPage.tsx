@@ -28,11 +28,16 @@ export function CashPaymentsPage({
   return (
     <section className="cash-payments-page">
       {activeTab === "checkout" && flow.isShiftRequiredForCheckout ? (
-        <div className="cash-payments-page-lock" role="alertdialog" aria-modal="true">
+        <div
+          className="cash-payments-page-lock"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="cash-payments-shift-required-title"
+        >
           <div className="cash-payments-page-lock__backdrop" />
           <div className="cash-payments-page-lock__card">
             <span className="cash-payments-page-lock__badge">Turno requerido</span>
-            <h2>No puedes cobrar todavia</h2>
+            <h2 id="cash-payments-shift-required-title">No puedes cobrar todavia</h2>
             <p>
               La caja seleccionada no tiene un turno abierto. Abre primero el turno en{" "}
               <strong>{flow.selectedCashier?.identificador ?? "la POS seleccionada"}</strong>{" "}

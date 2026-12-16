@@ -340,15 +340,6 @@ export function OperationalLogsPage() {
             <article
               key={item.id}
               className={`operational-log-card is-${item.severity}`}
-              role="button"
-              tabIndex={0}
-              onClick={() => setSelectedLog(item)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  setSelectedLog(item);
-                }
-              }}
             >
               <header className="operational-log-card__header">
                 <div className="operational-log-card__title">
