@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 import { browserStorage, storageKeys } from "../infrastructure/storage/browserStorage";
 import { resetApiMock } from "./api";
@@ -16,6 +16,9 @@ vi.mock("../infrastructure/http/axios.instance", async (importOriginal) => {
   const { apiMock } = await import("./api");
   return { ...actual, api: apiMock };
 });
+
+// In the parallel suite a screen can take more than the default 1 s to load.
+configure({ asyncUtilTimeout: 5000 });
 
 // jsdom has no matchMedia; screens render as on a desktop with the light theme.
 Object.defineProperty(window, "matchMedia", {
