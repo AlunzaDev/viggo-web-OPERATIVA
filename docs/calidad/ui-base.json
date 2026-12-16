@@ -5,17 +5,9 @@
   "hexEnCodigo": 0,
   "estilosEnLinea": 1,
   "portalesPropios": 0,
-  "archivosGrandes": 5,
-  "archivoMasGrande": 1046,
+  "archivosGrandes": 3,
+  "archivoMasGrande": 537,
   "archivosMasGrandes": [
-    {
-      "archivo": "src/presentation/pages/device-heartbeat/DeviceHeartbeatPage.tsx",
-      "lineas": 1046
-    },
-    {
-      "archivo": "src/presentation/hooks/cash-payments/useCashPaymentsFlow.ts",
-      "lineas": 700
-    },
     {
       "archivo": "src/domain/entities/module.entity.ts",
       "lineas": 537
@@ -27,6 +19,14 @@
     {
       "archivo": "src/presentation/pages/settings/SettingsPage.tsx",
       "lineas": 520
+    },
+    {
+      "archivo": "src/presentation/pages/settings/MonthlyFlushModal.tsx",
+      "lineas": 479
+    },
+    {
+      "archivo": "src/presentation/pages/modules/ModulesPage.tsx",
+      "lineas": 470
     }
   ]
 }

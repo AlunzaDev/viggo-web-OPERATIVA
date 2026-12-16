@@ -86,12 +86,6 @@ export const getFilteredHeartbeatModules = (
     return resolveHeartbeatStatus(module.deviceRuntime) === statusFilter;
   });
 
-export const getHeartbeatSelectedModule = (
-  modules: ModuleEntity[],
-  selectedModuleId: string | null,
-) =>
-  modules.find((module) => module.id === selectedModuleId) ?? modules[0] ?? null;
-
 export const getHeartbeatDetailModule = (
   modules: ModuleEntity[],
   detailModuleId: string | null,
