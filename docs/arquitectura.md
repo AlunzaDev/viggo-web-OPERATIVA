@@ -72,6 +72,44 @@ npm test            # vitest
 npm run build
 ```
 
+## Pruebas
+
+Dos grupos en `vite.config.ts`:
+- **logica:** `*.test.ts` en Node. Reglas, mappers, datasources (simulando `api` con `vi.mock`), servicios. Los hooks que necesitan el DOM lo piden con `// @vitest-environment jsdom`.
+- **pantallas:** `*.test.tsx` en jsdom con Testing Library, `user-event` y jest-dom (`src/test/setup.ts`). Límite de 15 s por prueba.
+
+Para correr un grupo: `npx vitest run --project pantallas`.
+
+En el grupo de pantallas, `src/test/setup.ts` deja listo para cada prueba:
+- `api` (axios) reemplazado por `apiMock` (`src/test/api.ts`): ninguna llamada sale a la red y la que no se responde queda pendiente. Se responde con `apiMock.get.mockResolvedValueOnce({ data })` o `mockRejectedValueOnce(error)`.
+- Las alertas de viggo-ui (`confirmViggo`, `alertViggo`, `promptViggo`, `showCopyableViggo`, `showViggoToast`) son dobles en `dialogs` (`src/test/dialogs.ts`). Las confirmaciones (también `window.confirm`) aceptan; `answerConfirm(false)` las cancela.
+- Los avisos que viggo-ui da con `useViggoNotify` llegan a `dialogs.showViggoToast`, porque `renderWithProviders` monta `ViggoFeedbackProvider` con ese doble.
+- `matchMedia` responde como escritorio, y el storage local y de sesión se limpia después de cada prueba.
+
+Algunos modales de viggo-ui preguntan con un SweetAlert propio que no pasa por los dobles. Se acepta con `acceptSweetAlert(user, "Sí, guardar")` de `src/test/dialogs.ts`, que además lo retira: en jsdom su animación de cierre nunca termina y la página quedaría oculta (`aria-hidden`).
+
+Ayudantes:
+
+```tsx
+import { renderWithProviders } from "../../../test/render";
+import { testUsers } from "../../../test/users";
+
+const { user, currentLocation } = renderWithProviders(<PensionsPage />, {
+  route: "/pensiones",
+  auth: testUsers.withModules("pensions"), // sin auth: no hay sesión
+});
+await user.click(screen.getByRole("button", { name: "Buscar" }));
+expect(currentLocation()).toBe("/pensiones");
+```
+
+- `renderWithProviders(ui, { route, path, auth })` monta router, sesión y título de página. `path` sirve para pantallas que leen parámetros (`"/projects/:projectId/modulos"`). Para probar el ruteo, `ui` es `<AppRouter />`.
+- `renderHookWithProviders(hook, opciones)` hace lo mismo para hooks.
+- `buildTestUser(rol, cambios)`, `testUsers.superAdmin()` y `testUsers.withModules(...módulos)` arman usuarios con la forma que guarda la sesión (con acceso a `OPERATIVE_WEB`).
+
+`InstallationGate` envuelve a toda la app y no pasa por el router: se prueba por separado (`InstallationGate.test.tsx`), respondiendo `/api/installation/status`.
+
+La cobertura que se sigue es la de líneas. El piso está en `coverage.thresholds.lines`: se sube cuando sube la cobertura y nunca se baja para que pase una tarea. Buena parte viene de `AppRouter.test.tsx`, que monta todas las páginas; las pruebas de cada pantalla son las que comprueban su comportamiento.
+
 ## Componentes de UI y chequeo de calidad
 
 La pieza adecuada para cada caso se consulta en la [guía de componentes de viggo-ui](https://github.com/AlunzaDev/viggo-ui/blob/main/docs/componentes-ui.md).

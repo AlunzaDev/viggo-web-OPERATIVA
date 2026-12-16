@@ -120,13 +120,30 @@ export default defineConfig(({ mode }) => {
       strictPort: true,
     },
     test: {
+      // Logic runs in Node; screens (*.test.tsx) run in jsdom with Testing Library.
+      projects: [
+        {
+          extends: true,
+          test: { name: "logica", include: ["src/**/*.test.ts"], environment: "node" },
+        },
+        {
+          extends: true,
+          test: {
+            name: "pantallas",
+            include: ["src/**/*.test.tsx"],
+            environment: "jsdom",
+            setupFiles: ["src/test/setup.ts"],
+            testTimeout: 15_000,
+          },
+        },
+      ],
       coverage: {
         provider: "v8",
         include: ["src/**/*.{ts,tsx}"],
-        exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.d.ts"],
+        exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.d.ts", "src/test/**"],
         reporter: ["text-summary", "html"],
         // Line coverage floor: raise it when coverage goes up, never lower it to pass a task.
-        thresholds: { lines: 13 },
+        thresholds: { lines: 45 },
       },
     },
     build: {
