@@ -391,7 +391,7 @@
   padding: 10px 12px;
   border: 1px solid rgba(17, 32, 58, 0.12);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.94);
+  background: color-mix(in srgb, var(--viggo-background-raised) 94%, transparent);
   box-shadow: 0 16px 34px rgba(10, 22, 40, 0.12);
   backdrop-filter: blur(14px);
 }
@@ -400,7 +400,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #33415d;
+  color: var(--viggo-text);
   font-size: 0.84rem;
   font-weight: 800;
 }
@@ -413,15 +413,15 @@
 }
 
 .device-heartbeat-map-legend .is-online {
-  background: #1f9d63;
+  background: var(--viggo-status-text-success);
 }
 
 .device-heartbeat-map-legend .is-offline {
-  background: #c44747;
+  background: var(--viggo-status-text-danger);
 }
 
 .device-heartbeat-map-legend .is-pending {
-  background: #d59b28;
+  background: var(--viggo-status-text-warning);
 }
 
 .device-heartbeat-map-marker-wrap {

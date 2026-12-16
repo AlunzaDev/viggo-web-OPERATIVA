@@ -1,8 +1,8 @@
 import { Component, type ReactNode } from "react";
 import { FiAlertTriangle, FiRefreshCw, FiServer } from "react-icons/fi";
-import backendDownBackground from "../../../assets/images/fondobackenddown.png";
 import { checkBackendAvailability } from "../../di/http";
 import { browserStorage, storageKeys } from "../../di/storage";
+import "./AppErrorBoundary.css";
 
 const BACKEND_OUTAGE_MAX_RELOAD_ATTEMPTS = 5;
 const BACKEND_OUTAGE_AUTO_RELOAD_DELAY_MS = 1_500;
@@ -283,179 +283,37 @@ export class AppErrorBoundary extends Component<
           : "El sistema de este estacionamiento no responde. Vamos a recargar la página para intentar reconectar."
         : "Recarga la página o intenta de nuevo en unos momentos.";
       const Icon = isBackendOutage ? FiServer : FiAlertTriangle;
-      const backgroundImage = isBackendOutage
-        ? `url(${backendDownBackground})`
-        : "radial-gradient(circle at 18% 18%, rgba(235, 87, 87, 0.16), transparent 28%), linear-gradient(135deg, var(--viggo-background) 0%, var(--viggo-background-raised) 100%)";
 
       return (
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "24px",
-            position: "relative",
-            overflow: "hidden",
-            backgroundColor: "var(--viggo-background)",
-            color: "var(--text)",
-          }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: "-28px",
-              backgroundImage,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              filter: isBackendOutage ? "blur(10px) saturate(1.22)" : "none",
-              transform: "scale(1.03)",
-              opacity: isBackendOutage ? 0.86 : 1,
-            }}
-          />
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(135deg, rgba(10, 18, 16, 0.68) 0%, rgba(16, 34, 24, 0.52) 42%, rgba(102, 212, 61, 0.18) 100%)",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(circle at 76% 22%, rgba(102, 212, 61, 0.26), transparent 30%), radial-gradient(circle at 18% 86%, rgba(86, 179, 51, 0.18), transparent 34%)",
-            }}
-          />
-          <div
-            style={{
-              position: "relative",
-              zIndex: 1,
-              width: "min(100%, 680px)",
-              padding: "clamp(24px, 5vw, 44px)",
-              borderRadius: "8px",
-              background: "rgba(14, 20, 18, 0.76)",
-              backdropFilter: "blur(22px) saturate(160%)",
-              WebkitBackdropFilter: "blur(22px) saturate(160%)",
-              border: "1px solid rgba(102, 212, 61, 0.34)",
-              boxShadow: "0 28px 70px rgba(0, 0, 0, 0.34)",
-              textAlign: "center",
-              color: "rgba(255, 255, 255, 0.94)",
-            }}
-          >
-            <div
-              style={{
-                width: "72px",
-                height: "72px",
-                display: "grid",
-                placeItems: "center",
-                margin: "0 auto 20px",
-                borderRadius: "50%",
-                background: isBackendOutage ? "rgba(102, 212, 61, 0.16)" : "var(--viggo-status-danger-soft)",
-                color: isBackendOutage ? "var(--viggo-color-primary)" : "var(--viggo-status-danger)",
-                border: isBackendOutage ? "1px solid rgba(102, 212, 61, 0.42)" : "none",
-                boxShadow: isBackendOutage ? "0 0 34px rgba(102, 212, 61, 0.24)" : "none",
-              }}
-            >
+        <div className={`app-error-boundary${isBackendOutage ? " is-outage" : ""}`}>
+          <div aria-hidden="true" className="app-error-boundary__background" />
+          <div aria-hidden="true" className="app-error-boundary__tint" />
+          <div aria-hidden="true" className="app-error-boundary__glow" />
+          <div className="app-error-boundary__card">
+            <div className="app-error-boundary__icon">
               <Icon size={36} strokeWidth={2.2} />
             </div>
-            <p
-              style={{
-                margin: "0 0 10px",
-                fontSize: "12px",
-                fontWeight: 800,
-                letterSpacing: "0",
-                textTransform: "uppercase",
-                color: isBackendOutage ? "var(--viggo-color-primary)" : "var(--viggo-status-danger)",
-              }}
-            >
+            <p className="app-error-boundary__eyebrow">
               {isBackendOutage ? "Operacion detenida" : "Error de aplicacion"}
             </p>
-            <h1
-              style={{
-                margin: "0 0 12px",
-                fontSize: "clamp(30px, 6vw, 46px)",
-                lineHeight: 1.05,
-                letterSpacing: "0",
-              }}
-            >
-              {title}
-            </h1>
-            <p
-              style={{
-                margin: "0 auto 18px",
-                maxWidth: "560px",
-                fontSize: "16px",
-                lineHeight: 1.6,
-                color: "rgba(255, 255, 255, 0.76)",
-              }}
-            >
-              {description}
-            </p>
-            <p
-              style={{
-                margin: "0 auto 28px",
-                maxWidth: "560px",
-                padding: "12px 14px",
-                borderRadius: "8px",
-                background: "rgba(255, 255, 255, 0.08)",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "rgba(255, 255, 255, 0.78)",
-                fontSize: "14px",
-                lineHeight: 1.5,
-              }}
-            >
-              {this.state.message}
-            </p>
+            <h1 className="app-error-boundary__title">{title}</h1>
+            <p className="app-error-boundary__description">{description}</p>
+            <p className="app-error-boundary__message">{this.state.message}</p>
             <button
               type="button"
+              className="app-error-boundary__retry"
               onClick={() => void this.handleRetry()}
               disabled={this.state.isRetrying}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                border: "1px solid rgba(102, 212, 61, 0.74)",
-                background: "linear-gradient(135deg, var(--viggo-color-primary), var(--viggo-color-primary-strong))",
-                color: "var(--viggo-text-on-primary)",
-                borderRadius: "8px",
-                padding: "11px 16px",
-                fontWeight: 800,
-                cursor: this.state.isRetrying ? "wait" : "pointer",
-                opacity: this.state.isRetrying ? 0.78 : 1,
-              }}
             >
               <FiRefreshCw size={17} />
               {this.state.isRetrying ? "Verificando..." : "Reintentar conexion"}
             </button>
             {this.state.retryMessage ? (
-              <p
-                role="status"
-                style={{
-                  marginBottom: 0,
-                  marginTop: "14px",
-                  color: "rgba(255, 255, 255, 0.72)",
-                  fontSize: "13px",
-                  fontWeight: 700,
-                }}
-              >
+              <p role="status" className="app-error-boundary__retry-message">
                 {this.state.retryMessage}
               </p>
             ) : null}
-            <p
-              style={{
-                marginBottom: 0,
-                marginTop: this.state.retryMessage ? "10px" : "18px",
-                color: "rgba(255, 255, 255, 0.58)",
-                fontSize: "13px",
-              }}
-            >
+            <p className="app-error-boundary__hint">
               Si persiste, revisa el backend o contacta al equipo de soporte.
             </p>
           </div>

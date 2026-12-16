@@ -1,0 +1,160 @@
+.app-error-boundary {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--viggo-background);
+  color: var(--text);
+}
+
+.app-error-boundary__background {
+  position: absolute;
+  inset: -28px;
+  background-image:
+    radial-gradient(circle at 18% 18%, rgb(235 87 87 / 16%), transparent 28%),
+    linear-gradient(135deg, var(--viggo-background) 0%, var(--viggo-background-raised) 100%);
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
+}
+
+.app-error-boundary.is-outage .app-error-boundary__background {
+  background-image: url("../../../assets/images/fondobackenddown.png");
+  filter: blur(10px) saturate(1.22);
+  opacity: 0.86;
+}
+
+.app-error-boundary__tint,
+.app-error-boundary__glow {
+  position: absolute;
+  inset: 0;
+}
+
+.app-error-boundary__tint {
+  background: linear-gradient(
+    135deg,
+    rgb(10 18 16 / 68%) 0%,
+    rgb(16 34 24 / 52%) 42%,
+    rgb(102 212 61 / 18%) 100%
+  );
+}
+
+.app-error-boundary__glow {
+  background:
+    radial-gradient(circle at 76% 22%, rgb(102 212 61 / 26%), transparent 30%),
+    radial-gradient(circle at 18% 86%, rgb(86 179 51 / 18%), transparent 34%);
+}
+
+.app-error-boundary__card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 680px);
+  padding: clamp(24px, 5vw, 44px);
+  border-radius: 8px;
+  background: rgb(14 20 18 / 76%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgb(102 212 61 / 34%);
+  box-shadow: 0 28px 70px rgb(0 0 0 / 34%);
+  text-align: center;
+  color: rgb(255 255 255 / 94%);
+}
+
+.app-error-boundary__icon {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--viggo-status-danger-soft);
+  color: var(--viggo-status-danger);
+}
+
+.app-error-boundary.is-outage .app-error-boundary__icon {
+  background: rgb(102 212 61 / 16%);
+  color: var(--viggo-color-primary);
+  border: 1px solid rgb(102 212 61 / 42%);
+  box-shadow: 0 0 34px rgb(102 212 61 / 24%);
+}
+
+.app-error-boundary__eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--viggo-status-danger);
+}
+
+.app-error-boundary.is-outage .app-error-boundary__eyebrow {
+  color: var(--viggo-color-primary);
+}
+
+.app-error-boundary__title {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 6vw, 46px);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.app-error-boundary__description {
+  margin: 0 auto 18px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 76%);
+}
+
+.app-error-boundary__message {
+  margin: 0 auto 28px;
+  max-width: 560px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  color: rgb(255 255 255 / 78%);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app-error-boundary__retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgb(102 212 61 / 74%);
+  background: linear-gradient(135deg, var(--viggo-color-primary), var(--viggo-color-primary-strong));
+  color: var(--viggo-text-on-primary);
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.app-error-boundary__retry:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.app-error-boundary__retry-message {
+  margin-bottom: 0;
+  margin-top: 14px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.app-error-boundary__hint {
+  margin-bottom: 0;
+  margin-top: 18px;
+  color: rgb(255 255 255 / 58%);
+  font-size: 13px;
+}
+
+.app-error-boundary__retry-message + .app-error-boundary__hint {
+  margin-top: 10px;
+}

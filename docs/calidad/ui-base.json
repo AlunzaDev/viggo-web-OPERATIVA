@@ -1,16 +1,16 @@
 {
   "clasesBtnPropias": 2,
   "swalFire": 0,
-  "hexEnCss": 14,
+  "hexEnCss": 0,
   "hexEnCodigo": 0,
-  "estilosEnLinea": 16,
+  "estilosEnLinea": 1,
   "portalesPropios": 0,
   "archivosGrandes": 5,
-  "archivoMasGrande": 1045,
+  "archivoMasGrande": 1046,
   "archivosMasGrandes": [
     {
       "archivo": "src/presentation/pages/device-heartbeat/DeviceHeartbeatPage.tsx",
-      "lineas": 1045
+      "lineas": 1046
     },
     {
       "archivo": "src/presentation/hooks/cash-payments/useCashPaymentsFlow.ts",
@@ -22,11 +22,11 @@
     },
     {
       "archivo": "src/presentation/pages/operational-logs/OperationalLogsPage.tsx",
-      "lineas": 530
+      "lineas": 525
     },
     {
       "archivo": "src/presentation/pages/settings/SettingsPage.tsx",
-      "lineas": 518
+      "lineas": 520
     }
   ]
 }

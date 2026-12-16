@@ -304,7 +304,7 @@ export function SettingsPage() {
           </div>
 
           <div className="profile-summary">
-            <div className="profile-avatar-container" style={{ cursor: "default" }}>
+            <div className="profile-avatar-container">
               <div className="profile-avatar-large profile-avatar-fallback">
                 {userInitials}
               </div>

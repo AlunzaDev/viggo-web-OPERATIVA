@@ -6,6 +6,7 @@ import { useAuth } from "../context/auth/useAuth";
 import { RemoteSupportLauncherPage } from "../pages/remote-support/RemoteSupportLauncherPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { getDefaultAuthorizedPath } from "./moduleRouting";
+import "./NotFoundPage.css";
 
 const OccupancyPage = lazy(async () => {
   const module = await import("../pages/occupancy/OccupancyPage");
@@ -114,7 +115,7 @@ function PrivateLayoutRoute() {
 
 function NotFoundPage() {
   return (
-    <div style={{ padding: "100px", textAlign: "center" }}>
+    <div className="not-found-page">
       <h1>404 - Ruta No Encontrada</h1>
       <p>Verifica que la URL coincida con lo esperado.</p>
       <Button onClick={() => window.history.back()}>Volver</Button>
