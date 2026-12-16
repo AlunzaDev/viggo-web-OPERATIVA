@@ -1,4 +1,6 @@
 .app-error-boundary {
+  /* The card is dark in both themes, so its accents use the dark theme colors. */
+  --app-error-accent: rgb(255 181 173);
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -19,6 +21,10 @@
   background-size: cover;
   background-position: center;
   transform: scale(1.03);
+}
+
+.app-error-boundary.is-outage {
+  --app-error-accent: rgb(102 212 61);
 }
 
 .app-error-boundary.is-outage .app-error-boundary__background {
@@ -61,6 +67,7 @@
   box-shadow: 0 28px 70px rgb(0 0 0 / 34%);
   text-align: center;
   color: rgb(255 255 255 / 94%);
+  --title-text: rgb(255 255 255 / 94%);
 }
 
 .app-error-boundary__icon {
@@ -70,13 +77,12 @@
   place-items: center;
   margin: 0 auto 20px;
   border-radius: 50%;
-  background: var(--viggo-status-danger-soft);
-  color: var(--viggo-status-danger);
+  background: color-mix(in srgb, var(--app-error-accent) 14%, transparent);
+  color: var(--app-error-accent);
 }
 
 .app-error-boundary.is-outage .app-error-boundary__icon {
   background: rgb(102 212 61 / 16%);
-  color: var(--viggo-color-primary);
   border: 1px solid rgb(102 212 61 / 42%);
   box-shadow: 0 0 34px rgb(102 212 61 / 24%);
 }
@@ -87,11 +93,7 @@
   font-weight: 800;
   letter-spacing: 0;
   text-transform: uppercase;
-  color: var(--viggo-status-danger);
-}
-
-.app-error-boundary.is-outage .app-error-boundary__eyebrow {
-  color: var(--viggo-color-primary);
+  color: var(--app-error-accent);
 }
 
 .app-error-boundary__title {

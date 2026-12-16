@@ -181,7 +181,7 @@ export class AppErrorBoundary extends Component<
     writeBackendOutageReloadAttempts(nextAttempts);
     this.setState({
       autoReloadAttempts: nextAttempts,
-      retryMessage: `Conexion perdida. Recargando automaticamente (${nextAttempts}/${BACKEND_OUTAGE_MAX_RELOAD_ATTEMPTS})...`,
+      retryMessage: `Conexión perdida. Recargando automáticamente (${nextAttempts}/${BACKEND_OUTAGE_MAX_RELOAD_ATTEMPTS})...`,
     });
 
     this.autoReloadTimeoutId = window.setTimeout(() => {
@@ -220,7 +220,7 @@ export class AppErrorBoundary extends Component<
         this.setState({
           autoReloadAttempts: 0,
           cooldownRemainingMs: 0,
-          retryMessage: "Reiniciando ciclo de reconexion automaticamente...",
+          retryMessage: "Reiniciando ciclo de reconexión automáticamente...",
         });
         this.autoReloadTimeoutId = window.setTimeout(() => {
           window.location.reload();
@@ -230,7 +230,7 @@ export class AppErrorBoundary extends Component<
 
       this.setState({
         cooldownRemainingMs: remainingMs,
-        retryMessage: `Siguiente ciclo automatico en ${formatCountdown(remainingMs)}.`,
+        retryMessage: `Siguiente ciclo automático en ${formatCountdown(remainingMs)}.`,
       });
     };
 
@@ -294,7 +294,7 @@ export class AppErrorBoundary extends Component<
               <Icon size={36} strokeWidth={2.2} />
             </div>
             <p className="app-error-boundary__eyebrow">
-              {isBackendOutage ? "Operacion detenida" : "Error de aplicacion"}
+              {isBackendOutage ? "Operación detenida" : "Error de aplicación"}
             </p>
             <h1 className="app-error-boundary__title">{title}</h1>
             <p className="app-error-boundary__description">{description}</p>
@@ -306,7 +306,7 @@ export class AppErrorBoundary extends Component<
               disabled={this.state.isRetrying}
             >
               <FiRefreshCw size={17} />
-              {this.state.isRetrying ? "Verificando..." : "Reintentar conexion"}
+              {this.state.isRetrying ? "Verificando..." : "Reintentar conexión"}
             </button>
             {this.state.retryMessage ? (
               <p role="status" className="app-error-boundary__retry-message">
