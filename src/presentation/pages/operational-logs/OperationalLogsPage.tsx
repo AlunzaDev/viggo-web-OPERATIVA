@@ -1,5 +1,5 @@
 import { Button, CrudActionsIsland, FilterSidebar, ScreenLoader, SidebarFilterField, SidebarFilterForm } from "@alunzadev/viggo-ui";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   FaBroadcastTower,
   FaChevronLeft,
@@ -13,6 +13,7 @@ import {
 } from "react-icons/fa";
 import { OperationalLogDetailModal, type OperationalLogDetailItem } from "../../components/shared/operational-logs/OperationalLogDetailModal";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
 import {
   buildOperationalLogsStats,
   filterOperationalLogsByQuickFilter,
@@ -24,9 +25,12 @@ import {
 } from "../../services/operational-logs/operationalLogsFlow";
 import type { LogScope, OperationalLogsSummary } from "../../di/operational-logs";
 import { normalizeOperationalUserMessage } from "../../services/operations/operationalStatePresenter";
+import { clampPage } from "../../utils/pagination";
 import "./OperationalLogsPage.css";
 
 type OperationalLogItem = OperationalLogDetailItem;
+
+const NO_LOGS: OperationalLogItem[] = [];
 
 const KIND_OPTIONS = [
   { value: "", label: "Todos" },
@@ -120,14 +124,7 @@ const formatMetadataValue = (value: unknown) => {
 export function OperationalLogsPage() {
   usePageTitle("Bitacora operativa");
 
-  const [logs, setLogs] = useState<OperationalLogItem[]>([]);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalItems, setTotalItems] = useState(0);
-  const [summary, setSummary] = useState<OperationalLogsSummary>();
-  const [isLoading, setIsLoading] = useState(true);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [error, setError] = useState("");
+  const [requestedPage, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [kind, setKind] = useState("");
@@ -138,58 +135,28 @@ export function OperationalLogsPage() {
   const [draftSeverity, setDraftSeverity] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [quickFilter, setQuickFilter] = useState<OperationalQuickFilterId>("all");
-  const [refreshKey, setRefreshKey] = useState(0);
   const [selectedLog, setSelectedLog] = useState<OperationalLogItem | null>(null);
 
-  useEffect(() => {
-    let active = true;
-
-    const fetchLogs = async () => {
-      if (active) {
-        if (logs.length === 0) setIsLoading(true);
-        else setIsRefreshing(true);
-      }
-
-      try {
-        const result = await loadOperationalLogsFlow({
-          page,
-          search: appliedSearch,
-          kind,
-          scope,
-          severity,
-        });
-
-        if (!active) return;
-
-        const nextTotalPages = Math.max(1, result.totalPages);
-        if (page > nextTotalPages) {
-          setPage(nextTotalPages);
-          return;
-        }
-
-        setLogs(result.items);
-        setTotalPages(nextTotalPages);
-        setTotalItems(result.total);
-        setSummary(result.summary);
-        setError(
-          result.error
-            ? normalizeOperationalUserMessage(result.error, "operational_logs").message
-            : "",
-        );
-      } finally {
-        if (active) {
-          setIsLoading(false);
-          setIsRefreshing(false);
-        }
-      }
-    };
-
-    void fetchLogs();
-
-    return () => {
-      active = false;
-    };
-  }, [appliedSearch, kind, logs.length, page, refreshKey, scope, severity]);
+  const logsQuery = { search: appliedSearch, kind, scope, severity };
+  // A page past the end (records were purged meanwhile) loads the last page instead.
+  const logsResource = useAsyncResource(JSON.stringify({ page: requestedPage, ...logsQuery }), async () => {
+    const result = await loadOperationalLogsFlow({ page: requestedPage, ...logsQuery });
+    const lastPage = Math.max(1, result.totalPages);
+    return requestedPage > lastPage
+      ? loadOperationalLogsFlow({ page: lastPage, ...logsQuery })
+      : result;
+  });
+  const loaded = logsResource.data;
+  const isLoading = loaded === undefined;
+  const isRefreshing = logsResource.loading && !isLoading;
+  const logs: OperationalLogItem[] = loaded?.items ?? NO_LOGS;
+  const summary: OperationalLogsSummary | undefined = loaded?.summary;
+  const totalPages = Math.max(1, loaded?.totalPages ?? 1);
+  const totalItems = loaded?.total ?? 0;
+  const page = clampPage(requestedPage, totalPages);
+  const error = loaded?.error
+    ? normalizeOperationalUserMessage(loaded.error, "operational_logs").message
+    : "";
 
   const stats = useMemo(
     () => buildOperationalLogsStats(logs, summary),
@@ -231,7 +198,7 @@ export function OperationalLogsPage() {
 
   const handleRefresh = () => {
     setPage(1);
-    setRefreshKey((value) => value + 1);
+    void logsResource.reload();
   };
 
   if (isLoading) {
@@ -413,7 +380,7 @@ export function OperationalLogsPage() {
               <button
                 type="button"
                 className="operational-logs-pagination__nav"
-                onClick={() => setPage((value) => Math.max(1, value - 1))}
+                onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page <= 1 || isRefreshing}
                 aria-label="Pagina anterior"
               >
@@ -441,7 +408,7 @@ export function OperationalLogsPage() {
               <button
                 type="button"
                 className="operational-logs-pagination__nav"
-                onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
+                onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page >= totalPages || isRefreshing}
                 aria-label="Pagina siguiente"
               >

@@ -75,8 +75,8 @@ const MARKER_POPUP_CLOSE_DELAY_MS = 140;
 
 type UseHeartbeatMapOptions = {
   isLoading: boolean;
-  /** Changes on every successful load; the map fits the project again after each one. */
-  loadCount: number;
+  /** Time of the last successful load; the map fits the project again after each one. */
+  loadedAt: number | null;
   linkedProject: ParkingEntity | null;
   modules: ModuleEntity[];
   mapMarkers: DeviceMapMarker[];
@@ -87,7 +87,7 @@ type UseHeartbeatMapOptions = {
 /** Leaflet map of the heartbeat page: tiles, project area, markers, auto fit and focus. */
 export function useHeartbeatMap({
   isLoading,
-  loadCount,
+  loadedAt,
   linkedProject,
   modules,
   mapMarkers,
@@ -137,8 +137,8 @@ export function useHeartbeatMap({
   }, [statusFilter]);
 
   useEffect(() => {
-    if (loadCount > 0) shouldAutoFitRef.current = true;
-  }, [loadCount]);
+    if (loadedAt !== null) shouldAutoFitRef.current = true;
+  }, [loadedAt]);
 
   useEffect(() => {
     if (isLoading) return;

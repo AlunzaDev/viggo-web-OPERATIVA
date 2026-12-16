@@ -1,5 +1,5 @@
 import { CrudActionsIsland, CrudRowActions, CrudStatusBadge, EmptyState, PageHeader, TableBase } from "@alunzadev/viggo-ui";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import { useParams } from "react-router-dom";
 import {
@@ -9,6 +9,7 @@ import {
 import { RemoteSupportViewerModal } from "../../components/remote-support/RemoteSupportViewerModal";
 import { useModules } from "../../hooks/modules/useModules";
 import { useParkings } from "../../hooks/parkings/useParkings";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
 import { useRemoteSupportPrewarm } from "../../hooks/remote-support/useRemoteSupportPrewarm";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
 import { getLocalConfigStatus } from "../../di/config";
@@ -53,23 +54,12 @@ export function ModulesPage() {
       })),
     [parkings],
   );
-  const [configuredProjectId, setConfiguredProjectId] = useState("");
+  const { data: configuredProjectId } = useAsyncResource(
+    projectId ? null : "local-config",
+    async () => (await getLocalConfigStatus()).proyectoId ?? "",
+    "",
+  );
   const effectiveProjectId = projectId || configuredProjectId || parkings[0]?.id || "";
-
-  useEffect(() => {
-    if (projectId) return;
-    let active = true;
-    void getLocalConfigStatus()
-      .then((status) => {
-        if (active) setConfiguredProjectId(status.proyectoId ?? "");
-      })
-      .catch(() => {
-        if (active) setConfiguredProjectId("");
-      });
-    return () => {
-      active = false;
-    };
-  }, [projectId]);
 
   const [form, setForm] = useState<ModuloForm>(INITIAL_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);

@@ -66,6 +66,18 @@ describe("useAsyncResource", () => {
     expect(result.current).toMatchObject({ data: "nueva", loading: false });
   });
 
+  it("cancela la petición vieja al cambiar la clave y al desmontar", () => {
+    const signals: AbortSignal[] = [];
+    const { rerender, unmount } = renderHook(({ key }) => useAsyncResource(key, (signal) => {
+      signals.push(signal);
+      return new Promise<string>(() => undefined);
+    }), { initialProps: { key: "vieja" } });
+    rerender({ key: "nueva" });
+    expect(signals.map((signal) => signal.aborted)).toEqual([true, false]);
+    unmount();
+    expect(signals[1].aborted).toBe(true);
+  });
+
   it("no carga con clave null", () => {
     const fetcher = vi.fn(async () => 1);
     const { result } = renderHook(() => useAsyncResource(null, fetcher, 0));

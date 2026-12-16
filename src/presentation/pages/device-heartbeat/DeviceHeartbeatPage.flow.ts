@@ -37,8 +37,6 @@ export type DeviceMapMarker = {
 export type HeartbeatLoadResult = {
   linkedProject: ParkingEntity | null;
   modules: ModuleEntity[];
-  selectedModuleId: string | null;
-  detailModuleId: string | null;
   configStatus: LocalConfigStatus;
 };
 
@@ -52,30 +50,32 @@ const buildSubdeviceStatus = (
 
 export const toValidAreaPoint = toHeartbeatMapAreaPoint;
 
-export const loadHeartbeatPageData = async (current: {
-  selectedModuleId: string | null;
-  detailModuleId: string | null;
-}): Promise<HeartbeatLoadResult> => {
+export const loadHeartbeatPageData = async (): Promise<HeartbeatLoadResult> => {
   const snapshot = await loadHeartbeatWorkspaceSnapshot();
-  const project = snapshot.linkedProject;
-  const activeModules = snapshot.modules;
 
   return {
-    linkedProject: project,
-    modules: activeModules,
+    linkedProject: snapshot.linkedProject,
+    modules: snapshot.modules,
     configStatus: snapshot.configStatus,
-    selectedModuleId:
-      current.selectedModuleId &&
-      activeModules.some((module) => module.id === current.selectedModuleId)
-        ? current.selectedModuleId
-        : activeModules[0]?.id ?? null,
-    detailModuleId:
-      current.detailModuleId &&
-      activeModules.some((module) => module.id === current.detailModuleId)
-        ? current.detailModuleId
-        : null,
   };
 };
+
+/** Keeps the selected and open modules only while they are still active. */
+export const resolveHeartbeatSelection = (
+  activeModules: ModuleEntity[],
+  current: { selectedModuleId: string | null; detailModuleId: string | null },
+) => ({
+  selectedModuleId:
+    current.selectedModuleId &&
+    activeModules.some((module) => module.id === current.selectedModuleId)
+      ? current.selectedModuleId
+      : activeModules[0]?.id ?? null,
+  detailModuleId:
+    current.detailModuleId &&
+    activeModules.some((module) => module.id === current.detailModuleId)
+      ? current.detailModuleId
+      : null,
+});
 
 export const getFilteredHeartbeatModules = (
   modules: ModuleEntity[],

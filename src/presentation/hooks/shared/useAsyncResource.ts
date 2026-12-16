@@ -13,11 +13,12 @@ export type AsyncResource<T> = {
 /**
  * Loads data for `key` and reloads when the key changes. `loading` is derived from
  * whether the latest response belongs to the current request, so the effect only
- * sets state when the fetch settles. Pass `null` as key to skip loading.
+ * sets state when the fetch settles. Pass `null` as key to skip loading. The signal
+ * is aborted when a newer request replaces this one or the component unmounts.
  */
-export function useAsyncResource<T>(key: string | null, fetcher: () => Promise<T>, initialData: T): AsyncResource<T>;
-export function useAsyncResource<T>(key: string | null, fetcher: () => Promise<T>): AsyncResource<T | undefined>;
-export function useAsyncResource<T>(key: string | null, fetcher: () => Promise<T>, initialData?: T): AsyncResource<T | undefined> {
+export function useAsyncResource<T>(key: string | null, fetcher: (signal: AbortSignal) => Promise<T>, initialData: T): AsyncResource<T>;
+export function useAsyncResource<T>(key: string | null, fetcher: (signal: AbortSignal) => Promise<T>): AsyncResource<T | undefined>;
+export function useAsyncResource<T>(key: string | null, fetcher: (signal: AbortSignal) => Promise<T>, initialData?: T): AsyncResource<T | undefined> {
   const [request, setRequest] = useState(0);
   const [settled, setSettled] = useState<Settled<T | undefined>>({ token: null, data: initialData, error: undefined });
   const waiting = useRef<Array<() => void>>([]);
@@ -31,7 +32,8 @@ export function useAsyncResource<T>(key: string | null, fetcher: () => Promise<T
       return;
     }
     let current = true;
-    load().then(
+    const controller = new AbortController();
+    load(controller.signal).then(
       (data) => {
         if (!current) return;
         setSettled({ token, data, error: undefined });
@@ -45,6 +47,7 @@ export function useAsyncResource<T>(key: string | null, fetcher: () => Promise<T
     );
     return () => {
       current = false;
+      controller.abort();
     };
   }, [token]);
 

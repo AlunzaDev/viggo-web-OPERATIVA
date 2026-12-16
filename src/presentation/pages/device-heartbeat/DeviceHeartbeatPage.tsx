@@ -34,7 +34,6 @@ export function DeviceHeartbeatPage() {
     error,
     configStatus,
     lastUpdatedAt,
-    loadCount,
     refresh,
   } = useHeartbeatData();
 
@@ -64,7 +63,7 @@ export function DeviceHeartbeatPage() {
   const { mapElementRef, tileLayerKey, setTileLayerKey, requestFocus, zoomIn, zoomOut, recenter } =
     useHeartbeatMap({
       isLoading,
-      loadCount,
+      loadedAt: lastUpdatedAt,
       linkedProject,
       modules,
       mapMarkers,

@@ -120,7 +120,17 @@ Cuando un número baja, guarda de nuevo la base con `npm run quality -- --save-b
 
 Las reglas del React Compiler están prendidas: un efecto no copia ni ajusta estado después de pintar.
 
-- Para cargar datos, `presentation/hooks/shared/useAsyncResource`: el efecto solo escribe cuando llega la respuesta y `loading` se deriva.
+- Los datos se cargan solo con `presentation/hooks/shared/useAsyncResource`, nunca con un `useEffect` propio: el efecto solo escribe cuando llega la respuesta y `loading` se deriva.
+  - La clave decide cuándo se vuelve a pedir; `null` no pide nada (por ejemplo, cuando la ruta ya trae el proyecto).
+  - El fetcher recibe un `AbortSignal` que se cancela si llega otra petición o se desmonta el componente; pásalo a la petición cuando el datasource lo acepte, y no muestres avisos de una petición cancelada.
+  - Para refrescar (botón "Actualizar", "Reintentar") se llama `reload()`; los datos anteriores siguen en pantalla mientras llega la respuesta.
+  - Lo que el usuario elige sobre los datos (módulo seleccionado, caja) va en su propio estado y se valida en el render contra lo que llegó.
+  - Excepciones, cada una con su propio efecto:
+    - La simulación de la tarifa, que espera 300 ms a que el usuario deje de escribir.
+    - Los sondeos con intervalo, como el de la instalación en espera de aprobación.
+    - El turno de caja en `useCashShift`: se vuelve a consultar después de cada operación y las operaciones escriben el turno directo.
+    - Abrir soporte remoto (`RemoteSupportLauncherPage`), que es una acción que redirige, no una carga de datos.
+  - La caché de `useRemoteSupportPrewarm` es a propósito: reusar el enlace de acceso dentro de su minuto mantiene caliente la sesión de MeshCentral.
 - Lo que sale de otros datos (página visible con `clampPage`, elemento seleccionado, formulario a partir de lo guardado) se calcula en el render.
 - Si un valor debe cambiar cuando cambia una prop, se ajusta durante el render o se reinicia el componente con `key`.
 - Un efecto que necesita la última versión de una función usa `useEffectEvent`, no un `ref` escrito en el render.

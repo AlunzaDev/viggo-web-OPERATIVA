@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import { createProjectRemoteSupportSessionUrlUseCase } from "../../di/modules";
 import type { ModuleEntity } from "../../../domain/entities/module.entity";
 import { getRemoteSupportLinks } from "../../services/remote-support/remoteSupportPresenter";
+import { useAsyncResource } from "../shared/useAsyncResource";
 
 const PREWARM_TTL_MS = 60_000;
 const DESKTOP_VIEW_MODE = 11;
@@ -14,6 +15,7 @@ type PrewarmCacheEntry = {
   expiresAt: number;
 };
 
+// Kept across pages on purpose: a login URL reused within its lifetime keeps the MeshCentral session warm.
 const projectPrewarmCache = new Map<string, PrewarmCacheEntry>();
 const pendingProjectPrewarm = new Map<string, Promise<string>>();
 
@@ -36,22 +38,31 @@ const createProjectLoginUrl = async (projectId: string) => {
   return toEmbeddedMeshCentralUrl(session.loginUrl || session.url);
 };
 
+const getProjectLoginUrl = (projectId: string, projectKey: string) => {
+  const cached = projectPrewarmCache.get(projectKey);
+  if (cached && cached.expiresAt > Date.now()) return Promise.resolve(cached.loginUrl);
+
+  const pending =
+    pendingProjectPrewarm.get(projectKey) ??
+    createProjectLoginUrl(projectId)
+      .then((loginUrl) => {
+        projectPrewarmCache.set(projectKey, { loginUrl, expiresAt: Date.now() + PREWARM_TTL_MS });
+        return loginUrl;
+      })
+      .finally(() => {
+        pendingProjectPrewarm.delete(projectKey);
+      });
+  pendingProjectPrewarm.set(projectKey, pending);
+  return pending;
+};
+
 export function useRemoteSupportPrewarm(
   projectId: string,
   module: ModuleEntity | null,
   projectRemoteSupportBaseUrl = "",
 ) {
-  const [result, setResult] = useState<{ key: string; loginUrl: string; status: PrewarmStatus }>({
-    key: "",
-    loginUrl: "",
-    status: "idle",
-  });
-  const activeProjectRef = useRef("");
-
-  const projectKey = useMemo(
-    () => (projectId ? `project:${projectId}` : ""),
-    [projectId],
-  );
+  const projectKey = projectId ? `project:${projectId}` : "";
+  const prewarm = useAsyncResource(projectKey || null, () => getProjectLoginUrl(projectId, projectKey));
 
   const remoteSupportUrls = useMemo(() => {
     if (!isRemoteSupportReady(module)) {
@@ -71,56 +82,15 @@ export function useRemoteSupportPrewarm(
   }, [module, projectRemoteSupportBaseUrl]);
 
   // Until the session for the current project arrives, the hook reports it as warming up.
-  const current = projectKey && result.key === projectKey ? result : null;
-  const loginUrl = current?.loginUrl ?? "";
-  const status: PrewarmStatus = !projectKey ? "idle" : current?.status ?? "warming";
+  let status: PrewarmStatus = "ready";
+  if (!projectKey) status = "idle";
+  else if (prewarm.loading) status = "warming";
+  else if (prewarm.error !== undefined) status = "failed";
+  const loginUrl = status === "ready" ? prewarm.data ?? "" : "";
 
   const desktopUrl = remoteSupportUrls.desktopUrl;
   const terminalUrl = remoteSupportUrls.terminalUrl;
   const activeUrl = desktopUrl || loginUrl;
-
-  useEffect(() => {
-    let isCancelled = false;
-    activeProjectRef.current = projectKey;
-
-    if (!projectId || !projectKey) return;
-
-    const cached = projectPrewarmCache.get(projectKey);
-    const fromCache = Boolean(cached && cached.expiresAt > Date.now());
-    let promise: Promise<string>;
-
-    if (cached && fromCache) {
-      promise = Promise.resolve(cached.loginUrl);
-    } else {
-      promise =
-        pendingProjectPrewarm.get(projectKey) ??
-        createProjectLoginUrl(projectId).finally(() => {
-          pendingProjectPrewarm.delete(projectKey);
-        });
-      pendingProjectPrewarm.set(projectKey, promise);
-    }
-
-    promise
-      .then((nextLoginUrl) => {
-        if (isCancelled || activeProjectRef.current !== projectKey) return;
-
-        if (!fromCache) {
-          projectPrewarmCache.set(projectKey, {
-            loginUrl: nextLoginUrl,
-            expiresAt: Date.now() + PREWARM_TTL_MS,
-          });
-        }
-        setResult({ key: projectKey, loginUrl: nextLoginUrl, status: "ready" });
-      })
-      .catch(() => {
-        if (isCancelled || activeProjectRef.current !== projectKey) return;
-        setResult({ key: projectKey, loginUrl: "", status: "failed" });
-      });
-
-    return () => {
-      isCancelled = true;
-    };
-  }, [projectId, projectKey]);
 
   return {
     prewarmUrl: activeUrl,

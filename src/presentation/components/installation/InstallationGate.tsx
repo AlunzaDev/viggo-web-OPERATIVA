@@ -1,5 +1,5 @@
 import { ScreenLoader, showViggoToast } from "@alunzadev/viggo-ui";
-import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { FaCheckCircle, FaExclamationTriangle, FaKey, FaLink, FaLock, FaParking, FaSyncAlt } from "react-icons/fa";
 import { type LocalInstallation } from "../../di/installation";
 import { type InstallationLinkProject } from "../../di/installation";
@@ -25,6 +25,7 @@ import {
   shouldRedirectToSessionExpired,
 } from "../../services/installation/installationGateService";
 import { browserStorage, storageKeys } from "../../di/storage";
+import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
 import "./InstallationGate.css";
 
 type InstallationGateProps = {
@@ -47,22 +48,30 @@ const writeOfflineAck = () => {
   }
 };
 
+type GateState = { installation: LocalInstallation | null; backendUnavailable: boolean };
+
+const INITIAL_GATE_STATE: GateState = { installation: null, backendUnavailable: false };
+
+const getLoadErrorMessage = (loadError: unknown) =>
+  loadError instanceof Error
+    ? loadError.message
+    : typeof loadError === "object" && loadError !== null && "message" in loadError
+      ? String((loadError as { message: unknown }).message)
+      : "No se pudo cargar la configuracion de instalacion.";
+
+const isLoadErrorUnavailable = (loadError: unknown) =>
+  typeof loadError === "object" &&
+  loadError !== null &&
+  "backendUnavailable" in loadError
+    ? Boolean((loadError as { backendUnavailable?: unknown }).backendUnavailable)
+    : isBackendUnavailableMessage(getLoadErrorMessage(loadError));
+
 export function InstallationGate({ children }: InstallationGateProps) {
-  const [installation, setInstallation] = useState<LocalInstallation | null>(null);
   const [installationLinkToken, setInstallationLinkToken] = useState("");
   // Project the current token belongs to; the operator confirms it before requesting.
   const [linkProject, setLinkProject] = useState<InstallationLinkProject | null>(null);
-  const [backendUnavailable, setBackendUnavailable] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [offlineAck, setOfflineAck] = useState(readOfflineAck);
-
-  const relinkNeeded = needsCloudRelink(installation);
-  const isWaitingApproval = isInstallationWaitingApproval(installation);
-  const waitingStateMeta = getInstallationWaitingMeta(installation);
-  const gateMode = getInstallationGateMode(installation, backendUnavailable);
-  const backendMessage = getInstallationBackendMessage(backendUnavailable);
-  const installationIdLabel = getInstallationIdLabel(installation, backendUnavailable);
 
   const showInstallationAlert = (rawMessage: string) => {
     if (shouldRedirectToSessionExpired(rawMessage)) {
@@ -78,46 +87,35 @@ export function InstallationGate({ children }: InstallationGateProps) {
     );
   };
 
-  const applyLoadedState = (nextState: Awaited<ReturnType<typeof loadInstallationGateState>>) => {
-    setInstallation(nextState.installation);
-    setBackendUnavailable(nextState.backendUnavailable);
-    setLoading(false);
+  // A failed load shows its alert and leaves the gate without installation; it never throws.
+  const loadGateState = async (signal: AbortSignal): Promise<GateState> => {
+    try {
+      const nextState = await loadInstallationGateState();
+      return { installation: nextState.installation, backendUnavailable: nextState.backendUnavailable };
+    } catch (loadError) {
+      if (!signal.aborted) showInstallationAlert(getLoadErrorMessage(loadError));
+      return { installation: null, backendUnavailable: isLoadErrorUnavailable(loadError) };
+    }
   };
 
-  const failLoad = (loadError: unknown) => {
-    setInstallation(null);
-    const message =
-      loadError instanceof Error
-        ? loadError.message
-        : typeof loadError === "object" && loadError !== null && "message" in loadError
-          ? String((loadError as { message: unknown }).message)
-          : "No se pudo cargar la configuracion de instalacion.";
-    const unavailable =
-      typeof loadError === "object" &&
-      loadError !== null &&
-      "backendUnavailable" in loadError
-        ? Boolean((loadError as { backendUnavailable?: unknown }).backendUnavailable)
-        : isBackendUnavailableMessage(message);
-    setBackendUnavailable(unavailable);
-    showInstallationAlert(message);
-    setLoading(false);
-  };
+  const gate = useAsyncResource("installation-gate", loadGateState, INITIAL_GATE_STATE);
+  const { installation, backendUnavailable } = gate.data;
+  const { setData: setGate } = gate;
+  const loading = gate.loading;
 
-  const loadData = () => {
-    setLoading(true);
-    return loadInstallationGateState().then(applyLoadedState, failLoad);
-  };
+  const setInstallation = (nextInstallation: LocalInstallation | null) =>
+    setGate((current) => ({ ...current, installation: nextInstallation }));
+  const setBackendUnavailable = (unavailable: boolean) =>
+    setGate((current) => ({ ...current, backendUnavailable: unavailable }));
 
-  const onInitialState = useEffectEvent(applyLoadedState);
-  const onInitialError = useEffectEvent(failLoad);
+  const relinkNeeded = needsCloudRelink(installation);
+  const isWaitingApproval = isInstallationWaitingApproval(installation);
+  const waitingStateMeta = getInstallationWaitingMeta(installation);
+  const gateMode = getInstallationGateMode(installation, backendUnavailable);
+  const backendMessage = getInstallationBackendMessage(backendUnavailable);
+  const installationIdLabel = getInstallationIdLabel(installation, backendUnavailable);
 
-  // The first load runs at mount, when the gate already starts as loading.
-  useEffect(() => {
-    void loadInstallationGateState().then(
-      (nextState) => onInitialState(nextState),
-      (loadError: unknown) => onInitialError(loadError),
-    );
-  }, []);
+  const loadData = () => gate.reload();
 
   const polling = shouldPollInstallation(installation, backendUnavailable);
 
@@ -130,14 +128,14 @@ export function InstallationGate({ children }: InstallationGateProps) {
       if (cancelled || document.hidden) return;
       try {
         const nextState = await loadInstallationGateState();
-        if (!cancelled) setInstallation(nextState.installation);
+        if (!cancelled) setGate((current) => ({ ...current, installation: nextState.installation }));
       } catch (pollError) {
         // Stop when the local API is down; other errors are retried on the next tick.
         const unavailable =
           typeof pollError === "object" && pollError !== null && "backendUnavailable" in pollError
             ? Boolean((pollError as { backendUnavailable?: unknown }).backendUnavailable)
             : false;
-        if (!cancelled && unavailable) setBackendUnavailable(true);
+        if (!cancelled && unavailable) setGate((current) => ({ ...current, backendUnavailable: true }));
       }
     };
 
@@ -151,7 +149,7 @@ export function InstallationGate({ children }: InstallationGateProps) {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [polling]);
+  }, [polling, setGate]);
 
   const handleContinueOffline = () => {
     writeOfflineAck();

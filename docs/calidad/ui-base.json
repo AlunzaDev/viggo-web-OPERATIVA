@@ -5,7 +5,7 @@
   "hexEnCodigo": 0,
   "estilosEnLinea": 1,
   "portalesPropios": 0,
-  "archivosGrandes": 3,
+  "archivosGrandes": 2,
   "archivoMasGrande": 537,
   "archivosMasGrandes": [
     {
@@ -13,12 +13,12 @@
       "lineas": 537
     },
     {
-      "archivo": "src/presentation/pages/operational-logs/OperationalLogsPage.tsx",
-      "lineas": 525
-    },
-    {
       "archivo": "src/presentation/pages/settings/SettingsPage.tsx",
       "lineas": 520
+    },
+    {
+      "archivo": "src/presentation/pages/operational-logs/OperationalLogsPage.tsx",
+      "lineas": 492
     },
     {
       "archivo": "src/presentation/pages/settings/MonthlyFlushModal.tsx",
@@ -26,7 +26,7 @@
     },
     {
       "archivo": "src/presentation/pages/modules/ModulesPage.tsx",
-      "lineas": 470
+      "lineas": 460
     }
   ]
 }
