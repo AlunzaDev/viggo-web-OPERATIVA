@@ -59,7 +59,6 @@ import "../../styles/settings/SettingsPage.css";
 const ROLE_LABEL: Record<string, string> = {
   superRole: "Super administrador",
   adminRole: "Administrador",
-  pensionRole: "Pension",
   clientRole: "Cliente",
 };
 
