@@ -1,4 +1,4 @@
-import { normalizeUserModules, type AppModuleAccess } from "./module-access.entity";
+import { normalizeUserModules, type AppModuleAccess, type ModuleLevels } from "./module-access.entity";
 import { normalizeUserApps, type UserAppAccess } from "./user-app-access.entity";
 import { normalizeUserRole, type AppUserRole } from "./role.rules";
 
@@ -13,6 +13,7 @@ export interface AuthUserEntity {
   parkings: string[];
   permissionProfileId?: string;
   modules: AppModuleAccess[];
+  moduleLevels?: ModuleLevels;
   allowedApps: UserAppAccess[];
   barrierBlasterHighScore: number;
 }
@@ -98,6 +99,7 @@ export const authUserFromObject = (
         ? object.permissionProfileId.trim()
         : undefined,
     modules: normalizeUserModules(object.modules),
+    moduleLevels: (object.moduleLevels && typeof object.moduleLevels === "object" ? object.moduleLevels : {}) as ModuleLevels,
     allowedApps: normalizeUserApps(object.allowedApps),
     barrierBlasterHighScore:
       typeof object.barrierBlasterHighScore === "number" &&

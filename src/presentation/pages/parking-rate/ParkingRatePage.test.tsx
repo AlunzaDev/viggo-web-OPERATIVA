@@ -4,7 +4,7 @@ import { ApiError } from "../../../domain/entities/api-error.entity";
 import { apiMock } from "../../../test/api";
 import { answerConfirm, dialogs } from "../../../test/dialogs";
 import { renderWithProviders } from "../../../test/render";
-import { testUsers } from "../../../test/users";
+import { buildTestUser, testUsers } from "../../../test/users";
 import { ParkingRatePage } from "./ParkingRatePage";
 
 const rate = {
@@ -25,7 +25,7 @@ const state = {
   descripcion: "$20 la primera hora",
 };
 
-const arrange = (canEdit = true) => {
+const arrange = (auth = testUsers.withModules("tickets")) => {
   apiMock.get.mockImplementation(async (url) => url === "/api/tarifa"
     ? { data: state }
     : { data: { items: [{ ...rate, descripcion: "Inicial" }] } });
@@ -38,7 +38,7 @@ const arrange = (canEdit = true) => {
   });
   return renderWithProviders(<ParkingRatePage />, {
     route: "/tarifa",
-    auth: canEdit ? testUsers.withModules("tickets") : testUsers.withModules("pensions"),
+    auth,
   });
 };
 
@@ -109,10 +109,28 @@ describe("ParkingRatePage", () => {
   });
 
   it("un usuario sin tickets solo consulta y simula la tarifa vigente", async () => {
-    arrange(false);
+    arrange(testUsers.withModules("pensions"));
     expect(await screen.findByText("$20 la primera hora")).toBeInTheDocument();
     expect(screen.queryByLabelText("Precio del primer bloque")).not.toBeInTheDocument();
     expect(screen.queryByText("Historial de cambios")).not.toBeInTheDocument();
     await waitFor(() => expect(apiMock.post).toHaveBeenCalledWith("/api/tarifa/simular", { minutes: 80 }));
+  });
+});
+
+describe("ParkingRatePage: nivel de Tickets", () => {
+  const withTicketsLevel = (level: "view" | "edit") =>
+    buildTestUser("adminRole", { modules: ["tickets"], moduleLevels: { tickets: level } });
+
+  it.each(["view", "edit"] as const)("con %s ve el historial pero no puede cambiar la tarifa", async (level) => {
+    arrange(withTicketsLevel(level));
+    expect(await screen.findByText("Historial de cambios")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Precio del primer bloque")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Guardar nueva versión" })).not.toBeInTheDocument();
+    await waitFor(() => expect(apiMock.post).toHaveBeenCalledWith("/api/tarifa/simular", { minutes: 80 }));
+  });
+
+  it("con Completo puede cambiar la tarifa", async () => {
+    arrange(buildTestUser("adminRole", { modules: ["tickets"], moduleLevels: { tickets: "full" } }));
+    expect(await screen.findByLabelText("Precio del primer bloque")).toBeInTheDocument();
   });
 });

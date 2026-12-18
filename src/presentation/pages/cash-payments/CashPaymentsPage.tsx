@@ -1,5 +1,7 @@
-import { BaseCombobox } from "@alunzadev/viggo-ui";
+import { BaseCombobox, EmptyState } from "@alunzadev/viggo-ui";
 import { Link } from "react-router-dom";
+import { hasModuleLevel } from "../../../domain/entities/module-access.entity";
+import { useAuth } from "../../context/auth/useAuth";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
 import { CashRegisterPanel } from "../../components/cash-payments/CashRegisterPanel";
 import { CashPaymentsHeader } from "../../components/cash-payments/CashPaymentsHeader";
@@ -19,11 +21,30 @@ export function CashPaymentsPage({
 }: CashPaymentsPageProps) {
   const flow = useCashPaymentsFlow();
   usePageTitle(pageTitle);
+  const { user } = useAuth();
+  // Charging and opening or closing a shift are writes: the server asks for edit on either module.
+  const canOperate =
+    hasModuleLevel(user, "cashPayments", "edit") || hasModuleLevel(user, "payments", "edit");
   const activeTab = section;
   const cashierOptions = flow.availableCashiers.map((cashier) => ({
     id: cashier.id,
     nombre: `${cashier.identificador} - ${cashier.nombre}`,
   }));
+
+  if (!canOperate) {
+    return (
+      <section className="cash-payments-page">
+        <EmptyState
+          tone="empty"
+          title="Solo consulta"
+          description="Tu perfil permite ver la caja, pero no cobrar ni abrir o cerrar turnos."
+        />
+        <Link to="/caja/historial" className="cash-payments-page-lock__button">
+          Ver historial de caja
+        </Link>
+      </section>
+    );
+  }
 
   return (
     <section className="cash-payments-page">

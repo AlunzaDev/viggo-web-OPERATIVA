@@ -4,7 +4,7 @@ import { ApiError } from "../../../domain/entities/api-error.entity";
 import { apiMock } from "../../../test/api";
 import { answerCashApi, session, ticket } from "../../../test/cash";
 import { renderWithProviders } from "../../../test/render";
-import { testUsers } from "../../../test/users";
+import { buildTestUser, testUsers } from "../../../test/users";
 import { CashCheckoutPage } from "./CashCheckoutPage";
 
 const QR = "750100000000000000000001";
@@ -228,5 +228,33 @@ describe("CashCheckoutPage", () => {
         cancellationReason: "El cliente se arrepintió",
       }),
     );
+  });
+});
+
+describe("CashCheckoutPage: nivel del perfil", () => {
+  it("con Ver en caja solo consulta: no puede escanear ni cobrar", async () => {
+    answerCashApi({});
+    renderWithProviders(<CashCheckoutPage />, {
+      route: "/caja/cobro",
+      auth: buildTestUser("adminRole", { modules: ["cashPayments"], moduleLevels: { cashPayments: "view" } }),
+    });
+
+    expect(await screen.findByText("Solo consulta")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver historial de caja" })).toHaveAttribute("href", "/caja/historial");
+    expect(screen.queryByPlaceholderText("Escanea o pega el boleto")).not.toBeInTheDocument();
+  });
+
+  it("con Editar en Pagos puede cobrar aunque Cobro en Caja sea de solo consulta", async () => {
+    answerCashApi({});
+    renderWithProviders(<CashCheckoutPage />, {
+      route: "/caja/cobro",
+      auth: buildTestUser("adminRole", {
+        modules: ["cashPayments", "payments"],
+        moduleLevels: { cashPayments: "view", payments: "edit" },
+      }),
+    });
+
+    expect(await screen.findByRole("button", { name: "Validar y abrir cobro" })).toBeInTheDocument();
+    expect(screen.queryByText("Solo consulta")).not.toBeInTheDocument();
   });
 });

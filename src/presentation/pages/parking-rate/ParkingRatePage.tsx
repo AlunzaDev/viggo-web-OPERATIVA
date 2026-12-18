@@ -1,7 +1,7 @@
 import { confirmViggo, InfoChip, PageHeader, showViggoToast } from "@alunzadev/viggo-ui";
 import { useEffect, useMemo, useState } from "react";
 import { FaCalculator, FaHistory, FaSave, FaTags } from "react-icons/fa";
-import { hasModuleAccess } from "../../../domain/entities/module-access.entity";
+import { hasModuleLevel } from "../../../domain/entities/module-access.entity";
 import { useAuth } from "../../context/auth/useAuth";
 import { usePageTitle } from "../../context/page-title/usePageTitle";
 import { useAsyncResource } from "../../hooks/shared/useAsyncResource";
@@ -40,11 +40,12 @@ const errorMessage = (error: unknown, fallback: string) => (error instanceof Err
 export function ParkingRatePage() {
   usePageTitle("Tarifa");
   const { user } = useAuth();
-  // Changing the rate belongs with tickets, as on the server.
-  const canEdit = user?.role === "superRole" || hasModuleAccess(user?.modules, "tickets");
-  const resource = useAsyncResource(`rate:${canEdit}`, async () => {
+  // The rate belongs with tickets, as on the server: any level sees its history, only full changes it.
+  const canSeeHistory = hasModuleLevel(user, "tickets", "view");
+  const canEdit = hasModuleLevel(user, "tickets", "full");
+  const resource = useAsyncResource(`rate:${canSeeHistory}`, async () => {
     const state = await getParkingRate();
-    const history: Array<ParkingRate & { descripcion: string }> = canEdit ? await getParkingRateHistory() : [];
+    const history: Array<ParkingRate & { descripcion: string }> = canSeeHistory ? await getParkingRateHistory() : [];
     return { state, history };
   });
   const current: ParkingRateState | null = resource.data?.state ?? null;
@@ -166,7 +167,7 @@ export function ParkingRatePage() {
       </section>
     </div>
 
-    {canEdit && history.length ? <section className="page-card parking-rate-card">
+    {canSeeHistory && history.length ? <section className="page-card parking-rate-card">
       <div className="modal-section-header"><FaHistory className="modal-section-icon" /><h2 className="modal-section-title">Historial de cambios</h2></div>
       <ol className="parking-rate-history">
         {history.map((rate) => <li key={rate.id}>

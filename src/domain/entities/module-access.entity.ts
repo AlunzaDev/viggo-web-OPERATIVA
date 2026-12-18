@@ -10,6 +10,18 @@ export const AVAILABLE_USER_MODULES = [
 
 export type AppModuleAccess = (typeof AVAILABLE_USER_MODULES)[number];
 
+export const PERMISSION_LEVELS = ["view", "edit", "full"] as const;
+
+export type PermissionLevel = (typeof PERMISSION_LEVELS)[number];
+
+export type ModuleLevels = Partial<Record<AppModuleAccess, PermissionLevel>>;
+
+const PERMISSION_LEVEL_RANK: Record<PermissionLevel, number> = {
+  view: 0,
+  edit: 1,
+  full: 2,
+};
+
 export const USER_MODULE_LABELS: Record<AppModuleAccess, string> = {
   cashPayments: "Cobro en Caja",
   modules: "Módulos",
@@ -62,3 +74,23 @@ export const hasModuleAccess = (
   modules: AppModuleAccess[] | undefined,
   module: AppModuleAccess,
 ): boolean => normalizeUserModules(modules).includes(module);
+
+type ModuleLevelUser = {
+  role?: string;
+  modules?: AppModuleAccess[];
+  moduleLevels?: ModuleLevels;
+};
+
+/** A module in the profile without a stored level counts as full. */
+export const hasModuleLevel = (
+  user: ModuleLevelUser | null | undefined,
+  module: AppModuleAccess,
+  required: PermissionLevel,
+): boolean => {
+  if (!user) return false;
+  if (user.role === "superRole") return true;
+  if (!hasModuleAccess(user.modules, module)) return false;
+
+  const level = user.moduleLevels?.[module] ?? "full";
+  return PERMISSION_LEVEL_RANK[level] >= PERMISSION_LEVEL_RANK[required];
+};

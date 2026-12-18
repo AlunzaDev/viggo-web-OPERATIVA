@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { apiMock } from "../../../test/api";
 import { answerCashApi, shiftDetail } from "../../../test/cash";
 import { renderWithProviders } from "../../../test/render";
-import { testUsers } from "../../../test/users";
+import { buildTestUser, testUsers } from "../../../test/users";
 import { CashShiftPage } from "./CashShiftPage";
 
 afterEach(() => window.localStorage.clear());
@@ -149,5 +149,18 @@ describe("CashShiftPage: con turno abierto", () => {
       { label: "$100", value: 100, quantity: 1 },
     ]);
     await waitFor(() => expect(screen.getByRole("button", { name: "Abrir turno" })).toBeInTheDocument());
+  });
+});
+
+describe("CashShiftPage: nivel del perfil", () => {
+  it("con Ver en caja no puede abrir ni cerrar turnos", async () => {
+    answerCashApi({ activeShift: null });
+    renderWithProviders(<CashShiftPage />, {
+      route: "/caja/turno",
+      auth: buildTestUser("adminRole", { modules: ["cashPayments"], moduleLevels: { cashPayments: "view" } }),
+    });
+
+    expect(await screen.findByText("Solo consulta")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Abrir turno" })).not.toBeInTheDocument();
   });
 });
